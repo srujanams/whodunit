@@ -1,6 +1,7 @@
 # whodunit
 
-
+Murder Mystery chat game based on the book "And Then There Were None" by Agatha Christie.
+The user has a chance to chat with the characters from the book and gather clues in order to catch the killer.
 
 ## Getting started
 
