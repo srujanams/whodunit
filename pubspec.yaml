@@ -61,6 +61,15 @@ flutter:
     - images/backgrounds/background_V2.png
     - images/backgrounds/LivingRoom_V2.png
     - images/character_portraits/JudgeJusticeWargrave.png
+    - images/character_portraits/EthelRogers.png
+    - images/character_portraits/VeraClaythorne.png
+    - images/character_portraits/ThomasRogers.png
+    - images/character_portraits/PhilipLombard.png
+    - images/character_portraits/WilliamHenryBlore.png
+    - images/character_portraits/EmilyBrent.png
+    - images/character_portraits/AnthonyMarston.png
+    - images/character_portraits/GeneralJohnGordonMacarthur.png
+    - images/character_portraits/DrEdwardGeorgeArmstrong.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

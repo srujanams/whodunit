@@ -58,22 +58,253 @@ class _LivingRoomState extends State<LivingRoom> {
         title: Text(widget.title),
       ),*/
       body: Container(
+        //chat list circle
         child: Center(
-          child: Material(
-            color: Colors.blue,
-            elevation: 8,
-            shape: CircleBorder(),
-            clipBehavior: Clip.antiAliasWithSaveLayer,
-            child: InkWell(
-              splashColor: Colors.black26,
-              onTap: () {},
-              child: Ink.image(
-                image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
-                height: 100,
-                width: 100,
-                fit: BoxFit.cover,
+          child: Column(
+            children: [
+              //1st row
+              Row(
+                children: [
+                  Center(
+                    child: Material(
+                      color: Colors.blue,
+                      elevation: 8,
+                      shape: CircleBorder(),
+                      clipBehavior: Clip.antiAliasWithSaveLayer,
+                      child: InkWell(
+                        splashColor: Colors.black26,
+                        onTap: () {},
+                        child: Ink.image(
+                          image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
+                          height: 80,
+                          width: 80,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
+              //2nd row
+              Row(
+                children: [
+                  Column(
+                    children: [
+                      Center(
+                        child: Material(
+                          color: Colors.blue,
+                          elevation: 8,
+                          shape: CircleBorder(),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {},
+                            child: Ink.image(
+                              image: AssetImage("images/character_portraits/EthelRogers.png"),
+                              height: 80,
+                              width: 80,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Center(
+                        child: Material(
+                          color: Colors.blue,
+                          elevation: 8,
+                          shape: CircleBorder(),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {},
+                            child: Ink.image(
+                              image: AssetImage("images/character_portraits/VeraClaythorne.png"),
+                              height: 80,
+                              width: 80,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              //3rd row
+              Row(
+                children: [
+                  Column(
+                    children: [
+                      Center(
+                        child: Material(
+                          color: Colors.blue,
+                          elevation: 8,
+                          shape: CircleBorder(),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {},
+                            child: Ink.image(
+                              image: AssetImage("images/character_portraits/ThomasRogers.png"),
+                              height: 80,
+                              width: 80,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Center(
+                        child: Material(
+                          color: Colors.blue,
+                          elevation: 8,
+                          shape: CircleBorder(),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {},
+                            child: Ink.image(
+                              image: AssetImage("images/character_portraits/PhilipLombard.png"),
+                              height: 80,
+                              width: 80,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              //4th row
+              Row(
+                children: [
+                  Column(
+                    children: [
+                      Center(
+                        child: Material(
+                          color: Colors.blue,
+                          elevation: 8,
+                          shape: CircleBorder(),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {},
+                            child: Ink.image(
+                              image: AssetImage("images/character_portraits/WilliamHenryBlore.png"),
+                              height: 80,
+                              width: 80,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Center(
+                        child: Material(
+                          color: Colors.blue,
+                          elevation: 8,
+                          shape: CircleBorder(),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {},
+                            child: Ink.image(
+                              image: AssetImage("images/character_portraits/EmilyBrent.png"),
+                              height: 80,
+                              width: 80,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              //5th row
+              Row(
+                children: [
+                  Column(
+                    children: [
+                      Center(
+                        child: Material(
+                          color: Colors.blue,
+                          elevation: 8,
+                          shape: CircleBorder(),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {},
+                            child: Ink.image(
+                              image: AssetImage("images/character_portraits/AnthonyMarston.png"),
+                              height: 80,
+                              width: 80,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Center(
+                        child: Material(
+                          color: Colors.blue,
+                          elevation: 8,
+                          shape: CircleBorder(),
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {},
+                            child: Ink.image(
+                              image: AssetImage("images/character_portraits/GeneralJohnGordonMacarthur.png"),
+                              height: 80,
+                              width: 80,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              //5th row
+              Row(
+                children: [
+                  Center(
+                    child: Material(
+                      color: Colors.blue,
+                      elevation: 8,
+                      shape: CircleBorder(),
+                      clipBehavior: Clip.antiAliasWithSaveLayer,
+                      child: InkWell(
+                        splashColor: Colors.black26,
+                        onTap: () {},
+                        child: Ink.image(
+                          image: AssetImage("images/character_portraits/DrEdwardGeorgeArmstrong.png"),
+                          height: 80,
+                          width: 80,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
         decoration: BoxDecoration(
