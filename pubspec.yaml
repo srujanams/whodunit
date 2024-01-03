@@ -57,7 +57,10 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   assets:
+    - images/backgrounds/background_V1.png
+    - images/backgrounds/background_V2.png
     - images/backgrounds/LivingRoom_V2.png
+    - images/character_portraits/JudgeJusticeWargrave.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
