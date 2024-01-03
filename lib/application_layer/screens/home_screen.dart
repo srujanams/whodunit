@@ -37,14 +37,14 @@ class _LivingRoomState extends State<LivingRoom> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      /*appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
-      ),
+      ),*/
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(""),
+            image: AssetImage("images/backgrounds/LivingRoom_V2.png"),
             fit: BoxFit.cover,
           ),
         ),
@@ -53,6 +53,7 @@ class _LivingRoomState extends State<LivingRoom> {
         onPressed: _incrementCounter,
         tooltip: 'Increment',
         child: const Icon(Icons.add),
+        backgroundColor: Colors.transparent,
       ),
     );
   }

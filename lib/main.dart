@@ -5,7 +5,7 @@ import 'application_layer/screens/home_screen.dart';
 import 'data_layer/config.dart';
 
 Future<void> main() async {
-  final client = StreamChatClient(
+  /*final client = StreamChatClient(
     Config.apiKey,
     logLevel: Level.INFO,
   );
@@ -30,7 +30,7 @@ Future<void> main() async {
     },
   );
 
-  channel.watch();
+  channel.watch();*/
 
   /*runApp(MyChat(client, channel));*/
   runApp(const WhodunitHome());
