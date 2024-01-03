@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 import 'application_layer/screens/chat_screen.dart';
+import 'application_layer/screens/home_screen.dart';
 import 'data_layer/config.dart';
 
 Future<void> main() async {
@@ -31,5 +32,6 @@ Future<void> main() async {
 
   channel.watch();
 
-  runApp(MyChat(client, channel));
+  /*runApp(MyChat(client, channel));*/
+  runApp(const WhodunitHome());
 }
