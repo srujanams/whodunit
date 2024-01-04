@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:whodunit/application_layer/screens/character_chat_screen.dart';
 import 'package:whodunit/application_layer/screens/character_profile_screen.dart';
 import 'package:whodunit/application_layer/screens/group_chat_screen.dart';
+import 'package:whodunit/application_layer/screens/story_intro_screen.dart';
+import 'package:whodunit/application_layer/screens/poem_screen.dart';
 
 class WhodunitHome extends StatelessWidget {
   const WhodunitHome({super.key});
@@ -13,6 +15,7 @@ class WhodunitHome extends StatelessWidget {
       title: 'Living Room',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        scaffoldBackgroundColor: Colors.black,
         useMaterial3: true,
       ),
       home: const LivingRoom(title: 'Living Room'),
@@ -79,8 +82,10 @@ class _LivingRoomState extends State<LivingRoom> {
                               },
                               child: Ink.image(
                                 image: AssetImage("images/character_portraits/User_Inspector_male.png"),
-                                height: 100,
-                                width: 100,
+                                /*height: 100,
+                                width: 100,*/
+                                height: 60,
+                                width: 60,
                                 fit: BoxFit.cover,
                               ),
                             ),
@@ -94,7 +99,8 @@ class _LivingRoomState extends State<LivingRoom> {
             ),
             Container(
               /*color: Colors.yellow,*/
-              margin: EdgeInsets.only(top: 100),
+              /*margin: EdgeInsets.only(top: 100),*/
+              margin: EdgeInsets.only(top: 140),
               //2nd row
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -506,11 +512,72 @@ class _LivingRoomState extends State<LivingRoom> {
                 ],
               ),
             ),
+            Container(
+              /*color: Colors.white,*/
+              child: Row(
+                children: [
+                  Column(
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(top: 130, left: 235),
+                        child: Material(
+                          /*color: Color.fromRGBO(0, 109, 91, 1),*/
+                          color: Colors.transparent,
+                          elevation: 8,
+                          /*shape: CircleBorder(),*/
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {
+                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => StoryIntro()));
+                            },
+                            child: Ink.image(
+                              image: AssetImage("images/icons/book.png"),
+                              height: 70,
+                              width: 70,
+                              fit: BoxFit.scaleDown,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Column(
+                    children: [
+                      Container(
+                        margin: EdgeInsets.only(top: 125, right: 20),
+                        child: Material(
+                          /*color: Color.fromRGBO(0, 109, 91, 1),*/
+                          color: Colors.transparent,
+                          elevation: 8,
+                          /*shape: CircleBorder(),*/
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
+                          child: InkWell(
+                            splashColor: Colors.black26,
+                            onTap: () {
+                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
+                            },
+                            child: Ink.image(
+                              image: AssetImage("images/icons/poem.png"),
+                              height: 60,
+                              width: 60,
+                              fit: BoxFit.scaleDown,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage("images/backgrounds/LivingRoom_V2.png"),
+            opacity: 1,
             fit: BoxFit.cover,
           ),
         ),
