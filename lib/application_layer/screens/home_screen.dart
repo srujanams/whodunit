@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:whodunit/application_layer/screens/character_chat_screen.dart';
+import 'package:whodunit/application_layer/screens/character_profile_screen.dart';
+
 class WhodunitHome extends StatelessWidget {
   const WhodunitHome({super.key});
 
@@ -70,7 +73,9 @@ class _LivingRoomState extends State<LivingRoom> {
                             clipBehavior: Clip.antiAliasWithSaveLayer,
                             child: InkWell(
                               splashColor: Colors.black26,
-                              onTap: () {},
+                              onTap: () {
+                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                              },
                               child: Ink.image(
                                 image: AssetImage("images/character_portraits/User_Inspector_male.png"),
                                 height: 100,
@@ -153,7 +158,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/EthelRogers.png"),
                                               height: 80,
@@ -181,7 +188,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
                                               height: 80,
@@ -210,7 +219,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/VeraClaythorne.png"),
                                               height: 80,
@@ -247,7 +258,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/ThomasRogers.png"),
                                               height: 80,
@@ -275,7 +288,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/PhilipLombard.png"),
                                               height: 80,
@@ -311,7 +326,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/WilliamHenryBlore.png"),
                                               height: 80,
@@ -339,7 +356,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/EmilyBrent.png"),
                                               height: 80,
@@ -375,7 +394,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/AnthonyMarston.png"),
                                               height: 80,
@@ -403,7 +424,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/DrEdwardGeorgeArmstrong.png"),
                                               height: 80,
@@ -431,7 +454,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                           clipBehavior: Clip.antiAliasWithSaveLayer,
                                           child: InkWell(
                                             splashColor: Colors.black26,
-                                            onTap: () {},
+                                            onTap: () {
+                                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                            },
                                             child: Ink.image(
                                               image: AssetImage("images/character_portraits/GeneralJohnGordonMacarthur.png"),
                                               height: 80,
