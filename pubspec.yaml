@@ -70,6 +70,8 @@ flutter:
     - images/character_portraits/AnthonyMarston.png
     - images/character_portraits/GeneralJohnGordonMacarthur.png
     - images/character_portraits/DrEdwardGeorgeArmstrong.png
+    - images/character_portraits/User_Inspector_male.png
+    - images/character_portraits/User_Inspector_female.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
