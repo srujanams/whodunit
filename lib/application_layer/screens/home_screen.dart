@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:whodunit/application_layer/screens/character_chat_screen.dart';
 import 'package:whodunit/application_layer/screens/character_profile_screen.dart';
+import 'package:whodunit/application_layer/screens/group_chat_screen.dart';
 
 class WhodunitHome extends StatelessWidget {
   const WhodunitHome({super.key});
@@ -514,12 +515,36 @@ class _LivingRoomState extends State<LivingRoom> {
           ),
         ),
       ),
-      /*floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-        backgroundColor: Colors.transparent,
-      ),*/
+      /*floatingActionButton: FloatingActionButton.large(
+        onPressed: () {
+          Navigator.of(context).push(MaterialPageRoute(builder: (context) => GroupChat()));
+        },
+        tooltip: 'Group Chat',
+        child: const Icon(Icons.groups),
+        backgroundColor: Colors.green,
+        shape: CircleBorder(),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,*/
+      floatingActionButton: Center(
+        child: Container(
+          margin: EdgeInsets.only(left: 32.5, top: 50),
+          height: 80,
+          width: 80,
+          child: FittedBox(
+            child: FloatingActionButton(
+              onPressed: () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => GroupChat()));
+              },
+              tooltip: 'Group Chat',
+              child: const Icon(
+                  Icons.groups,
+                  color: Colors.white,),
+              backgroundColor: Color.fromRGBO(0, 109, 91, 1),
+              shape: CircleBorder(),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
