@@ -91,7 +91,8 @@ class _LivingRoomState extends State<LivingRoom> {
             children: [
               Container(
                 /*color: Colors.blue,*/
-                margin: EdgeInsets.only(top: 50, left: 20),
+                /*margin: EdgeInsets.only(top: 50, left: 20),*/
+                margin: EdgeInsets.only(top: 20, left: 20),
                 //1st row
                 child: Row(
                   children: [
@@ -129,7 +130,8 @@ class _LivingRoomState extends State<LivingRoom> {
               Container(
                 /*color: Colors.yellow,*/
                 /*margin: EdgeInsets.only(top: 100),*/
-                margin: EdgeInsets.only(top: 140),
+                /*margin: EdgeInsets.only(top: 140),*/
+                margin: EdgeInsets.only(top: 160),
                 //2nd row
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -640,9 +642,9 @@ class _LivingRoomState extends State<LivingRoom> {
       floatingActionButton: Center(
         child: Container(
           margin: EdgeInsets.only(left: 32.5, top: 50),
-          height: 100,
-          width: 100,
-          child: FittedBox(
+          height: 80,
+          width: 80,
+          /*child: FittedBox(
             child: FloatingActionButton(
               onPressed: () {
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
@@ -654,6 +656,25 @@ class _LivingRoomState extends State<LivingRoom> {
               ),
               backgroundColor: Colors.transparent,
               /*shape: CircleBorder(),*/
+            ),
+          ),*/
+          child: Material(
+            /*color: Color.fromRGBO(0, 109, 91, 1),*/
+            color: Colors.transparent,
+            elevation: 8,
+            /*shape: CircleBorder(),*/
+            clipBehavior: Clip.antiAliasWithSaveLayer,
+            child: InkWell(
+              splashColor: Colors.black26,
+              onTap: () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
+              },
+              child: Ink.image(
+                image: AssetImage("images/logo/whodunit-text-logo.png"),
+                height: 60,
+                width: 60,
+                fit: BoxFit.scaleDown,
+              ),
             ),
           ),
         ),
