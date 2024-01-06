@@ -549,8 +549,8 @@ class _LivingRoomState extends State<LivingRoom> {
                   children: [
                     Column(
                       children: [
-                        /*Container(
-                          margin: EdgeInsets.only(top: 130, left: 210),
+                        Container(
+                          margin: EdgeInsets.only(top: 125, left: 60),
                           child: Material(
                             /*color: Color.fromRGBO(0, 109, 91, 1),*/
                             color: Colors.transparent,
@@ -563,21 +563,21 @@ class _LivingRoomState extends State<LivingRoom> {
                                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => StoryIntro()));
                               },
                               child: Ink.image(
-                                image: AssetImage("images/icons/book.png"),
-                                height: 70,
-                                width: 70,
+                                image: AssetImage("images/icons/story_intro_icon2.png"),
+                                height: 85,
+                                width: 85,
                                 fit: BoxFit.scaleDown,
                               ),
                             ),
                           ),
-                        ),*/
+                        ),
                       ],
                     ),
                     const Spacer(),
                     Column(
                       children: [
                         Container(
-                          margin: EdgeInsets.only(top: 125, right: 40),
+                          margin: EdgeInsets.only(top: 125, right: 50),
                           child: Material(
                             /*color: Color.fromRGBO(0, 109, 91, 1),*/
                             color: Colors.transparent,
@@ -670,7 +670,7 @@ class _LivingRoomState extends State<LivingRoom> {
                 /*Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));*/
               },
               child: Ink.image(
-                image: AssetImage("images/logo/whodunit-text-logo.png"),
+                image: AssetImage("images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png"),
                 height: 60,
                 width: 60,
                 fit: BoxFit.scaleDown,

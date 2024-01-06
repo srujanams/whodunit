@@ -78,8 +78,13 @@ flutter:
     - images/icons/poem_icon_3.png
     - images/icons/poem_icon_4.png
     - images/icons/poem_icon_5.png
+    - images/icons/poem_icon_6.png
     - images/icons/book.png
+    - images/icons/story_intro_icon.png
+    - images/icons/story_intro_icon2.png
+    - images/icons/story_intro_icon3.png
     - images/logo/whodunit-text-logo.png
+    - images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
