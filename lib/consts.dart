@@ -1,0 +1,1 @@
+const OPENAI_API_KEY = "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";
