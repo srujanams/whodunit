@@ -549,8 +549,8 @@ class _LivingRoomState extends State<LivingRoom> {
                   children: [
                     Column(
                       children: [
-                        Container(
-                          margin: EdgeInsets.only(top: 130, left: 235),
+                        /*Container(
+                          margin: EdgeInsets.only(top: 130, left: 210),
                           child: Material(
                             /*color: Color.fromRGBO(0, 109, 91, 1),*/
                             color: Colors.transparent,
@@ -570,14 +570,14 @@ class _LivingRoomState extends State<LivingRoom> {
                               ),
                             ),
                           ),
-                        ),
+                        ),*/
                       ],
                     ),
                     const Spacer(),
                     Column(
                       children: [
                         Container(
-                          margin: EdgeInsets.only(top: 125, right: 20),
+                          margin: EdgeInsets.only(top: 125, right: 40),
                           child: Material(
                             /*color: Color.fromRGBO(0, 109, 91, 1),*/
                             color: Colors.transparent,
@@ -590,9 +590,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
                               },
                               child: Ink.image(
-                                image: AssetImage("images/icons/poem.png"),
-                                height: 60,
-                                width: 60,
+                                image: AssetImage("images/icons/poem_icon_5.png"),
+                                height: 70,
+                                width: 70,
                                 fit: BoxFit.scaleDown,
                               ),
                             ),
@@ -667,7 +667,7 @@ class _LivingRoomState extends State<LivingRoom> {
             child: InkWell(
               splashColor: Colors.black26,
               onTap: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
+                /*Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));*/
               },
               child: Ink.image(
                 image: AssetImage("images/logo/whodunit-text-logo.png"),

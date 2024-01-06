@@ -73,6 +73,11 @@ flutter:
     - images/character_portraits/User_Inspector_male.png
     - images/character_portraits/User_Inspector_female.png
     - images/icons/poem.png
+    - images/icons/poem_icon.png
+    - images/icons/poem_icon_2.png
+    - images/icons/poem_icon_3.png
+    - images/icons/poem_icon_4.png
+    - images/icons/poem_icon_5.png
     - images/icons/book.png
     - images/logo/whodunit-text-logo.png
 
