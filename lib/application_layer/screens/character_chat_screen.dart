@@ -118,12 +118,36 @@ class _CharacterChatState extends State<CharacterChat> {
                 ),
               ),
               Container(
-                margin: EdgeInsets.only(left: 20),
-                child: Text("Character Chat", style: TextStyle(color: Colors.white)),
+                margin: EdgeInsets.only(left: 10),
+                child: TextButton(
+                    child: Text("Justice Wargrave",
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontFamily: 'New Century Schoolbook',
+                            letterSpacing: 1)),
+                onPressed: () {
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                      },
+                ),
               ),
             ],
           ),
         ),
+        actions: [
+          Container(
+            /*margin: EdgeInsets.only(left: 60),*/
+            child: IconButton(
+              icon: const Icon(
+                Icons.info_outline_rounded,
+                color: Colors.white,
+                size: 30,),
+              onPressed: () {
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+              },
+            ),
+          ),
+        ],
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -149,7 +173,7 @@ class _CharacterChatState extends State<CharacterChat> {
               typingUsers: _typingUsers,
               messageOptions: const MessageOptions(
                 currentUserContainerColor: Colors.black54,
-                containerColor: Colors.black12,
+                containerColor: Colors.black26,
                 textColor: Colors.white,
               ),
               onSend: (ChatMessage m) {

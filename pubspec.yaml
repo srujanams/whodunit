@@ -121,5 +121,14 @@ flutter:
   #       - asset: fonts/TrajanPro_Bold.ttf
   #         weight: 700
   #
+
+  fonts:
+    - family: New Century Schoolbook
+      fonts:
+        - asset: fonts/new_century_schoolbook/C059-BdIta.ttf
+        - asset: fonts/new_century_schoolbook/C059-Bold.ttf
+        - asset: fonts/new_century_schoolbook/C059-Italic.ttf
+        - asset: fonts/new_century_schoolbook/C059-Roman.ttf
+
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
