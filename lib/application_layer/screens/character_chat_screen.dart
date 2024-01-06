@@ -34,8 +34,8 @@ class _CharacterChatState extends State<CharacterChat> {
       id: '2',
       firstName: 'Justice',
       lastName: 'Wargrave',
-      profileImage: 'whodunit/images/character_portraits/JudgeJusticeWargrave.png');
-
+      profileImage: AssetImage("images/character_portraits/JudgeJusticeWargrave.png").toString());
+ 
 
   List<ChatMessage> _messages = <ChatMessage>[];
   List<ChatUser> _typingUsers = <ChatUser>[];
@@ -45,39 +45,6 @@ class _CharacterChatState extends State<CharacterChat> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        /*leading: Container(
-          child: Row(
-            children: [
-              IconButton(
-                icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-              Container(
-                margin: EdgeInsets.only(right: 0),
-                child: Material(
-                  color: Colors.black,
-                  elevation: 8,
-                  shape: CircleBorder(),
-                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                  child: InkWell(
-                    splashColor: Colors.black26,
-                    onTap: () {
-                      /*Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));*/
-                    },
-                    child: Ink.image(
-                      image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
-                      /*height: 100,
-                                width: 100,*/
-                      height: 30,
-                      width: 30,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),*/
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
           onPressed: () => Navigator.of(context).pop(),
@@ -85,11 +52,6 @@ class _CharacterChatState extends State<CharacterChat> {
         /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
         backgroundColor: Color(0x44000000),
         /*backgroundColor: Colors.transparent,*/
-        /*actions: [
-          IconButton(
-              onPressed: () {},
-              icon: Image.asset('images/character_portraits/JudgeJusticeWargrave.png'),),
-        ],*/
         /*title: Text("Character Chat", style: TextStyle(color: Colors.white),),*/
         title: Container(
           child: Row(
@@ -169,6 +131,12 @@ class _CharacterChatState extends State<CharacterChat> {
             ),
           ),
           child: DashChat(
+              /*inputOptions: const InputOptions(
+                inputToolbarStyle: BoxDecoration(
+                  color: Colors.blue,
+                ),
+                sendButtonBuilder: ,
+              ),*/
               currentUser: _currentUser,
               typingUsers: _typingUsers,
               messageOptions: const MessageOptions(
