@@ -2,6 +2,7 @@ import 'package:chat_gpt_sdk/chat_gpt_sdk.dart';
 import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
+import 'package:whodunit/application_layer/screens/character_profile_screen.dart';
 import 'package:stream_chat_flutter/stream_chat_flutter.dart';
 
 class CharacterChat extends StatefulWidget {
@@ -24,9 +25,16 @@ class _CharacterChatState extends State<CharacterChat> {
   );
 
 
-  final ChatUser _currentUser = ChatUser(id: '1', firstName: 'Yuliya', lastName: 'Litvin');
+  final ChatUser _currentUser = ChatUser(
+      id: '1',
+      firstName: 'Yuliya',
+      lastName: 'Litvin');
 
-  final ChatUser _gptChatUser = ChatUser(id: '2', firstName: 'Justice', lastName: 'Wargrave');
+  final ChatUser _gptChatUser = ChatUser(
+      id: '2',
+      firstName: 'Justice',
+      lastName: 'Wargrave',
+      profileImage: 'whodunit/images/character_portraits/JudgeJusticeWargrave.png');
 
 
   List<ChatMessage> _messages = <ChatMessage>[];
@@ -37,6 +45,39 @@ class _CharacterChatState extends State<CharacterChat> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        /*leading: Container(
+          child: Row(
+            children: [
+              IconButton(
+                icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              Container(
+                margin: EdgeInsets.only(right: 0),
+                child: Material(
+                  color: Colors.black,
+                  elevation: 8,
+                  shape: CircleBorder(),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: InkWell(
+                    splashColor: Colors.black26,
+                    onTap: () {
+                      /*Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));*/
+                    },
+                    child: Ink.image(
+                      image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
+                      /*height: 100,
+                                width: 100,*/
+                      height: 30,
+                      width: 30,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),*/
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
           onPressed: () => Navigator.of(context).pop(),
@@ -44,7 +85,45 @@ class _CharacterChatState extends State<CharacterChat> {
         /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
         backgroundColor: Color(0x44000000),
         /*backgroundColor: Colors.transparent,*/
-        title: Text("Character Chat", style: TextStyle(color: Colors.white),),
+        /*actions: [
+          IconButton(
+              onPressed: () {},
+              icon: Image.asset('images/character_portraits/JudgeJusticeWargrave.png'),),
+        ],*/
+        /*title: Text("Character Chat", style: TextStyle(color: Colors.white),),*/
+        title: Container(
+          child: Row(
+            children: [
+              Container(
+                margin: EdgeInsets.all(0),
+                child: Material(
+                  color: Colors.black,
+                  elevation: 8,
+                  shape: CircleBorder(),
+                  clipBehavior: Clip.antiAliasWithSaveLayer,
+                  child: InkWell(
+                    splashColor: Colors.black26,
+                    onTap: () {
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                    },
+                    child: Ink.image(
+                      image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
+                      /*height: 100,
+                                width: 100,*/
+                      height: 40,
+                      width: 40,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.only(left: 20),
+                child: Text("Character Chat", style: TextStyle(color: Colors.white)),
+              ),
+            ],
+          ),
+        ),
       ),
       body: Container(
         decoration: BoxDecoration(
