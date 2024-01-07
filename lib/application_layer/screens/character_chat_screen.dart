@@ -208,15 +208,23 @@ class _CharacterChatState extends State<CharacterChat> {
     });
     List<Messages> _messagesHistory = _messages.reversed.map((m) {
       if (m.user == _currentUser) {
-        return Messages(role: Role.user, content: m.text);
+        return Messages(role: Role.user, content: m.text, name: "response_instructions");
       } else {
         return Messages(role: Role.assistant, content: m.text);
       }
     }).toList();
     final request = ChatCompleteText(
-        model: GptTurbo0301ChatModel(),
+        /*model: GptTurbo0301ChatModel(),*/
+        model: GptTurbo0631Model(),
         messages: _messagesHistory,
         maxToken: 200,
+        functions: [
+          FunctionData(
+              name: "response_instructions",
+              description: "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!",
+          ),
+        ],
+        functionCall: FunctionCall.auto,
     );
     final response = await _openAI.onChatCompletion(request: request);
     for (var element in response!.choices) {
