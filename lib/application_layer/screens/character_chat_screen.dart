@@ -34,8 +34,9 @@ class _CharacterChatState extends State<CharacterChat> {
       id: '2',
       firstName: 'Justice',
       lastName: 'Wargrave',
-      profileImage: AssetImage("images/character_portraits/JudgeJusticeWargrave.png").toString());
- 
+      /*profileImage: AssetImage("images/character_portraits/JudgeJusticeWargrave.png").toString(),*/
+  );
+
 
   List<ChatMessage> _messages = <ChatMessage>[];
   List<ChatUser> _typingUsers = <ChatUser>[];
@@ -103,7 +104,8 @@ class _CharacterChatState extends State<CharacterChat> {
               icon: const Icon(
                 Icons.info_outline_rounded,
                 color: Colors.white,
-                size: 30,),
+                size: 30,
+              ),
               onPressed: () {
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
               },
@@ -131,22 +133,69 @@ class _CharacterChatState extends State<CharacterChat> {
             ),
           ),
           child: DashChat(
-              /*inputOptions: const InputOptions(
+              inputOptions: InputOptions(
                 inputToolbarStyle: BoxDecoration(
-                  color: Colors.blue,
+                  /*color: Colors.blue,*/
                 ),
-                sendButtonBuilder: ,
-              ),*/
+                /*sendButtonBuilder: yourSendButtonBuilder,*/
+              ),
               currentUser: _currentUser,
               typingUsers: _typingUsers,
-              messageOptions: const MessageOptions(
+              messageOptions: MessageOptions(
                 currentUserContainerColor: Colors.black54,
                 containerColor: Colors.black26,
                 textColor: Colors.white,
+                showOtherUsersAvatar: false,
+                showOtherUsersName: false,
+                avatarBuilder: yourAvatarBuilder,
               ),
               onSend: (ChatMessage m) {
                 getChatResponse(m);
               }, messages: _messages),
+        ),
+      ),
+    );
+  }
+
+  /*Widget yourSendButtonBuilder(Function send) {
+    return Center(
+        child: IconButton(
+            icon: const Icon(
+              Icons.send_rounded,
+              color: Colors.white,
+              size: 30,
+            ),
+          onPressed: () {},
+        ),
+    );
+  }*/
+
+  /*Widget Function(Function send) defaultSendButton({
+    required Color color,
+    IconData icon = Icons.send_rounded,
+    EdgeInsets? padding,
+}) =>
+      (Function fct) => InkWell(
+        onTap: () => fct(),
+        child: Padding(
+          padding: padding ??
+          const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          child: Icon(
+            Icons.send_rounded,
+            color: Colors.white,
+          ),
+        ),
+      );*/
+
+  Widget yourAvatarBuilder(ChatUser user, Function? onAvatarTap, Function? onAvatarLongPress) {
+    return Center(
+      child: Material(
+        shape: CircleBorder(),
+        clipBehavior: Clip.antiAliasWithSaveLayer,
+        child: Image.asset(
+          'images/character_portraits/JudgeJusticeWargrave.png',
+          height: 35,
+          width: 35,
         ),
       ),
     );

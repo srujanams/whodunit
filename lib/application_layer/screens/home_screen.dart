@@ -14,7 +14,7 @@ class WhodunitHome extends StatelessWidget {
     return MaterialApp(
       title: 'Living Room',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
         scaffoldBackgroundColor: Colors.black,
         useMaterial3: true,
       ),
