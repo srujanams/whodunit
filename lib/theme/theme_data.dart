@@ -7,13 +7,13 @@ ThemeData darkTheme = ThemeData(
     bodyLarge: TextStyle(fontSize: 18, color: Colors.white70),
   ),
   appBarTheme: const AppBarTheme(
-    color: Color(0xFF1f3c4a),
+    color: Color(0xff194631),
     iconTheme: IconThemeData(color: Colors.white),
-    titleTextStyle: TextStyle(fontSize: 18 , fontWeight: FontWeight.bold, color: Colors.white),
+    titleTextStyle: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
   ),
 
   colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF1f3c4a),
+      seedColor: const Color(0xff163929),
       brightness: Brightness.dark
   ),
 );
