@@ -60,7 +60,7 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
           IconButton(
             icon: const Icon(
               Icons.tips_and_updates_rounded,
-              color: Colors.white,
+              color: Colors.yellow,
             ),
             onPressed: () {
               _dialogBuilder(context);
@@ -182,7 +182,7 @@ Future<void> _dialogBuilder(BuildContext context) {
           ),
         ],
       ),
-      title: const Text('Tip',
+      title: const Text('Tip ',
         style: TextStyle(
           fontFamily: 'CenturySchoolbook',
           fontSize: 20.0,
