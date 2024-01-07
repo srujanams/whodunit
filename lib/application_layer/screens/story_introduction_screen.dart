@@ -1,0 +1,193 @@
+import 'package:flutter/material.dart';
+import 'package:whodunit/data_layer/story_paragraphs.dart';
+import 'package:whodunit/data_layer/animated_story_paragraph.dart';
+
+class StoryIntroduction extends StatefulWidget {
+  const StoryIntroduction({super.key});
+
+  @override
+  State<StoryIntroduction> createState() => _StoryIntroductionState();
+}
+
+class _StoryIntroductionState extends State<StoryIntroduction> {
+  late List<AnimatedStoryParagraph> _paragraphs;
+  int _index = 0;
+  int _tapCount = 0;
+  bool isPreviousClickable = false;
+  bool isNextClickable = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _paragraphs = animatedParagraphs(onTap: () {
+      setState(() {
+        _tapCount++;
+      });
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _dialogBuilder(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final animatedParagraph = _paragraphs[_index];
+    if(_index != 0) isPreviousClickable = true;
+    if(_index == 0) isPreviousClickable = false;
+    if(_index == 2) isNextClickable = false;
+
+    return Container(
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/background_V2.png"),
+          fit: BoxFit.cover,
+        ),
+      ),
+    child: Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        automaticallyImplyLeading: false,
+        centerTitle: true,
+        title: const Text(
+          'The Story',
+          style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              fontFamily: 'CenturySchoolbook',
+          ),
+        ),
+      ),
+      body:
+          Stack(
+            children: <Widget>[
+              Container(
+                  padding: const EdgeInsets.all(16.0),
+                  margin: const EdgeInsets.all(16.0),
+                  child: Container(
+                    key: ValueKey(animatedParagraph.id),
+                    child: animatedParagraph.child,
+                  )
+                  ),
+              Container(
+                alignment: Alignment.bottomCenter,
+                  child: Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Opacity(
+                          opacity: isPreviousClickable ? 1.0 : 0.5,
+                        child: TextButton(
+                            onPressed: () {
+                              isPreviousClickable ? previousButtonFunction() : null;
+                            },
+                            child: const Text(
+                              'Previous',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'CenturySchoolbook',
+                                fontSize: 18.0,
+                              ),
+                            )
+                        )
+                      )
+                      ),
+                      Expanded(
+                        child: Opacity(
+                          opacity: isNextClickable ? 1.0 : 0.5,
+                          child: TextButton(
+                                  onPressed: () {
+                                    isNextClickable ? nextButtonFunction() : null;
+                                  },
+                                  child: const Text(
+                                    'Next',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontFamily: 'CenturySchoolbook',
+                                      fontSize: 18.0,
+                                    ),
+                                  )
+                              )
+                        )
+                      ),
+                    ],
+                  )
+              )
+            ],
+          )
+      )
+    );
+  }
+
+  Future<void> previousButtonFunction() async {
+    if(_index > 0){
+      setState(() {
+        _index = --_index % _paragraphs.length;
+        _tapCount = 0;
+        if(_index > 0){
+          isPreviousClickable = true;
+        }
+        if(_index != 2){
+          isNextClickable = true;
+        }
+      });
+    }
+    else {
+      isPreviousClickable = false;
+    }
+  }
+  Future<void> nextButtonFunction() async {
+    if(_index < 2){
+      setState(() {
+        _index = ++_index % _paragraphs.length;
+        _tapCount = 0;
+      });
+    }
+    else {
+      isNextClickable = false;
+    }
+  }
+}
+
+Future<void> _dialogBuilder(BuildContext context) {
+  return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+    return AlertDialog(
+      content: const Stack(
+        children: <Widget>[
+          Text(
+            'To skip the animation and see the entire paragraph, '
+                'tap on the animated text.',
+            style: TextStyle(
+              fontFamily: 'CenturySchoolbook',
+              fontSize: 18.0,
+            ),
+          ),
+        ],
+      ),
+      title: const Text('Tip',
+        style: TextStyle(
+          fontFamily: 'CenturySchoolbook',
+          fontSize: 20.0,
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          style: TextButton.styleFrom(
+            textStyle: Theme.of(context).textTheme.labelLarge,
+          ),
+          child: const Text('OK',
+            style: TextStyle(
+              fontFamily: 'CenturySchoolbook',
+              fontSize: 18.0,
+            ),
+          ),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+      ],
+      );
+    },
+  );
+}
