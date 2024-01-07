@@ -56,6 +56,17 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
         centerTitle: true,
+        actions: <Widget>[
+          IconButton(
+            icon: const Icon(
+              Icons.tips_and_updates_rounded,
+              color: Colors.white,
+            ),
+            onPressed: () {
+              _dialogBuilder(context);
+            },
+          )
+        ],
         title: const Text(
           'The Story',
           style: TextStyle(
@@ -92,7 +103,7 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
                               style: TextStyle(
                                 color: Colors.white,
                                 fontFamily: 'CenturySchoolbook',
-                                fontSize: 18.0,
+                                fontSize: 20.0,
                               ),
                             )
                         )
@@ -110,7 +121,7 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontFamily: 'CenturySchoolbook',
-                                      fontSize: 18.0,
+                                      fontSize: 20.0,
                                     ),
                                   )
                               )
