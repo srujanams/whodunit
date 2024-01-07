@@ -12,7 +12,6 @@ class StoryIntroduction extends StatefulWidget {
 class _StoryIntroductionState extends State<StoryIntroduction> {
   late List<AnimatedStoryParagraph> _paragraphs;
   int _index = 0;
-  int _tapCount = 0;
   bool isPreviousClickable = false;
   bool isNextClickable = true;
 
@@ -20,9 +19,6 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
   void initState() {
     super.initState();
     _paragraphs = animatedParagraphs(onTap: () {
-      setState(() {
-        _tapCount++;
-      });
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _dialogBuilder(context);
@@ -41,6 +37,17 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
         image: DecorationImage(
           image: AssetImage("assets/background_V2.png"),
           fit: BoxFit.cover,
+        ),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+        gradient: RadialGradient(
+        center: const Alignment(0, 0),
+        colors: [
+        Colors.black.withOpacity(0.3),
+        Colors.black.withOpacity(0.9),
+        ],
+        radius: 1.0,
         ),
       ),
     child: Scaffold(
@@ -114,6 +121,7 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
               )
             ],
           )
+         )
       )
     );
   }
@@ -122,7 +130,6 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
     if(_index > 0){
       setState(() {
         _index = --_index % _paragraphs.length;
-        _tapCount = 0;
         if(_index > 0){
           isPreviousClickable = true;
         }
@@ -139,7 +146,6 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
     if(_index < 2){
       setState(() {
         _index = ++_index % _paragraphs.length;
-        _tapCount = 0;
       });
     }
     else {
