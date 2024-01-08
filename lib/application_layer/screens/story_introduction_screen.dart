@@ -182,11 +182,22 @@ Future<void> _dialogBuilder(BuildContext context) {
           ),
         ],
       ),
-      title: const Text('Tip ',
-        style: TextStyle(
-          fontFamily: 'CenturySchoolbook',
-          fontSize: 20.0,
+      title: RichText(
+        text: const TextSpan(
+          children: [
+            TextSpan(
+              text: 'Tip ',
+              style: TextStyle(
+                fontFamily: 'CenturySchoolbook',
+                fontSize: 20.0,
+              ),
+            ),
+            WidgetSpan(
+              child: Icon(Icons.tips_and_updates_rounded, color: Colors.yellow,),
+            ),
+          ],
         ),
+        textAlign: TextAlign.center,
       ),
       actions: <Widget>[
         TextButton(
