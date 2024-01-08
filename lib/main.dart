@@ -1,37 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:stream_chat_flutter/stream_chat_flutter.dart';
-import 'application_layer/screens/chat_screen.dart';
-import 'application_layer/screens/home_screen.dart';
-import 'data_layer/config.dart';
 
-Future<void> main() async {
-  /*final client = StreamChatClient(
-    Config.apiKey,
-    logLevel: Level.INFO,
-  );
+import 'package:whodunit/screens/living_room_home_screen.dart';
 
-  await client.connectUser(
-    User(
-      id: 'detective',
-      extraData: {
-        "name": "Detective",
-        "image": "https://fastly.picsum.photos/id/372/200/200.jpg?hmac=QFGGlcWGNWBK0oDD1jghIaCvGIFU5iJJcd2VhF5oH6o",
-      },
-    ),
-    Config.userToken,
-  );
+void main() {
+  runApp(const Whodunit());
+}
 
-  final channel = client.channel(
-    'messaging',
-    id: 'murdermystery',
-    extraData: {
-      "name": "Murder Mystery",
-      "image": "https://fastly.picsum.photos/id/372/200/200.jpg?hmac=QFGGlcWGNWBK0oDD1jghIaCvGIFU5iJJcd2VhF5oH6o",
-    },
-  );
+class Whodunit extends StatelessWidget {
+  const Whodunit({super.key});
 
-  channel.watch();*/
-
-  /*runApp(MyChat(client, channel));*/
-  runApp(const WhodunitHome());
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Whodunit',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        scaffoldBackgroundColor: Colors.black,
+        useMaterial3: true,
+      ),
+      home: const LivingRoom(title: 'Living Room'),
+    );
+  }
 }

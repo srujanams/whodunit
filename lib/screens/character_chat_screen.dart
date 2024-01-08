@@ -2,8 +2,7 @@ import 'package:chat_gpt_sdk/chat_gpt_sdk.dart';
 import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
-import 'package:whodunit/application_layer/screens/character_profile_screen.dart';
-import 'package:stream_chat_flutter/stream_chat_flutter.dart';
+import 'package:whodunit/screens/character_profile_screen.dart';
 
 class CharacterChat extends StatefulWidget {
   const CharacterChat({super.key});
@@ -31,10 +30,10 @@ class _CharacterChatState extends State<CharacterChat> {
       lastName: 'Litvin');
 
   final ChatUser _gptChatUser = ChatUser(
-      id: '2',
-      firstName: 'Justice',
-      lastName: 'Wargrave',
-      /*profileImage: AssetImage("images/character_portraits/JudgeJusticeWargrave.png").toString(),*/
+    id: '2',
+    firstName: 'Justice',
+    lastName: 'Wargrave',
+    /*profileImage: AssetImage("images/character_portraits/JudgeJusticeWargrave.png").toString(),*/
   );
 
 
@@ -70,7 +69,7 @@ class _CharacterChatState extends State<CharacterChat> {
                       Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
                     },
                     child: Ink.image(
-                      image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
+                      image: AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -83,15 +82,15 @@ class _CharacterChatState extends State<CharacterChat> {
               Container(
                 margin: EdgeInsets.only(left: 10),
                 child: TextButton(
-                    child: Text("Justice Wargrave",
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontFamily: 'New Century Schoolbook',
-                            letterSpacing: 1)),
-                onPressed: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
-                      },
+                  child: Text("Justice Wargrave",
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontFamily: 'New Century Schoolbook',
+                          letterSpacing: 1)),
+                  onPressed: () {
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                  },
                 ),
               ),
             ],
@@ -116,7 +115,7 @@ class _CharacterChatState extends State<CharacterChat> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("images/backgrounds/background_V1.png"),
+            image: AssetImage("lib/images/backgrounds/background_V1.png"),
             opacity: 1,
             fit: BoxFit.cover,
           ),
@@ -193,7 +192,7 @@ class _CharacterChatState extends State<CharacterChat> {
         shape: CircleBorder(),
         clipBehavior: Clip.antiAliasWithSaveLayer,
         child: Image.asset(
-          'images/character_portraits/JudgeJusticeWargrave.png',
+          'lib/images/character_portraits/JudgeJusticeWargrave.png',
           height: 35,
           width: 35,
         ),
@@ -214,24 +213,24 @@ class _CharacterChatState extends State<CharacterChat> {
       }
     }).toList();
     final request = ChatCompleteText(
-        /*model: GptTurbo0301ChatModel(),*/
-        model: GptTurbo0631Model(),
-        messages: _messagesHistory,
-        maxToken: 200,
-        functions: [
-          FunctionData(
-              name: "response_instructions",
-              description: "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!",
-          ),
-        ],
-        functionCall: FunctionCall.auto,
+      /*model: GptTurbo0301ChatModel(),*/
+      model: GptTurbo0631Model(),
+      messages: _messagesHistory,
+      maxToken: 200,
+      functions: [
+        FunctionData(
+          name: "response_instructions",
+          description: "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!",
+        ),
+      ],
+      functionCall: FunctionCall.auto,
     );
     final response = await _openAI.onChatCompletion(request: request);
     for (var element in response!.choices) {
       if (element.message != null) {
         setState(() {
           _messages.insert(
-              0, ChatMessage(
+            0, ChatMessage(
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content),
