@@ -75,34 +75,34 @@ flutter:
   # https://flutter.dev/assets-and-images/#from-packages
 
   assets:
-    - images/backgrounds/background_V1.png
-    - images/backgrounds/background_V2.png
-    - images/backgrounds/LivingRoom_V2.png
-    - images/character_portraits/JudgeJusticeWargrave.png
-    - images/character_portraits/EthelRogers.png
-    - images/character_portraits/VeraClaythorne.png
-    - images/character_portraits/ThomasRogers.png
-    - images/character_portraits/PhilipLombard.png
-    - images/character_portraits/WilliamHenryBlore.png
-    - images/character_portraits/EmilyBrent.png
-    - images/character_portraits/AnthonyMarston.png
-    - images/character_portraits/GeneralJohnGordonMacarthur.png
-    - images/character_portraits/DrEdwardGeorgeArmstrong.png
-    - images/character_portraits/User_Inspector_male.png
-    - images/character_portraits/User_Inspector_female.png
-    - images/icons/poem.png
-    - images/icons/poem_icon.png
-    - images/icons/poem_icon_2.png
-    - images/icons/poem_icon_3.png
-    - images/icons/poem_icon_4.png
-    - images/icons/poem_icon_5.png
-    - images/icons/poem_icon_6.png
-    - images/icons/book.png
-    - images/icons/story_intro_icon.png
-    - images/icons/story_intro_icon2.png
-    - images/icons/story_intro_icon3.png
-    - images/logo/whodunit-text-logo.png
-    - images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png
+    - lib/images/backgrounds/background_V1.png
+    - lib/images/backgrounds/background_V2.png
+    - lib/images/backgrounds/LivingRoom_V2.png
+    - lib/images/character_portraits/JudgeJusticeWargrave.png
+    - lib/images/character_portraits/EthelRogers.png
+    - lib/images/character_portraits/VeraClaythorne.png
+    - lib/images/character_portraits/ThomasRogers.png
+    - lib/images/character_portraits/PhilipLombard.png
+    - lib/images/character_portraits/WilliamHenryBlore.png
+    - lib/images/character_portraits/EmilyBrent.png
+    - lib/images/character_portraits/AnthonyMarston.png
+    - lib/images/character_portraits/GeneralJohnGordonMacarthur.png
+    - lib/images/character_portraits/DrEdwardGeorgeArmstrong.png
+    - lib/images/character_portraits/User_Inspector_male.png
+    - lib/images/character_portraits/User_Inspector_female.png
+    - lib/images/icons/poem.png
+    - lib/images/icons/poem_icon.png
+    - lib/images/icons/poem_icon_2.png
+    - lib/images/icons/poem_icon_3.png
+    - lib/images/icons/poem_icon_4.png
+    - lib/images/icons/poem_icon_5.png
+    - lib/images/icons/poem_icon_6.png
+    - lib/images/icons/book.png
+    - lib/images/icons/story_intro_icon.png
+    - lib/images/icons/story_intro_icon2.png
+    - lib/images/icons/story_intro_icon3.png
+    - lib/images/logo/whodunit-text-logo.png
+    - lib/images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a
@@ -127,7 +127,7 @@ flutter:
   fonts:
     - family: New Century Schoolbook
       fonts:
-        - asset: fonts/new_century_schoolbook/C059-BdIta.ttf
-        - asset: fonts/new_century_schoolbook/C059-Bold.ttf
-        - asset: fonts/new_century_schoolbook/C059-Italic.ttf
-        - asset: fonts/new_century_schoolbook/C059-Roman.ttf
+        - asset: lib/fonts/new_century_schoolbook/C059-BdIta.ttf
+        - asset: lib/fonts/new_century_schoolbook/C059-Bold.ttf
+        - asset: lib/fonts/new_century_schoolbook/C059-Italic.ttf
+        - asset: lib/fonts/new_century_schoolbook/C059-Roman.ttf
