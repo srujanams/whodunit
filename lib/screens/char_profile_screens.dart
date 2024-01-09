@@ -36,7 +36,7 @@ class CharScreen extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(left: 10, top:0),
+                  padding: const EdgeInsets.only(left: 10, top: 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -45,7 +45,7 @@ class CharScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
-                          fontFamily: 'Georgia', // Change to your preferred serif font
+                          fontFamily: 'C059', // Change to your preferred serif font
                           color: Colors.white,
                         ),
                       ),
@@ -59,6 +59,11 @@ class CharScreen extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 15),
+                      if (user.status == 'Dead') ...[
+                        _buildSection('Manner of Death', '${user.mannerOfDeath}'),
+                        SizedBox(height: 15),
+                      ],
+                      //SizedBox(height: 15),
                       _buildSection('Background', '${user.background}'),
                       SizedBox(height: 15),
                       _buildSection('Accusation', '${user.accusation}'),
@@ -88,6 +93,11 @@ class CharScreen extends StatelessWidget {
                         ))
                             .toList(),
                       ),
+                      SizedBox(height: 15),
+                      if (user.status == 'Dead') ...[
+                        _buildSection('Poem', '"${user.poem}"'),
+                      ],
+                      SizedBox(height: 20),
                     ],
                   ),
                 ),
@@ -107,7 +117,6 @@ class CharScreen extends StatelessWidget {
           fontWeight: FontWeight.bold,
           fontFamily: 'Georgia', // Change to your preferred serif font
           color: Colors.white,
-
         ),
         children: [
           TextSpan(text: '$heading: '),
