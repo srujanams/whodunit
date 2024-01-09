@@ -185,19 +185,19 @@ Future<void> _dialogBuilder(BuildContext context) {
       title: RichText(
         text: const TextSpan(
           children: [
+            WidgetSpan(
+              child: Icon(Icons.tips_and_updates_rounded, color: Colors.yellow,),
+            ),
             TextSpan(
-              text: 'Tip ',
+              text: '  Tip',
               style: TextStyle(
                 fontFamily: 'CenturySchoolbook',
                 fontSize: 20.0,
               ),
             ),
-            WidgetSpan(
-              child: Icon(Icons.tips_and_updates_rounded, color: Colors.yellow,),
-            ),
           ],
         ),
-        textAlign: TextAlign.center,
+        textAlign: TextAlign.left,
       ),
       actions: <Widget>[
         TextButton(
