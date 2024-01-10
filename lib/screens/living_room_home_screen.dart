@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:whodunit/screens/character_chat_screen.dart';
+import 'package:whodunit/screens/chats/justice_chat.dart';
 import 'package:whodunit/screens/chats/vera_chat.dart';
 import 'package:whodunit/screens/chats/philip_chat.dart';
 import 'package:whodunit/screens/chats/emily_chat.dart';
@@ -218,7 +218,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                             child: InkWell(
                                               splashColor: Colors.black26,
                                               onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
                                               },
                                               child: Ink.image(
                                                 image: AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),

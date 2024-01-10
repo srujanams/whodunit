@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profile_screen.dart';
 
-class CharacterChat extends StatefulWidget {
-  const CharacterChat({super.key});
+class JusticeChat extends StatefulWidget {
+  const JusticeChat({super.key});
 
   @override
-  State<CharacterChat> createState() => _CharacterChatState();
+  State<JusticeChat> createState() => _JusticeChatState();
 }
 
-class _CharacterChatState extends State<CharacterChat> {
+class _JusticeChatState extends State<JusticeChat> {
 
   final _openAI = OpenAI.instance.build(
     token: OPENAI_API_KEY,
