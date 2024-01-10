@@ -10,9 +10,9 @@ import 'package:whodunit/screens/chats/anthony_chat.dart';
 import 'package:whodunit/screens/chats/william_chat.dart';
 import 'package:whodunit/screens/chats/thomas_chat.dart';
 import 'package:whodunit/screens/chats/ethel_chat.dart';
-import 'package:whodunit/screens/character_profile_screen.dart';
-import 'package:whodunit/screens/poem_screen.dart';
-import 'package:whodunit/screens/story_intro_screen.dart';
+import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
+import 'package:whodunit/screens/poem.dart';
+import 'package:whodunit/screens/story_intro.dart';
 
 class LivingRoom extends StatefulWidget {
   const LivingRoom({super.key, required this.title});

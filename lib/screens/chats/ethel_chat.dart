@@ -2,7 +2,7 @@ import 'package:chat_gpt_sdk/chat_gpt_sdk.dart';
 import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
-import 'package:whodunit/screens/character_profile_screen.dart';
+import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 
 class EthelChat extends StatefulWidget {
   const EthelChat({super.key});

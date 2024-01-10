@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:whodunit/screens/living_room_home_screen.dart';
+import 'package:whodunit/screens/living_room__home.dart';
 
 void main() {
   runApp(const Whodunit());
