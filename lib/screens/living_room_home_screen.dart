@@ -7,6 +7,7 @@ import 'package:whodunit/screens/chats/emily_chat.dart';
 import 'package:whodunit/screens/chats/john_chat.dart';
 import 'package:whodunit/screens/chats/edward_chat.dart';
 import 'package:whodunit/screens/chats/anthony_chat.dart';
+import 'package:whodunit/screens/chats/william_chat.dart';
 import 'package:whodunit/screens/character_profile_screen.dart';
 import 'package:whodunit/screens/poem_screen.dart';
 import 'package:whodunit/screens/story_intro_screen.dart';
@@ -353,7 +354,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                             child: InkWell(
                                               splashColor: Colors.black26,
                                               onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterChat()));
+                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
                                               },
                                               child: Ink.image(
                                                 image: AssetImage("lib/images/character_portraits/WilliamHenryBlore.png"),
