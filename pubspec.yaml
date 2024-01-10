@@ -92,10 +92,12 @@ flutter:
   fonts:
      - family: C059
        fonts:
-       - asset: fonts/C059-Bdlta.ttf
        - asset: fonts/C059-Bold.ttf
+         weight: 900
        - asset: fonts/C059-Italic.ttf
+         style: italic
        - asset: fonts/C059-Roman.ttf
+
 
 
   #         style: italic

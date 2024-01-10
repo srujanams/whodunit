@@ -13,7 +13,10 @@ class CharScreen extends StatelessWidget {
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
-        iconTheme: const IconThemeData(color: Colors.white),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios, color: Colors.white),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
       ),
       body: Stack(
         fit: StackFit.expand,
@@ -22,48 +25,35 @@ class CharScreen extends StatelessWidget {
             'assets/backgrounds/background_V2.png',
             fit: BoxFit.cover,
           ),
+          Container(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(0, 0),
+                colors: [
+                  Colors.black.withOpacity(0.3),
+                  Colors.black.withOpacity(0.9),
+                ],
+                radius: 1.0,
+              ),
+            ),
+          ),
           SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height / 2,
-                  child: Container(
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 25),
-                      child: Image.asset(user.imageUrl),
-                    ),
-                  ),
-                ),
+                _buildCharacterImage(context),
                 Padding(
-                  padding: const EdgeInsets.only(left: 10, top: 0),
+                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        '${user.name}',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: 'C059', // Change to your preferred serif font
-                          color: Colors.white,
-                        ),
-                      ),
-                      Text(
-                        'Status: ${user.status}',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.normal,
-                          fontFamily: 'Georgia', // Change to your preferred serif font
-                          color: Colors.white,
-                        ),
-                      ),
+                      _buildText(user.name, fontSize: 28, fontWeight: FontWeight.bold),
+                      _buildSection('Status', ' ${user.status}'),
                       SizedBox(height: 15),
                       if (user.status == 'Dead') ...[
                         _buildSection('Manner of Death', '${user.mannerOfDeath}'),
                         SizedBox(height: 15),
                       ],
-                      //SizedBox(height: 15),
                       _buildSection('Background', '${user.background}'),
                       SizedBox(height: 15),
                       _buildSection('Accusation', '${user.accusation}'),
@@ -72,30 +62,10 @@ class CharScreen extends StatelessWidget {
                       SizedBox(height: 15),
                       _buildSection('Personality', ''),
                       SizedBox(height: 5),
-                      Wrap(
-                        spacing: 8.0,
-                        runSpacing: 8.0,
-                        children: user.personality
-                            .map((interest) => Container(
-                          padding: const EdgeInsets.all(8.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Colors.white),
-                          ),
-                          child: Text(
-                            interest,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontFamily: 'Georgia', // Change to your preferred serif font
-                              color: Colors.white,
-                            ),
-                          ),
-                        ))
-                            .toList(),
-                      ),
+                      _buildPersonalityWrap(),
                       SizedBox(height: 15),
                       if (user.status == 'Dead') ...[
-                        _buildSection('Poem', '"${user.poem}"'),
+                        _buildSection('Poem', '\n${user.poem}', textStyle: TextStyle(fontSize: 18, fontFamily: 'C059', fontWeight: FontWeight.normal, fontStyle: FontStyle.italic)),
                       ],
                       SizedBox(height: 20),
                     ],
@@ -109,28 +79,75 @@ class CharScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSection(String heading, String text) {
+  Widget _buildCharacterImage(BuildContext context) {
+    return SizedBox(
+      height: MediaQuery.of(context).size.height / 2,
+      child: Container(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 25),
+          child: Image.asset(user.imageUrl),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildText(String text, {double? fontSize, FontWeight? fontWeight}) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: fontSize ?? 18,
+        fontWeight: fontWeight,
+        fontFamily: 'C059',
+        color: Colors.white,
+      ),
+    );
+  }
+
+  Widget _buildSection(String heading, String text, {TextStyle? textStyle}) {
     return RichText(
       text: TextSpan(
         style: TextStyle(
-          fontSize: 16,
+          fontSize: 18,
           fontWeight: FontWeight.bold,
-          fontFamily: 'Georgia', // Change to your preferred serif font
+          fontFamily: 'C059',
           color: Colors.white,
         ),
         children: [
           TextSpan(text: '$heading: '),
           TextSpan(
             text: text,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.normal,
-              fontFamily: 'Georgia', // Change to your preferred serif font
-              color: Colors.white,
-            ),
+            style: textStyle ?? TextStyle(fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'C059', color: Colors.white),
           ),
         ],
       ),
+      textAlign: TextAlign.justify,
+    );
+  }
+
+  Widget _buildPersonalityWrap() {
+    return Wrap(
+      spacing: 8.0,
+      runSpacing: 8.0,
+      children: user.personality.map(
+            (interest) => Container(
+          padding: const EdgeInsets.all(8.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.white),
+            gradient: LinearGradient(
+              colors: [Colors.black, Color(0xFF003626)],
+            ),
+          ),
+          child: Text(
+            interest,
+            style: TextStyle(
+              fontSize: 18,
+              fontFamily: 'C059',
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ).toList(),
     );
   }
 }

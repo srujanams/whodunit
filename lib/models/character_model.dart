@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
+
 
 class User extends Equatable {
 
@@ -105,7 +105,7 @@ class User extends Equatable {
       background: 'A wealthy and carefree young man known for his reckless behavior.',
       accusation: ' Struck and killed two young children while recklessly speeding.',
       reason: '“Got a wire. From a pal of mine. Badger Berkeley. Surprised me at the time because I had an idea the old horse had gone to Norway. Told me to roll up here.”',
-      poem: "Ten little Soldier Boys went out to dine \n One choked his little self and then there were nine.",
+      poem: "Ten little Soldier Boys went out to dine;\nOne choked his little self and then there were nine.",
       personality: ['Confident', 'Impulsive', 'Indifferent to Consequences'],
     ),
 
@@ -117,20 +117,20 @@ class User extends Equatable {
       background: 'A timid and reserved housekeeper with a nervous disposition. Married to Thomas Rogers. ',
       accusation: 'Accomplice to the death of her former employer, Jennifer Brady.',
       reason: '“My wife and I were engaged by letter, through an agency. The Regina Agency in Plymouth. We were to arrive on a certain day. We did. Everything was in order here. Plenty of food in stock and everything very nice. Just needed dusting and that.”',
-      poem: "Nine little Soldier Boys sat up very late \n One overslept himself and then there were eight.",
-      personality: ['Submissive', 'guilt-ridden', 'easily influenced by her husband'],
+      poem: "Nine little Soldier Boys sat up very late;\nOne overslept himself and then there were eight.",
+      personality: ['Submissive', 'Guilt-ridden', 'Easily influenced by her husband'],
     ),
 
     User(
       imageUrl: ('assets/character_portraits/GeneralJohnGordonMacarthur.png') ,
-      name: 'General John Gordon MacArthur ',
+      name: 'General John Gordon Macarthur ',
       status: 'Dead',
       mannerOfDeath: 'Killed by a heavy blow to the head',
       background: 'Retired army officer. He lived in East Devon just on the border to Dorset.',
       accusation: 'Discovered that his wife was having an affair with an officer under his command, then sent the man on a mission to almost certain death.',
-      reason: '““Got a letter—from this fellow Owen—mentioned some old pals of mine who were to be here—hoped I’d excuse informal invitation.”',
-      poem: "Eight little Soldier Boys travelling in Devon \n One said he'd stay there and then there were seven.",
-      personality: ['Authoritative', 'proud', 'struggling with wartime guilt'],
+      reason: '“Got a letter—from this fellow Owen—mentioned some old pals of mine who were to be here—hoped I’d excuse informal invitation.”',
+      poem: "Eight little Soldier Boys travelling in Devon;\nOne said he'd stay there and then there were seven.",
+      personality: ['Authoritative', 'Proud', 'Struggling with wartime guilt'],
     ),
 
     User(
@@ -141,8 +141,8 @@ class User extends Equatable {
       background: 'The stoic and loyal butler. Married to Ethel Rogers.' ,
       accusation: 'Accomplice to the death of his former employer, Jennifer Brady.',
       reason: '“My wife and I were engaged by letter, through an agency. The Regina Agency in Plymouth. We were to arrive on a certain day. We did. Everything was in order here. Plenty of food in stock and everything very nice. Just needed dusting and that.”' ,
-      poem: 'Seven little Soldier Boys chopping up sticks \n One chopped himself in halves and then there were six.' ,
-      personality: ['Stoic', 'reserved', 'obedient'] ,
+      poem: 'Seven little Soldier Boys chopping up sticks;\nOne chopped himself in halves and then there were six.' ,
+      personality: ['Stoic', 'Reserved', 'Obedient'] ,
     ),
 
     User(
@@ -153,8 +153,8 @@ class User extends Equatable {
       background: 'a 65 year old stern and religious woman. Her father had been a Colonel, of the old school. She was the niece of Tom Brent, and a friend of Elsie MacPherson.',
       accusation: 'Dismissed her teenage maid for becoming pregnant out of wedlock, this causing the maid to drown herself.' ,
       reason: '“I received a letter with a signature that was not very easy to read. It purported to be from a woman I had met at a certain summer resort two or three years ago. I took the name to be either Ogden or Oliver. I am acquainted with a Mrs. Oliver and also with a Miss Ogden. I am quite certain that I have never met, or become friendly with any one of the name of Owen.”' ,
-      poem: 'Six little Soldier Boys playing with a hive\nA bumblebee stung one and then there were five.',
-      personality: ['Rigid in her beliefs', 'morally righteous', 'unyielding'] ,
+      poem: 'Six little Soldier Boys playing with a hive;\nA bumblebee stung one and then there were five.',
+      personality: ['Rigid in her beliefs', 'Morally righteous', 'Unyielding'] ,
     ),
 
     User(
@@ -165,8 +165,8 @@ class User extends Equatable {
         background: 'A retired judge known for his impartiality and analytical mind. A friend of Lady Culmington.',
         accusation: 'Manipulated a trial to convict an innocent man, leading to the man\'s execution.' ,
         reason: '“Dearest Lawrence … such years since I heard anything of you … must come to Soldier Island … the most enchanting place … so much to talk over … old days … communion with nature … bask in sunshine …12.40 from Paddington … meet you at Oakbridge …- Constance Culmington”',
-        poem: 'Five little Soldier Boys going in for law \nOne got in Chancery and then there were four.' ,
-        personality: ['Authoritative', 'keen on justice', 'seemingly impartial'] ,
+        poem: 'Five little Soldier Boys going in for law;\nOne got in Chancery and then there were four.' ,
+        personality: ['Authoritative', 'Keen on justice', 'Seemingly impartial'] ,
     ),
 
     User(
@@ -177,8 +177,8 @@ class User extends Equatable {
       background: 'A successful surgeon with a practice in Harley Street.',
       accusation: 'Operated on a patient while drunk, resulting in her death.',
       reason: '“I was called in professionally. A colleague of mine was mentioned in the letter.”',
-      poem: 'Four little Soldier Boys going out to sea\nA red herring swallowed one and then there were three.',
-      personality: ['Professional', 'guilt-ridden', 'battling alcoholism'] ,
+      poem: 'Four little Soldier Boys going out to sea;\nA red herring swallowed one and then there were three.',
+      personality: ['Professional', 'Guilt-ridden', 'Battling alcoholism'] ,
     ),
 
     User(
@@ -189,8 +189,8 @@ class User extends Equatable {
       background: 'A former police inspector turned private investigator.',
       accusation: 'Gave false testimony that led to the wrongful conviction and death of an innocent man.',
       reason: '“I’m an ex-CID man. I run a detective agency in Plymouth. I was put on this job by this man Owen. Enclosed a handsome money order for expenses and instructed me as to what he wanted done. I was to join the house party, posing as a guest. I was given all your names. I was to watch you all.”' ,
-      poem: 'Three little Soldier Boys walking in the zoo\nA big bear hugged one and then there were two.' ,
-      personality: ['Observant', 'cunning', 'secretive'],
+      poem: 'Three little Soldier Boys walking in the zoo;\nA big bear hugged one and then there were two.' ,
+      personality: ['Observant', 'Cunning', 'Secretive'],
     ),
 
     User(
@@ -201,8 +201,8 @@ class User extends Equatable {
       background: ' A resourceful and mercenary adventurer.',
       accusation: 'As a soldier of Fortune/mercenary, stole food from a group of East African tribesmen he was working with, then left them to die.',
       reason: '“Invitation, mention of mutual friends. I fell for it all right. ”' ,
-      poem: 'Two little Soldier Boys sitting in the sun\nOne got frizzled up and then there was one.' ,
-      personality: ['Detached', 'pragmatic','self-interested'],
+      poem: 'Two little Soldier Boys sitting in the sun;\nOne got frizzled up and then there was one.' ,
+      personality: ['Detached', 'Pragmatic','Self-interested'],
     ),
 
     User(
@@ -213,8 +213,8 @@ class User extends Equatable {
       background: 'A one-time governess turned girl\'s school sports mistress.' ,
       accusation: 'Deliberately drowned her young charge, Cyril Hamilton, so that his uncle could inherit the family estate and marry her.' ,
       reason: '“I got this letter from the Skilled Women\'s Agency. Seems they recommended me to a certain Ms. Una Nancy Owen. Yes, they know her personally, or so they claim. Anyway, she offered me a job, and the pay was too good to pass up. So, here I am. She said I\'d be met at Oakbridge station on August 8th. Sent me some cash for expenses too.”',
-      poem: 'One little Soldier Boy left all alone\nHe went out and hanged himself and then there were none.' ,
-      personality: ['Poised', 'intelligent', 'haunted by guilt'],
+      poem: 'One little Soldier Boy left all alone;\nHe went out and hanged himself and then there were none.' ,
+      personality: ['Poised', 'Intelligent', 'Haunted by guilt'],
     ),
 
 

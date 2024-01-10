@@ -22,6 +22,18 @@ class LivingRoomHomeScreen extends StatelessWidget {
             'assets/backgrounds/LivingRoom_V2.png', // Add your background image path
             fit: BoxFit.cover,
           ),
+          Container(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(0, 0),
+                colors: [
+                  Colors.black.withOpacity(0.3),
+                  Colors.black.withOpacity(0.9),
+                ],
+                radius: 1.0,
+              ),
+            ),
+          ),
           ListView.builder(
             itemCount: characters.length,
             itemBuilder: (context, index) => ListTile(
