@@ -9,21 +9,13 @@ class CharScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.white),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
       body: Stack(
-        fit: StackFit.expand,
         children: [
           Image.asset(
             'assets/backgrounds/background_V2.png',
             fit: BoxFit.cover,
+            height: double.infinity,
+            width: double.infinity,
           ),
           Container(
             decoration: BoxDecoration(
@@ -37,58 +29,66 @@ class CharScreen extends StatelessWidget {
               ),
             ),
           ),
-          SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildCharacterImage(context),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildText(user.name, fontSize: 28, fontWeight: FontWeight.bold),
-                      _buildSection('Status', ' ${user.status}'),
-                      SizedBox(height: 15),
-                      if (user.status == 'Dead') ...[
-                        _buildSection('Manner of Death', '${user.mannerOfDeath}'),
-                        SizedBox(height: 15),
-                      ],
-                      _buildSection('Background', '${user.background}'),
-                      SizedBox(height: 15),
-                      _buildSection('Accusation', '${user.accusation}'),
-                      SizedBox(height: 15),
-                      _buildSection('The Invitation', '${user.reason}'),
-                      SizedBox(height: 15),
-                      _buildSection('Personality', ''),
-                      SizedBox(height: 5),
-                      _buildPersonalityWrap(),
-                      SizedBox(height: 15),
-                      if (user.status == 'Dead') ...[
-                        _buildSection('Poem', '\n${user.poem}', textStyle: TextStyle(fontSize: 18, fontFamily: 'C059', fontWeight: FontWeight.normal, fontStyle: FontStyle.italic)),
-                      ],
-                      SizedBox(height: 20),
-                    ],
-                  ),
+          CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                expandedHeight: MediaQuery.of(context).size.height / 2,
+                pinned: true,
+                leading: IconButton(
+                  icon: Icon(Icons.arrow_back_ios, color: Colors.white),
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
-              ],
-            ),
+                flexibleSpace: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: Image.asset(
+                        user.imageUrl,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 2),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildText(user.name, fontSize: 28, fontWeight: FontWeight.bold),
+                    _buildSection('Status', ' ${user.status}'),
+                    SizedBox(height: 40),
+                    if (user.status == 'Dead') ...[
+                      _buildSection('Manner of Death', '${user.mannerOfDeath}'),
+                      SizedBox(height: 25),
+                    ],
+                    _buildSection('Background', '${user.background}'),
+                    SizedBox(height: 25),
+                    _buildSection('Accusation', '${user.accusation}'),
+                    SizedBox(height: 25),
+                    _buildSection('The Invitation', '${user.reason}'),
+                    SizedBox(height: 25),
+                    _buildSection('Personality', ''),
+                    SizedBox(height: 10),
+                    _buildPersonalityWrap(),
+                    SizedBox(height: 40),
+                    if (user.status == 'Dead') ...[
+                      _buildSection('Poem', ''),
+                      SizedBox(height: 10),
+                      _buildSection('', '${user.poem}', textStyle: TextStyle(fontSize: 18, fontFamily: 'C059', fontWeight: FontWeight.normal, fontStyle: FontStyle.italic)),
+                    ],
+                    SizedBox(height: 25),
+                  ],
+                ),
+              ),
+            ],
           ),
+              ),
         ],
       ),
-    );
-  }
-
-  Widget _buildCharacterImage(BuildContext context) {
-    return SizedBox(
-      height: MediaQuery.of(context).size.height / 2,
-      child: Container(
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 25),
-          child: Image.asset(user.imageUrl),
-        ),
-      ),
-    );
+    ],),);
   }
 
   Widget _buildText(String text, {double? fontSize, FontWeight? fontWeight}) {
@@ -113,7 +113,9 @@ class CharScreen extends StatelessWidget {
           color: Colors.white,
         ),
         children: [
-          TextSpan(text: '$heading: '),
+          if (heading.isNotEmpty) ...[
+            TextSpan(text: '$heading: '),
+          ],
           TextSpan(
             text: text,
             style: textStyle ?? TextStyle(fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'C059', color: Colors.white),

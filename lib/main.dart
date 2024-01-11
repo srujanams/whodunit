@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:whod_charprofilescreens/screens/living_room_home_screen.dart';
-import 'package:whod_charprofilescreens/screens/splash_screen.dart';
-import 'package:whod_charprofilescreens/theme.dart'; // Import the splash_screen.dart file
 import 'package:whod_charprofilescreens/models/character_model.dart';
 
 void main() {
@@ -14,10 +13,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent, // Set the status bar color to transparent
+    ));
     return MaterialApp(
       title: 'WHODUNIT',
-      theme: darkTheme,
-      home: LivingRoomHomeScreen(), // Open the SplashScreen first
+      home: LivingRoomHomeScreen(),
     );
   }
 }
