@@ -98,11 +98,11 @@ class _LivingRoomState extends State<LivingRoom> {
                               clipBehavior: Clip.antiAliasWithSaveLayer,
                               child: InkWell(
                                 splashColor: Colors.black26,
-                                onTap: () {
+                                /*onTap: () {
                                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
-                                },
+                                },*/
                                 child: Ink.image(
-                                  image: AssetImage("lib/images/character_portraits/User_Inspector_male.png"),
+                                  image: AssetImage("lib/images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png"),
                                   /*height: 100,
                                 width: 100,*/
                                   height: 60,
@@ -653,15 +653,15 @@ class _LivingRoomState extends State<LivingRoom> {
             /*color: Color.fromRGBO(0, 109, 91, 1),*/
             color: Colors.transparent,
             elevation: 8,
-            /*shape: CircleBorder(),*/
+            shape: CircleBorder(),
             clipBehavior: Clip.antiAliasWithSaveLayer,
             child: InkWell(
               splashColor: Colors.black26,
               onTap: () {
-                /*Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));*/
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
               },
               child: Ink.image(
-                image: AssetImage("lib/images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png"),
+                image: AssetImage("lib/images/character_portraits/User_Inspector_male.png"),
                 height: 60,
                 width: 60,
                 fit: BoxFit.scaleDown,
