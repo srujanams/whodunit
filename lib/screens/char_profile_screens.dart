@@ -57,6 +57,7 @@ class CharScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          SizedBox(height: 25),
                           _buildText(user.name, fontSize: 28, fontWeight: FontWeight.bold),
                     _buildSection('Status', ' ${user.status}'),
                     SizedBox(height: 40),
