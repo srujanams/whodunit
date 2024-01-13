@@ -7,6 +7,7 @@ import 'package:whodunit/consts.dart';
 import 'package:whodunit/data_layer/database_service.dart';
 import 'package:whodunit/data_layer/models/message_content.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class VeraChat extends StatefulWidget {
   const VeraChat({super.key});
@@ -115,10 +116,25 @@ class _VeraChatState extends State<VeraChat> {
       body:
           //I added here StreamBuilder to load messages saved in database
           //not sure if it is the right place to do that
-          StreamBuilder(
-            stream: _databaseService.getMessages(),
+          StreamBuilder<QuerySnapshot>(
+            stream: FirebaseFirestore.instance
+              .collection('messages')
+              .orderBy("createdAt")
+              .snapshots(),
             builder: (context, snapshot) {
-              List dbMessages = snapshot.data?.docs ?? [];
+              if(!snapshot.hasData) {
+                return Center(
+                  child: CircularProgressIndicator(
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      Theme.of(context).primaryColor,
+                    ),
+                  ),
+                );
+              }
+              else {
+                List<DocumentSnapshot> items = snapshot.data!.docs;
+                var messages =
+                items.map((i) => ChatMessage.fromJson(i.data()! as Map<String, dynamic>)).toList();
               return Container(
                 decoration: const BoxDecoration(
                   image: DecorationImage(
@@ -157,9 +173,14 @@ class _VeraChatState extends State<VeraChat> {
                       ),
                       onSend: (ChatMessage m) {
                         getChatResponse(m);
+                        FirebaseFirestore.instance
+                            .collection('messages')
+                            .add(m.toJson());
                       }, messages: _messages),
+
                 ),
               );
+              }
             }
           ),
     );
@@ -195,11 +216,11 @@ class _VeraChatState extends State<VeraChat> {
       /*model: GptTurbo0301ChatModel(),*/
       model: GptTurbo0631Model(),
       messages: _messagesHistory,
-      maxToken: 200,
+      maxToken: 100,
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!",
+          description: "You are Vera Claythorne. You need to answer the users questions as Vera Claythorne.",
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -214,6 +235,12 @@ class _VeraChatState extends State<VeraChat> {
               createdAt: DateTime.now(),
               text: element.message!.content),
           );
+          FirebaseFirestore.instance
+              .collection('messages')
+              .add(ChatMessage(
+                user: _gptChatUser,
+                createdAt: DateTime.now(),
+                text: element.message!.content).toJson());
         });
       }
     }
