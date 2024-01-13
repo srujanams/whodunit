@@ -657,9 +657,9 @@ class _LivingRoomState extends State<LivingRoom> {
             clipBehavior: Clip.antiAliasWithSaveLayer,
             child: InkWell(
               splashColor: Colors.black26,
-              onTap: () {
+              /*onTap: () {
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
-              },
+              }, */
               child: Ink.image(
                 image: AssetImage("lib/images/character_portraits/User_Inspector_male.png"),
                 height: 60,

@@ -3,9 +3,12 @@ import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
+import 'package:whodunit/screens/models/character_model.dart';
 
 class JohnChat extends StatefulWidget {
-  const JohnChat({super.key});
+  //const JohnChat({super.key});
+
+  final List<User> characters = User.users;
 
   @override
   State<JohnChat> createState() => _JohnChatState();
@@ -65,7 +68,7 @@ class _JohnChatState extends State<JohnChat> {
                   child: InkWell(
                     splashColor: Colors.black26,
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[2])));
                     },
                     child: Ink.image(
                       image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
@@ -88,7 +91,7 @@ class _JohnChatState extends State<JohnChat> {
                           fontFamily: 'New Century Schoolbook',
                           letterSpacing: 1)),
                   onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[2])));
                   },
                 ),
               ),
@@ -105,7 +108,7 @@ class _JohnChatState extends State<JohnChat> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[2])));
               },
             ),
           ),

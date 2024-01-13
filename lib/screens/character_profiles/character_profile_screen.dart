@@ -1,24 +1,156 @@
 import 'package:flutter/material.dart';
+import 'package:whodunit/screens/models/character_model.dart';
 
-class CharacterProfile extends StatefulWidget {
-  const CharacterProfile({super.key});
+class CharScreen extends StatelessWidget {
+  const CharScreen({Key? key, required this.user}) : super(key: key);
 
-  @override
-  State<CharacterProfile> createState() => _CharacterProfileState();
-}
-
-class _CharacterProfileState extends State<CharacterProfile> {
+  final User user;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text("Character Profile"),
-      ),
-      body: Container(
+      body: Stack(
+        children: [
+          Image.asset(
+            'lib/images/backgrounds/background_V2.png',
+            fit: BoxFit.cover,
+            height: double.infinity,
+            width: double.infinity,
+          ),
+          Container(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(0, 0),
+                colors: [
+                  Colors.black.withOpacity(0.3),
+                  Colors.black.withOpacity(0.9),
+                ],
+                radius: 1.0,
+              ),
+            ),
+          ),
+          CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                expandedHeight: MediaQuery.of(context).size.height / 2,
+                pinned: true,
+                leading: IconButton(
+                  icon: Icon(Icons.arrow_back_ios, color: Colors.white),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+                flexibleSpace: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: Image.asset(
+                        user.imageUrl,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 2),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: 25),
+                          _buildText(user.name, fontSize: 28, fontWeight: FontWeight.bold),
+                          _buildSection('Status', ' ${user.status}'),
+                          SizedBox(height: 40),
+                          if (user.status == 'Dead') ...[
+                            _buildSection('Manner of Death', '${user.mannerOfDeath}'),
+                            SizedBox(height: 25),
+                          ],
+                          _buildSection('Background', '${user.background}'),
+                          SizedBox(height: 25),
+                          _buildSection('Accusation', '${user.accusation}'),
+                          SizedBox(height: 25),
+                          _buildSection('The Invitation', '${user.reason}'),
+                          SizedBox(height: 25),
+                          _buildSection('Personality', ''),
+                          SizedBox(height: 10),
+                          _buildPersonalityWrap(),
+                          SizedBox(height: 40),
+                          if (user.status == 'Dead') ...[
+                            _buildSection('Poem', ''),
+                            SizedBox(height: 10),
+                            _buildSection('', '${user.poem}', textStyle: TextStyle(fontSize: 18, fontFamily: 'New Century Schoolbook', fontWeight: FontWeight.normal, fontStyle: FontStyle.italic)),
+                          ],
+                          SizedBox(height: 25),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],),);
+  }
 
+  Widget _buildText(String text, {double? fontSize, FontWeight? fontWeight}) {
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: fontSize ?? 18,
+        fontWeight: FontWeight.normal,
+        fontFamily: 'New Century Schoolbook',
+        color: Colors.white,
       ),
+    );
+  }
+
+  Widget _buildSection(String heading, String text, {TextStyle? textStyle}) {
+    return RichText(
+      text: TextSpan(
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          fontFamily: 'New Century Schoolbook',
+          color: Colors.white,
+        ),
+        children: [
+          if (heading.isNotEmpty) ...[
+            TextSpan(text: '$heading: '),
+          ],
+          TextSpan(
+            text: text,
+            style: textStyle ?? TextStyle(fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'New Century Schoolbook', color: Colors.white),
+          ),
+        ],
+      ),
+      textAlign: TextAlign.justify,
+    );
+  }
+
+  Widget _buildPersonalityWrap() {
+    return Wrap(
+      spacing: 8.0,
+      runSpacing: 8.0,
+      children: user.personality.map(
+            (interest) => Container(
+          padding: const EdgeInsets.all(8.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.white),
+            gradient: LinearGradient(
+              colors: [Colors.black, Color(0xFF003626)],
+            ),
+          ),
+          child: Text(
+            interest,
+            style: TextStyle(
+              fontSize: 18,
+              fontFamily: 'New Century Schoolbook',
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ).toList(),
     );
   }
 }

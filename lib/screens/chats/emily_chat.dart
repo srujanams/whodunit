@@ -3,9 +3,12 @@ import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
+import 'package:whodunit/screens/models/character_model.dart';
 
 class EmilyChat extends StatefulWidget {
-  const EmilyChat({super.key});
+ // const EmilyChat({super.key});
+
+  final List<User> characters = User.users;
 
   @override
   State<EmilyChat> createState() => _EmilyChatState();
@@ -65,7 +68,7 @@ class _EmilyChatState extends State<EmilyChat> {
                   child: InkWell(
                     splashColor: Colors.black26,
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[4])));
                     },
                     child: Ink.image(
                       image: AssetImage("lib/images/character_portraits/EmilyBrent.png"),
@@ -88,7 +91,7 @@ class _EmilyChatState extends State<EmilyChat> {
                           fontFamily: 'New Century Schoolbook',
                           letterSpacing: 1)),
                   onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[4])));
                   },
                 ),
               ),
@@ -105,7 +108,7 @@ class _EmilyChatState extends State<EmilyChat> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[4])));
               },
             ),
           ),

@@ -3,9 +3,16 @@ import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
+import 'package:whodunit/screens/models/character_model.dart';
 
 class AnthonyChat extends StatefulWidget {
-  const AnthonyChat({super.key});
+  //const AnthonyChat({super.key});
+
+  final List<User> characters = User.users;
+  /*User findUserByName(String name) {
+    return characters.firstWhere((user) => user.name == name);
+  } */
+
 
   @override
   State<AnthonyChat> createState() => _AnthonyChatState();
@@ -26,8 +33,9 @@ class _AnthonyChatState extends State<AnthonyChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: '1',
-      firstName: 'Yuliya',
-      lastName: 'Litvin');
+      firstName: 'The',
+      lastName: 'Detective'
+  );
 
   final ChatUser _gptChatUser = ChatUser(
     id: '2',
@@ -65,7 +73,8 @@ class _AnthonyChatState extends State<AnthonyChat> {
                   child: InkWell(
                     splashColor: Colors.black26,
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                      Navigator.of(context).push(MaterialPageRoute
+                        (builder: (context) => CharScreen(user: widget.characters[0])));
                     },
                     child: Ink.image(
                       image: AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
@@ -88,7 +97,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
                           fontFamily: 'New Century Schoolbook',
                           letterSpacing: 1)),
                   onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[0])));
                   },
                 ),
               ),
@@ -105,7 +114,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[0])));
               },
             ),
           ),

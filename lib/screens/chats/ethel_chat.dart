@@ -3,9 +3,12 @@ import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
+import 'package:whodunit/screens/models/character_model.dart';
 
 class EthelChat extends StatefulWidget {
-  const EthelChat({super.key});
+  //const EthelChat({super.key});
+
+  final List<User> characters = User.users;
 
   @override
   State<EthelChat> createState() => _EthelChatState();
@@ -26,8 +29,8 @@ class _EthelChatState extends State<EthelChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: '1',
-      firstName: 'Yuliya',
-      lastName: 'Litvin');
+      firstName: 'The',
+      lastName: 'Detective');
 
   final ChatUser _gptChatUser = ChatUser(
     id: '2',
@@ -65,7 +68,7 @@ class _EthelChatState extends State<EthelChat> {
                   child: InkWell(
                     splashColor: Colors.black26,
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[1])));
                     },
                     child: Ink.image(
                       image: AssetImage("lib/images/character_portraits/EthelRogers.png"),
@@ -88,7 +91,7 @@ class _EthelChatState extends State<EthelChat> {
                           fontFamily: 'New Century Schoolbook',
                           letterSpacing: 1)),
                   onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[1])));
                   },
                 ),
               ),
@@ -105,7 +108,7 @@ class _EthelChatState extends State<EthelChat> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[1])));
               },
             ),
           ),
