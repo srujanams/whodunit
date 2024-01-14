@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/data_layer/database_service.dart';
-import 'package:whodunit/data_layer/models/message_content.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -14,9 +13,9 @@ class VeraChat extends StatefulWidget {
 
   @override
   State<VeraChat> createState() => _VeraChatState();
-}
+  }
 
-class _VeraChatState extends State<VeraChat> {
+  class _VeraChatState extends State<VeraChat> {
 
   final DatabaseService _databaseService = DatabaseService();
 
@@ -43,7 +42,7 @@ class _VeraChatState extends State<VeraChat> {
   );
 
 
-  final List<ChatMessage> _messages = <ChatMessage>[];
+  late List<ChatMessage> _messages = <ChatMessage>[];
   final List<ChatUser> _typingUsers = <ChatUser>[];
 
   @override
@@ -114,27 +113,29 @@ class _VeraChatState extends State<VeraChat> {
         ],
       ),
       body:
-          //I added here StreamBuilder to load messages saved in database
-          //not sure if it is the right place to do that
-          StreamBuilder<QuerySnapshot>(
-            stream: FirebaseFirestore.instance
+      //I added here StreamBuilder to load messages saved in database
+      //not sure if it is the right place to do that
+      StreamBuilder<QuerySnapshot>(
+          stream: FirebaseFirestore.instance
               .collection('messages')
-              .orderBy("createdAt")
+              .orderBy("createdAt", descending: true)
               .snapshots(),
-            builder: (context, snapshot) {
-              if(!snapshot.hasData) {
-                return Center(
-                  child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      Theme.of(context).primaryColor,
-                    ),
-                  ),
-                );
-              }
-              else {
-                List<DocumentSnapshot> items = snapshot.data!.docs;
-                var messages =
-                items.map((i) => ChatMessage.fromJson(i.data()! as Map<String, dynamic>)).toList();
+          builder: (context, snapshot) {
+            List items = snapshot.data!.docs;
+            /* //does not work for some reason
+            _messages = items.map((i) => ChatMessage.fromJson(i.data)).toList();
+             */
+            for(int i = 0; i<items.length; i++){
+              ChatMessage message = ChatMessage.fromJson(items[i].data());
+              _messages.add(message);
+            }
+
+            if(_messages.isEmpty){
+              return const Center(
+                child: Text("Ask me a question"),
+              );
+            }
+            else {
               return Container(
                 decoration: const BoxDecoration(
                   image: DecorationImage(
@@ -180,9 +181,9 @@ class _VeraChatState extends State<VeraChat> {
 
                 ),
               );
-              }
             }
-          ),
+          }
+      ),
     );
   }
 
@@ -238,9 +239,9 @@ class _VeraChatState extends State<VeraChat> {
           FirebaseFirestore.instance
               .collection('messages')
               .add(ChatMessage(
-                user: _gptChatUser,
-                createdAt: DateTime.now(),
-                text: element.message!.content).toJson());
+              user: _gptChatUser,
+              createdAt: DateTime.now(),
+              text: element.message!.content).toJson());
         });
       }
     }
@@ -248,4 +249,6 @@ class _VeraChatState extends State<VeraChat> {
       _typingUsers.remove(_gptChatUser);
     });
   }
+
+
 }
