@@ -1,4 +1,5 @@
 import 'package:chat_gpt_sdk/chat_gpt_sdk.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
@@ -112,46 +113,74 @@ class _JusticeChatState extends State<JusticeChat> {
           ),
         ],
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("lib/images/backgrounds/background_V1.png"),
-            opacity: 1,
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, 0),
-              colors: [
-                Colors.black.withOpacity(0.3),
-                Colors.black.withOpacity(0.9),
-              ],
-              radius: 1.0,
-            ),
-          ),
-          child: DashChat(
-              inputOptions: InputOptions(
-                inputToolbarStyle: BoxDecoration(
-                  /*color: Colors.blue,*/
+      body:
+      StreamBuilder<QuerySnapshot>(
+        stream: FirebaseFirestore.instance
+            .collection('messages-justice')
+            .orderBy("createdAt", descending: true)
+            .snapshots(),
+        builder: (context, snapshot) {
+          List items = snapshot.data!.docs;
+          /* //does not work for some reason
+            _messages = items.map((i) => ChatMessage.fromJson(i.data)).toList();
+             */
+          for(int i = 0; i<items.length; i++){
+            ChatMessage message = ChatMessage.fromJson(items[i].data());
+            _messages.add(message);
+          }
+          /*
+          if(_messages.isEmpty){
+            return const Center(
+              child: Text("Ask me a question"),
+            );
+          } else */{
+            return Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage("lib/images/backgrounds/background_V1.png"),
+                  opacity: 1,
+                  fit: BoxFit.cover,
                 ),
-                /*sendButtonBuilder: yourSendButtonBuilder,*/
               ),
-              currentUser: _currentUser,
-              typingUsers: _typingUsers,
-              messageOptions: MessageOptions(
-                currentUserContainerColor: Colors.black54,
-                containerColor: Colors.black26,
-                textColor: Colors.white,
-                showOtherUsersAvatar: false,
-                showOtherUsersName: false,
-                avatarBuilder: yourAvatarBuilder,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment(0, 0),
+                    colors: [
+                      Colors.black.withOpacity(0.3),
+                      Colors.black.withOpacity(0.9),
+                    ],
+                    radius: 1.0,
+                  ),
+                ),
+                child: DashChat(
+                    inputOptions: InputOptions(
+                      inputToolbarStyle: BoxDecoration(
+                        /*color: Colors.blue,*/
+                      ),
+                      /*sendButtonBuilder: yourSendButtonBuilder,*/
+                    ),
+                    currentUser: _currentUser,
+                    typingUsers: _typingUsers,
+                    messageOptions: MessageOptions(
+                      currentUserContainerColor: Colors.black54,
+                      containerColor: Colors.black26,
+                      textColor: Colors.white,
+                      showOtherUsersAvatar: false,
+                      showOtherUsersName: false,
+                      avatarBuilder: yourAvatarBuilder,
+                    ),
+                    onSend: (ChatMessage m) {
+                      getChatResponse(m);
+                      FirebaseFirestore.instance
+                          .collection('messages-justice')
+                          .add(m.toJson());
+                    },
+                    messages: _messages),
               ),
-              onSend: (ChatMessage m) {
-                getChatResponse(m);
-              }, messages: _messages),
-        ),
+            );
+          }
+        }
       ),
     );
   }
@@ -235,6 +264,12 @@ class _JusticeChatState extends State<JusticeChat> {
               createdAt: DateTime.now(),
               text: element.message!.content),
           );
+          FirebaseFirestore.instance
+              .collection('messages-justice')
+              .add(ChatMessage(
+              user: _gptChatUser,
+              createdAt: DateTime.now(),
+              text: element.message!.content).toJson());
         });
       }
     }
