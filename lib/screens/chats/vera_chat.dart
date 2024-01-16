@@ -1,12 +1,9 @@
 import 'package:chat_gpt_sdk/chat_gpt_sdk.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dash_chat_2/dash_chat_2.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
-import 'package:whodunit/data_layer/database_service.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 class VeraChat extends StatefulWidget {
   const VeraChat({super.key});
