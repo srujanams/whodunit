@@ -17,8 +17,6 @@ class VeraChat extends StatefulWidget {
 
   class _VeraChatState extends State<VeraChat> {
 
-  final DatabaseService _databaseService = DatabaseService();
-
   final _openAI = OpenAI.instance.build(
     token: OPENAI_API_KEY,
     baseOption: HttpSetup(
@@ -117,7 +115,7 @@ class VeraChat extends StatefulWidget {
       //not sure if it is the right place to do that
       StreamBuilder<QuerySnapshot>(
           stream: FirebaseFirestore.instance
-              .collection('messages')
+              .collection('messages-vera')
               .orderBy("createdAt", descending: true)
               .snapshots(),
           builder: (context, snapshot) {
@@ -129,13 +127,13 @@ class VeraChat extends StatefulWidget {
               ChatMessage message = ChatMessage.fromJson(items[i].data());
               _messages.add(message);
             }
-
+            /*
             if(_messages.isEmpty){
               return const Center(
                 child: Text("Ask me a question"),
               );
             }
-            else {
+            else*/ {
               return Container(
                 decoration: const BoxDecoration(
                   image: DecorationImage(
@@ -175,7 +173,7 @@ class VeraChat extends StatefulWidget {
                       onSend: (ChatMessage m) {
                         getChatResponse(m);
                         FirebaseFirestore.instance
-                            .collection('messages')
+                            .collection('messages-vera')
                             .add(m.toJson());
                       }, messages: _messages),
 
@@ -221,7 +219,7 @@ class VeraChat extends StatefulWidget {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: "You are Vera Claythorne. You need to answer the users questions as Vera Claythorne.",
+          description: "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!",
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -237,7 +235,7 @@ class VeraChat extends StatefulWidget {
               text: element.message!.content),
           );
           FirebaseFirestore.instance
-              .collection('messages')
+              .collection('messages-vera')
               .add(ChatMessage(
               user: _gptChatUser,
               createdAt: DateTime.now(),
