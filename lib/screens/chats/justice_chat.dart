@@ -81,19 +81,22 @@ class _JusticeChatState extends State<JusticeChat> {
                   ),
                 ),
               ),
-              Container(
-                margin: EdgeInsets.only(left: 10),
-                child: TextButton(
-                  child: Text("Justice Wargrave",
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontFamily: 'New Century Schoolbook',
-                          letterSpacing: 1)),
-                  onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[5])));
-                  },
-                ),
+              Flexible(
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10),
+                    child: TextButton(
+                      child: Text("Justice Wargrave",
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontFamily: 'New Century Schoolbook',
+                              letterSpacing: 1)),
+                      onPressed: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[5])));
+                      },
+                    ),
+                  ),
               ),
             ],
           ),

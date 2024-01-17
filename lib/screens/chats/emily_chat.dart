@@ -81,10 +81,12 @@ class _EmilyChatState extends State<EmilyChat> {
                   ),
                 ),
               ),
-              Container(
+              Flexible(
+                child: Container(
                 margin: EdgeInsets.only(left: 10),
                 child: TextButton(
                   child: Text("Emily Brent",
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                           color: Colors.white,
                           fontSize: 20,
@@ -94,6 +96,7 @@ class _EmilyChatState extends State<EmilyChat> {
                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[4])));
                   },
                 ),
+              ),
               ),
             ],
           ),

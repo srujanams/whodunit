@@ -80,19 +80,22 @@ class _PhilipChatState extends State<PhilipChat> {
                   ),
                 ),
               ),
-              Container(
-                margin: EdgeInsets.only(left: 10),
-                child: TextButton(
-                  child: Text("Philip Lombard",
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontFamily: 'New Century Schoolbook',
-                          letterSpacing: 1)),
-                  onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[8])));
-                  },
-                ),
+              Flexible(
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10),
+                    child: TextButton(
+                      child: Text("Philip Lombard",
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontFamily: 'New Century Schoolbook',
+                              letterSpacing: 1)),
+                      onPressed: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[8])));
+                      },
+                    ),
+                  ),
               ),
             ],
           ),

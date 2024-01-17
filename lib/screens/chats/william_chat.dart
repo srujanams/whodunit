@@ -80,19 +80,22 @@ class _WilliamChatState extends State<WilliamChat> {
                   ),
                 ),
               ),
-              Container(
-                margin: EdgeInsets.only(left: 10),
-                child: TextButton(
-                  child: Text("William Henry\nBlore",
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontFamily: 'New Century Schoolbook',
-                          letterSpacing: 1)),
-                  onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[7])));
-                  },
-                ),
+              Flexible(
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10),
+                    child: TextButton(
+                      child: Text("William Blore",
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontFamily: 'New Century Schoolbook',
+                              letterSpacing: 1)),
+                      onPressed: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[7])));
+                      },
+                    ),
+                  ),
               ),
             ],
           ),

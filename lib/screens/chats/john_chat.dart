@@ -81,19 +81,22 @@ class _JohnChatState extends State<JohnChat> {
                   ),
                 ),
               ),
-              Container(
-                margin: EdgeInsets.only(left: 10),
-                child: TextButton(
-                  child: Text("General John\nGordon Macarthur",
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontFamily: 'New Century Schoolbook',
-                          letterSpacing: 1)),
-                  onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[2])));
-                  },
-                ),
+              Flexible(
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10),
+                    child: TextButton(
+                      child: Text("John Macarthur",
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontFamily: 'New Century Schoolbook',
+                              letterSpacing: 1)),
+                      onPressed: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[2])));
+                      },
+                    ),
+                  ),
               ),
             ],
           ),

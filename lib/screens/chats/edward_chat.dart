@@ -80,19 +80,22 @@ class _EdwardChatState extends State<EdwardChat> {
                   ),
                 ),
               ),
-              Container(
-                margin: EdgeInsets.only(left: 10),
-                child: TextButton(
-                  child: Text("Dr Edward George\nArmstrong",
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontFamily: 'New Century Schoolbook',
-                          letterSpacing: 1)),
-                  onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[6])));
-                  },
-                ),
+              Flexible(
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10),
+                    child: TextButton(
+                      child: Text("Edward Armstrong",
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontFamily: 'New Century Schoolbook',
+                              letterSpacing: 1)),
+                      onPressed: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[6])));
+                      },
+                    ),
+                  ),
               ),
             ],
           ),
