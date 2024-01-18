@@ -119,7 +119,9 @@ class _ThomasChatState extends State<ThomasChat> {
             .orderBy("createdAt", descending: true)
             .snapshots(),
         builder: (context, snapshot) {
-          List items = snapshot.data!.docs;
+          List? items;
+          // I think here is the null check operator used on a null value
+          items = snapshot.data!.docs;
           /* //does not work for some reason
             _messages = items.map((i) => ChatMessage.fromJson(i.data)).toList();
              */
