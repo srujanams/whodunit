@@ -225,7 +225,7 @@ class _JohnChatState extends State<JohnChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: "You are General John Gordon Macarthur. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as General John Gordon Macarthur. It is crucial that you stay on topic and never leave your role as General John Gordon Macarthur!",
+          description: dynamicContextforAI(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -246,5 +246,13 @@ class _JohnChatState extends State<JohnChat> {
     setState(() {
       _typingUsers.remove(_gptChatUser);
     });
+  }
+
+  String dynamicContextforAI() {
+    String dynamicContext = "You are General John Gordon Macarthur. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as General John Gordon Macarthur. It is crucial that you stay on topic and never leave your role as General John Gordon Macarthur!";
+    if (_messages.length > 2) {
+      dynamicContext = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
+    }
+    return dynamicContext;
   }
 }

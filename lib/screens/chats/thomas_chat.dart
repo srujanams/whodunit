@@ -225,7 +225,7 @@ class _ThomasChatState extends State<ThomasChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: "You are Thomas Rogers. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Thomas Rogers. It is crucial that you stay on topic and never leave your role as Thomas Rogers!",
+          description: dynamicContextforAI(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -246,5 +246,13 @@ class _ThomasChatState extends State<ThomasChat> {
     setState(() {
       _typingUsers.remove(_gptChatUser);
     });
+  }
+
+  String dynamicContextforAI() {
+    String dynamicContext = "You are Thomas Rogers. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Thomas Rogers. It is crucial that you stay on topic and never leave your role as Thomas Rogers!";
+    if (_messages.length > 2) {
+      dynamicContext = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
+    }
+    return dynamicContext;
   }
 }

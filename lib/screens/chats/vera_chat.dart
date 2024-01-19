@@ -224,7 +224,7 @@ class _VeraChatState extends State<VeraChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!",
+          description: dynamicContextforAI(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -245,5 +245,13 @@ class _VeraChatState extends State<VeraChat> {
     setState(() {
       _typingUsers.remove(_gptChatUser);
     });
+  }
+
+  String dynamicContextforAI() {
+    String dynamicContext = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
+    if (_messages.length > 2) {
+      dynamicContext = "You are Emily Brent. A character from the book 'And Then There Were None' by Emily Brent. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent!";
+    }
+    return dynamicContext;
   }
 }

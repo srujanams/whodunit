@@ -224,7 +224,7 @@ class _WilliamChatState extends State<WilliamChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: "You are William Henry Blore. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as William Henry Blore. It is crucial that you stay on topic and never leave your role as William Henry Blore!",
+          description: dynamicContextforAI(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -245,5 +245,13 @@ class _WilliamChatState extends State<WilliamChat> {
     setState(() {
       _typingUsers.remove(_gptChatUser);
     });
+  }
+
+  String dynamicContextforAI() {
+    String dynamicContext = "You are William Henry Blore. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as William Henry Blore. It is crucial that you stay on topic and never leave your role as William Henry Blore!";
+    if (_messages.length > 2) {
+      dynamicContext = "You are Emily Brent. A character from the book 'And Then There Were None' by Emily Brent. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent!";
+    }
+    return dynamicContext;
   }
 }
