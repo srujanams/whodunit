@@ -164,7 +164,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
                               }, */
                                 child: Ink.image(
-                                  image: AssetImage("lib/images/icons/detective_v2_4.png"),
+                                  image: AssetImage("lib/images/icons/detective_v2_3.png"),
                                   height: 60,
                                   width: 60,
                                   fit: BoxFit.scaleDown,
