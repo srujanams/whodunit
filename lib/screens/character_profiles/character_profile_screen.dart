@@ -73,7 +73,7 @@ class CharScreen extends StatelessWidget {
                           SizedBox(height: 25),
                           _buildSection('Personality', ''),
                           SizedBox(height: 10),
-                          _buildPersonalityWrap(),
+                          _buildPersonalityRow(context),
                           SizedBox(height: 40),
                           if (user.status == 'Dead') ...[
                             _buildSection('Poem', ''),
@@ -127,30 +127,46 @@ class CharScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPersonalityWrap() {
-    return Wrap(
-      spacing: 8.0,
-      runSpacing: 8.0,
-      children: user.personality.map(
-            (interest) => Container(
-          padding: const EdgeInsets.all(8.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white),
-            gradient: LinearGradient(
-              colors: [Colors.black, Color(0xFF003626)],
-            ),
-          ),
-          child: Text(
-            interest,
-            style: TextStyle(
-              fontSize: 18,
-              fontFamily: 'New Century Schoolbook',
-              color: Colors.white,
-            ),
-          ),
+  Widget _buildPersonalityRow(BuildContext context) {
+    return Scrollbar(
+      thumbVisibility: true,
+      thickness: 4.0,
+      radius: Radius.circular(3.0), // Adjust the radius of the scrollbar thumb
+      child: SingleChildScrollView(
+        padding: EdgeInsets.only(bottom: 16.0), // Add padding to the bottom
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: user.personality.map(
+                (trait) {
+              return Row(
+                children: [
+                  Text(
+                    trait,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontFamily: 'New Century Schoolbook',
+                      color: Colors.white,
+                    ),
+                  ),
+                  if (user.personality.last != trait) // Add separator if not the last trait
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Text(
+                        ' | ',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontFamily: 'New Century Schoolbook',
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ).toList(),
         ),
-      ).toList(),
+      ),
     );
   }
+
 }
