@@ -52,7 +52,8 @@ class _JohnChatState extends State<JohnChat> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
-        backgroundColor: Color(0x44000000),
+        /*backgroundColor: Color(0x44000000),*/
+        backgroundColor: Colors.black,
         /*backgroundColor: Colors.transparent,*/
         /*title: Text("Character Chat", style: TextStyle(color: Colors.white),),*/
         title: Container(
