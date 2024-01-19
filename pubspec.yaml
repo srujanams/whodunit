@@ -93,6 +93,7 @@ flutter:
     - lib/images/character_portraits/User_Inspector_male.png
     - lib/images/character_portraits/User_Inspector_female.png
     - lib/images/icons/detective_v1.png
+    - lib/images/icons/detective_v2_2.png
     - lib/images/icons/poem.png
     - lib/images/icons/poem_icon.png
     - lib/images/icons/poem_icon_2.png
