@@ -69,7 +69,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
                                 },*/
                           child: Ink.image(
-                            image: AssetImage("lib/images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png"),
+                            image: AssetImage("lib/images/logo/whodunit-504336.png"),
                             /*height: 100,
                                 width: 100,*/
                             height: 60,
