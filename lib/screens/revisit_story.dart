@@ -42,6 +42,10 @@ class _RevisitStoryState extends State<RevisitStory> {
                   backgroundColor: Colors.transparent,
                   centerTitle: true,
                   scrolledUnderElevation: 0.0,
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
                   title: const Text(
                     'The Story',
                     style: TextStyle(
