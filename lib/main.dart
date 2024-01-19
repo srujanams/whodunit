@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:whodunit/screens/living_room__home.dart';
+import 'package:whodunit/theme/theme_data.dart';
 
 void main() {
   runApp(const Whodunit());
@@ -13,11 +14,7 @@ class Whodunit extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Whodunit',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        scaffoldBackgroundColor: Colors.black,
-        useMaterial3: true,
-      ),
+      theme: darkTheme,
       home: const LivingRoom(title: 'Living Room'),
     );
   }
