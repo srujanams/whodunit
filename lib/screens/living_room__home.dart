@@ -12,6 +12,7 @@ import 'package:whodunit/screens/chats/thomas_chat.dart';
 import 'package:whodunit/screens/chats/ethel_chat.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/poem.dart';
+import 'package:whodunit/screens/revisit_story.dart';
 import 'package:whodunit/screens/story_intro.dart';
 
 class LivingRoom extends StatefulWidget {
@@ -551,7 +552,7 @@ class _LivingRoomState extends State<LivingRoom> {
                             child: InkWell(
                               splashColor: Colors.black26,
                               onTap: () {
-                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => StoryIntro()));
+                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => RevisitStory()));
                               },
                               child: Ink.image(
                                 image: AssetImage("lib/images/icons/story_intro_icon2.png"),
