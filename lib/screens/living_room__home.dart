@@ -44,20 +44,62 @@ class _LivingRoomState extends State<LivingRoom> {
     );*/
 
     return Scaffold(
-      /*appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),*/
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("lib/images/backgrounds/LivingRoom_V2.png"),
-            opacity: 1,
-            fit: BoxFit.cover,
+      extendBodyBehindAppBar: true,
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(60),
+        child: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0.0,
+          automaticallyImplyLeading: false,
+          title: Row(
+            children: [
+              Container(
+                /*color: Colors.red,*/
+                child: Column(
+                  children: [
+                    Center(
+                      child: Material(
+                        color: Colors.transparent,
+                        elevation: 0,
+                        shape: CircleBorder(),
+                        clipBehavior: Clip.antiAliasWithSaveLayer,
+                        child: InkWell(
+                          /*splashColor: Colors.black26,*/
+                          /*onTap: () {
+                                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                                },*/
+                          child: Ink.image(
+                            image: AssetImage("lib/images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png"),
+                            /*height: 100,
+                                width: 100,*/
+                            height: 60,
+                            width: 60,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-        child: Container(
-          /*decoration: BoxDecoration(
+      ),
+      body: Stack(
+        children: [
+          Container(
+            width: double.infinity,
+            height: double.infinity,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("lib/images/backgrounds/LivingRoom_V2.png"),
+                opacity: 1,
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: Container(
+              /*decoration: BoxDecoration(
             gradient: LinearGradient(colors: [
               Colors.black.withOpacity(0.2),
               Colors.black.withOpacity(0.9),
@@ -67,20 +109,561 @@ class _LivingRoomState extends State<LivingRoom> {
               begin: Alignment.topCenter,
             ),
           ),*/
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, 0),
-              colors: [
-                Colors.black.withOpacity(1.0),
-                Colors.black.withOpacity(0.3),
-                Colors.black.withOpacity(0.9),
-              ],
-              radius: 1.0,
-            ),
-          ),
-          child: Column(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment(0, 0),
+                  colors: [
+                    Colors.black.withOpacity(1.0),
+                    Colors.black.withOpacity(0.3),
+                    Colors.black.withOpacity(0.9),
+                  ],
+                  radius: 1.0,
+                ),
+              ),
+
+
+              child: Stack(
+                children: <Widget>[
+
+                  //DETECTIVE (USER) ICON ---------------------------------------------------------------
+                  Center(
+                    child: Container(
+                      child: FloatingActionButton.large(
+                          backgroundColor: Colors.transparent,
+                          elevation: 0,
+                          child: Container(
+                            margin: EdgeInsets.all(0),
+                            padding: EdgeInsets.all(0),
+                            /*color: Colors.red,*/
+                            /*margin: EdgeInsets.only(left: 30, top: 35,),*/
+                            height: 80,
+                            width: 80,
+                            /*child: FittedBox(
+                              child: FloatingActionButton(
+                                onPressed: () {
+                                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
+                                },
+                                tooltip: 'Poem',
+                                child: Icon(
+                                  Icons.heart_broken,
+                                  color: Colors.red,
+                                ),
+                                backgroundColor: Colors.transparent,
+                                /*shape: CircleBorder(),*/
+                              ),
+                            ),*/
+                            child: Material(
+                              /*color: Color.fromRGBO(0, 109, 91, 1),*/
+                              color: Colors.transparent,
+                              elevation: 8,
+                              shape: CircleBorder(),
+                              clipBehavior: Clip.antiAliasWithSaveLayer,
+                              child: InkWell(
+                                splashColor: Colors.black26,
+                                /*onTap: () {
+                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
+                              }, */
+                                child: Ink.image(
+                                  image: AssetImage("lib/images/icons/detective_v1.png"),
+                                  height: 60,
+                                  width: 60,
+                                  fit: BoxFit.scaleDown,
+                                ),
+                              ),
+                            ),
+                          ),
+                          onPressed: () {}
+                      ),
+                    ),
+                  ),
+
+                  //LIST OF CHARACTER CHATS ---------------------------------------------------------------
+                  Container(
+                    /*color: Colors.yellow,*/
+                    alignment: Alignment.center,
+                    /*margin: EdgeInsets.only(top: 100),*/
+                    /*margin: EdgeInsets.only(top: 140),*/
+                    /*margin: EdgeInsets.only(top: 160),*/
+                    /*margin: EdgeInsets.only(top: 100),*/
+                    //2nd row
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        //chat list circle
+                        Center(
+                          child: Container(
+                            /*color: Colors.red,*/
+                            child: Column(
+                              /*mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,*/
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                //1st row
+                                /*Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Column(
+                      children: [
+                        Center(
+                          child: Material(
+                            color: Colors.blue,
+                            elevation: 8,
+                            shape: CircleBorder(),
+                            clipBehavior: Clip.antiAliasWithSaveLayer,
+                            child: InkWell(
+                              splashColor: Colors.black26,
+                              onTap: () {},
+                              child: Ink.image(
+                                image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
+                                height: 80,
+                                width: 80,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),*/
+                                //2nd row
+                                Container(
+                                  /*color: Colors.pink,*/
+                                  margin: EdgeInsets.only(bottom: 0),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        margin: EdgeInsets.only(bottom: 0, top: 30),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => EthelChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/EthelRogers.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Container(
+                                        margin: EdgeInsets.only(bottom: 30),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      /*const Spacer(),*/
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Container(
+                                        margin: EdgeInsets.only(bottom: 0, top: 30),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => VeraChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/VeraClaythorne.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                //3rd row
+                                Container(
+                                  margin: EdgeInsets.only(top: 0),
+                                  /*color: Colors.blue,*/
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        margin: EdgeInsets.only(top: 0),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => ThomasChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/ThomasRogers.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        width: 200,
+                                      ),
+                                      Container(
+                                        margin: EdgeInsets.only(top: 0),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => PhilipChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/PhilipLombard.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                //4th row
+                                Container(
+                                  /*color: Colors.yellow,*/
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        margin: EdgeInsets.only(top: 10),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/WilliamHenryBlore.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        width: 200,
+                                      ),
+                                      Container(
+                                        margin: EdgeInsets.only(top: 10),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => EmilyChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/EmilyBrent.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                //5th row
+                                Container(
+                                  /*color: Colors.purple,*/
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        margin: EdgeInsets.only(top: 0, bottom: 30),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => AnthonyChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Container(
+                                        margin: EdgeInsets.only(top: 30),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => EdwardChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/DrEdwardGeorgeArmstrong.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Container(
+                                        margin: EdgeInsets.only(top: 0, bottom: 30),
+                                        child: Column(
+                                          children: [
+                                            Center(
+                                              child: Material(
+                                                color: Colors.black,
+                                                elevation: 8,
+                                                shape: CircleBorder(),
+                                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                                child: InkWell(
+                                                  splashColor: Colors.black26,
+                                                  onTap: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => JohnChat()));
+                                                  },
+                                                  child: Ink.image(
+                                                    image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
+                                                    height: 80,
+                                                    width: 80,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                //6th row
+                                /*Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Center(
+                      child: Material(
+                        color: Colors.blue,
+                        elevation: 8,
+                        shape: CircleBorder(),
+                        clipBehavior: Clip.antiAliasWithSaveLayer,
+                        child: InkWell(
+                          splashColor: Colors.black26,
+                          onTap: () {},
+                          child: Ink.image(
+                            image: AssetImage("images/character_portraits/DrEdwardGeorgeArmstrong.png"),
+                            height: 80,
+                            width: 80,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),*/
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  //INTRO BUTTON & POEM BUTTON --------------------------------------------------------------
+                  /*Container(
+                    child: Row(
+                      children: [
+                        Column(
+                          children: [
+                            Container(
+                              margin: EdgeInsets.only(top: 125, left: 60),
+                              child: Material(
+                                /*color: Color.fromRGBO(0, 109, 91, 1),*/
+                                color: Colors.transparent,
+                                elevation: 8,
+                                /*shape: CircleBorder(),*/
+                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                child: InkWell(
+                                  splashColor: Colors.black26,
+                                  onTap: () {
+                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => StoryIntro()));
+                                  },
+                                  child: Ink.image(
+                                    image: AssetImage("lib/images/icons/story_intro_icon2.png"),
+                                    height: 85,
+                                    width: 85,
+                                    fit: BoxFit.scaleDown,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const Spacer(),
+
+                        Column(
+                          children: [
+                            Container(
+                              child: Material(
+                                color: Colors.transparent,
+                                elevation: 8,
+                                /*shape: CircleBorder(),*/
+                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                child: InkWell(
+                                  splashColor: Colors.black26,
+                                  onTap: () {
+                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
+                                  },
+                                  child: Ink.image(
+                                    image: AssetImage("lib/images/icons/poem_icon_5.png"),
+                                    height: 70,
+                                    width: 70,
+                                    fit: BoxFit.scaleDown,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),*/
+                ],
+              ),
+              /*child: Column(
             children: [
-              Container(
+
+              //APPBAR -----------------------------------------------------------------------------
+              /*Container(
                 /*color: Colors.blue,*/
                 /*margin: EdgeInsets.only(top: 50, left: 20),*/
                 margin: EdgeInsets.only(top: 20, left: 20),
@@ -88,6 +671,7 @@ class _LivingRoomState extends State<LivingRoom> {
                 child: Row(
                   children: [
                     Container(
+                      /*color: Colors.red,*/
                       child: Column(
                         children: [
                           Center(
@@ -117,424 +701,11 @@ class _LivingRoomState extends State<LivingRoom> {
                     ),
                   ],
                 ),
-              ),
-              Container(
-                /*color: Colors.yellow,*/
-                /*margin: EdgeInsets.only(top: 100),*/
-                /*margin: EdgeInsets.only(top: 140),*/
-                margin: EdgeInsets.only(top: 160),
-                //2nd row
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    //chat list circle
-                    Center(
-                      child: Container(
-                        /*color: Colors.red,*/
-                        child: Column(
-                          /*mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,*/
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            //1st row
-                            /*Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Column(
-                      children: [
-                        Center(
-                          child: Material(
-                            color: Colors.blue,
-                            elevation: 8,
-                            shape: CircleBorder(),
-                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                            child: InkWell(
-                              splashColor: Colors.black26,
-                              onTap: () {},
-                              child: Ink.image(
-                                image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
-                                height: 80,
-                                width: 80,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),*/
-                            //2nd row
-                            Container(
-                              /*color: Colors.pink,*/
-                              margin: EdgeInsets.only(bottom: 0),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    margin: EdgeInsets.only(bottom: 0, top: 30),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => EthelChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/EthelRogers.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Container(
-                                    margin: EdgeInsets.only(bottom: 30),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  /*const Spacer(),*/
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Container(
-                                    margin: EdgeInsets.only(bottom: 0, top: 30),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => VeraChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/VeraClaythorne.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            //3rd row
-                            Container(
-                              margin: EdgeInsets.only(top: 0),
-                              /*color: Colors.blue,*/
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    margin: EdgeInsets.only(top: 0),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => ThomasChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/ThomasRogers.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 200,
-                                  ),
-                                  Container(
-                                    margin: EdgeInsets.only(top: 0),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => PhilipChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/PhilipLombard.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            //4th row
-                            Container(
-                              /*color: Colors.yellow,*/
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    margin: EdgeInsets.only(top: 10),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/WilliamHenryBlore.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 200,
-                                  ),
-                                  Container(
-                                    margin: EdgeInsets.only(top: 10),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => EmilyChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/EmilyBrent.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            //5th row
-                            Container(
-                              /*color: Colors.purple,*/
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    margin: EdgeInsets.only(top: 0, bottom: 30),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => AnthonyChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Container(
-                                    margin: EdgeInsets.only(top: 30),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => EdwardChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/DrEdwardGeorgeArmstrong.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Container(
-                                    margin: EdgeInsets.only(top: 0, bottom: 30),
-                                    child: Column(
-                                      children: [
-                                        Center(
-                                          child: Material(
-                                            color: Colors.black,
-                                            elevation: 8,
-                                            shape: CircleBorder(),
-                                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                                            child: InkWell(
-                                              splashColor: Colors.black26,
-                                              onTap: () {
-                                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => JohnChat()));
-                                              },
-                                              child: Ink.image(
-                                                image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
-                                                height: 80,
-                                                width: 80,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            //6th row
-                            /*Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Center(
-                      child: Material(
-                        color: Colors.blue,
-                        elevation: 8,
-                        shape: CircleBorder(),
-                        clipBehavior: Clip.antiAliasWithSaveLayer,
-                        child: InkWell(
-                          splashColor: Colors.black26,
-                          onTap: () {},
-                          child: Ink.image(
-                            image: AssetImage("images/character_portraits/DrEdwardGeorgeArmstrong.png"),
-                            height: 80,
-                            width: 80,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),*/
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
+              ),*/
+
+
+
+              /*Container(
                 /*color: Colors.white,*/
                 child: Row(
                   children: [
@@ -593,10 +764,63 @@ class _LivingRoomState extends State<LivingRoom> {
                     ),
                   ],
                 ),
-              ),
+              ),*/
             ],
+          ),*/
+            ),
           ),
-        ),
+
+          //INTRO BUTTON & POEM BUTTON --------------------------------------------------------------
+          Container(
+            alignment: Alignment.bottomCenter,
+            margin: EdgeInsets.only(bottom: 30),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Expanded(
+                  child: Material(
+                    color: Colors.transparent,
+                    elevation: 8,
+                    /*shape: CircleBorder(),*/
+                    clipBehavior: Clip.antiAliasWithSaveLayer,
+                    child: InkWell(
+                      splashColor: Colors.black26,
+                      onTap: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => StoryIntro()));
+                      },
+                      child: Ink.image(
+                        image: AssetImage("lib/images/icons/story_intro_icon2.png"),
+                        height: 55,
+                        width: 55,
+                        fit: BoxFit.scaleDown,
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Material(
+                    color: Colors.transparent,
+                    elevation: 8,
+                    /*shape: CircleBorder(),*/
+                    clipBehavior: Clip.antiAliasWithSaveLayer,
+                    child: InkWell(
+                      splashColor: Colors.black26,
+                      onTap: () {
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
+                      },
+                      child: Ink.image(
+                        image: AssetImage("lib/images/icons/poem_icon_5.png"),
+                        height: 60,
+                        width: 60,
+                        fit: BoxFit.scaleDown,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
       /*floatingActionButton: FloatingActionButton.large(
         onPressed: () {
@@ -630,12 +854,17 @@ class _LivingRoomState extends State<LivingRoom> {
           ),
         ),
       ),*/
-      floatingActionButton: Center(
-        child: Container(
-          margin: EdgeInsets.only(left: 32.5, top: 50),
-          height: 80,
-          width: 80,
-          /*child: FittedBox(
+      /*floatingActionButton: Container(
+        /*color: Colors.blue,*/
+        child: Center(
+          child: Container(
+            margin: EdgeInsets.all(0),
+            padding: EdgeInsets.all(0),
+            color: Colors.red,
+            /*margin: EdgeInsets.only(left: 30, top: 35,),*/
+            height: 80,
+            width: 80,
+            /*child: FittedBox(
             child: FloatingActionButton(
               onPressed: () {
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
@@ -649,27 +878,28 @@ class _LivingRoomState extends State<LivingRoom> {
               /*shape: CircleBorder(),*/
             ),
           ),*/
-          child: Material(
-            /*color: Color.fromRGBO(0, 109, 91, 1),*/
-            color: Colors.transparent,
-            elevation: 8,
-            shape: CircleBorder(),
-            clipBehavior: Clip.antiAliasWithSaveLayer,
-            child: InkWell(
-              splashColor: Colors.black26,
-              /*onTap: () {
+            child: Material(
+              /*color: Color.fromRGBO(0, 109, 91, 1),*/
+              color: Colors.transparent,
+              elevation: 8,
+              shape: CircleBorder(),
+              clipBehavior: Clip.antiAliasWithSaveLayer,
+              child: InkWell(
+                splashColor: Colors.black26,
+                /*onTap: () {
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
               }, */
-              child: Ink.image(
-                image: AssetImage("lib/images/icons/detective_v1.png"),
-                height: 60,
-                width: 60,
-                fit: BoxFit.scaleDown,
+                child: Ink.image(
+                  image: AssetImage("lib/images/icons/detective_v1.png"),
+                  height: 60,
+                  width: 60,
+                  fit: BoxFit.scaleDown,
+                ),
               ),
             ),
           ),
         ),
-      ),
+      ),*/
     );
   }
 }
