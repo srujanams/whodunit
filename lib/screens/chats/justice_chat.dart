@@ -42,6 +42,7 @@ class _JusticeChatState extends State<JusticeChat> {
   List<ChatMessage> _messages = <ChatMessage>[];
   List<ChatUser> _typingUsers = <ChatUser>[];
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -225,7 +226,7 @@ class _JusticeChatState extends State<JusticeChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!",
+          description: dynamicContextforAI(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -246,5 +247,14 @@ class _JusticeChatState extends State<JusticeChat> {
     setState(() {
       _typingUsers.remove(_gptChatUser);
     });
+  }
+
+  String dynamicContextforAI() {
+    String dynamicContext = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!";
+    if (_messages.length > 2) {
+      dynamicContext = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
+      /*dynamicContext = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave! So far you only know about the first three deaths! The rest of the death you know nothing about and you are not allowed to talk about future deaths!";*/
+    }
+    return dynamicContext;
   }
 }
