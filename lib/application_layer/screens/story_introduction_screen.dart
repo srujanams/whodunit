@@ -33,107 +33,113 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
     if(_index == 2) isNextClickable = false;
 
     return Container(
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage("assets/background_V2.png"),
-          fit: BoxFit.cover,
-        ),
-      ),
-      child: Container(
-        decoration: BoxDecoration(
-        gradient: RadialGradient(
-        center: const Alignment(0, 0),
-        colors: [
-        Colors.black.withOpacity(0.3),
-        Colors.black.withOpacity(0.9),
-        ],
-        radius: 1.0,
-        ),
-      ),
-    child: Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        automaticallyImplyLeading: false,
-        centerTitle: true,
-        actions: <Widget>[
-          IconButton(
-            icon: const Icon(
-              Icons.tips_and_updates_rounded,
-              color: Colors.yellow,
-            ),
-            onPressed: () {
-              _dialogBuilder(context);
-            },
-          )
-        ],
-        title: const Text(
-          'The Story',
-          style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontFamily: 'CenturySchoolbook',
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/background_V2.png"),
+            fit: BoxFit.cover,
           ),
         ),
-      ),
-      body:
-          Stack(
-            children: <Widget>[
-              Container(
-                  padding: const EdgeInsets.all(16.0),
-                  margin: const EdgeInsets.all(16.0),
-                  child: Container(
-                    key: ValueKey(animatedParagraph.id),
-                    child: animatedParagraph.child,
-                  )
+        child: Container(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: const Alignment(0, 0),
+                colors: [
+                  Colors.black.withOpacity(0.3),
+                  Colors.black.withOpacity(0.9),
+                ],
+                radius: 1.0,
+              ),
+            ),
+            child: Scaffold(
+                backgroundColor: Colors.transparent,
+                appBar: AppBar(
+                  backgroundColor: Colors.transparent,
+                  automaticallyImplyLeading: false,
+                  centerTitle: true,
+                  scrolledUnderElevation: 0.0,
+                  actions: <Widget>[
+                    IconButton(
+                      icon: const Icon(
+                        Icons.tips_and_updates_rounded,
+                        color: Colors.yellow,
+                      ),
+                      onPressed: () {
+                        _dialogBuilder(context);
+                      },
+                    )
+                  ],
+                  title: const Text(
+                    'The Story',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      fontFamily: 'CenturySchoolbook',
+                    ),
                   ),
-              Container(
-                alignment: Alignment.bottomCenter,
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Opacity(
-                          opacity: isPreviousClickable ? 1.0 : 0.5,
-                        child: TextButton(
-                            onPressed: () {
-                              isPreviousClickable ? previousButtonFunction() : null;
-                            },
-                            child: const Text(
-                              'Previous',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontFamily: 'CenturySchoolbook',
-                                fontSize: 20.0,
-                              ),
-                            )
+                ),
+                body:
+                Stack(
+                  children: <Widget>[
+                    Container(
+                        height: .80 * MediaQuery.of(context).size.height,
+                        padding: const EdgeInsets.all(16.0),
+                        margin: const EdgeInsets.all(16.0),
+                        child: SingleChildScrollView(
+                          child: Container(
+                            key: ValueKey(animatedParagraph.id),
+                            child: animatedParagraph.child,
+                          ),
                         )
-                      )
-                      ),
-                      Expanded(
-                        child: Opacity(
-                          opacity: isNextClickable ? 1.0 : 0.5,
-                          child: TextButton(
-                                  onPressed: () {
-                                    isNextClickable ? nextButtonFunction() : null;
-                                  },
-                                  child: const Text(
-                                    'Next',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontFamily: 'CenturySchoolbook',
-                                      fontSize: 20.0,
-                                    ),
-                                  )
-                              )
+                    ),
+                    Container(
+                        alignment: Alignment.bottomCenter,
+                        margin: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0.0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: <Widget>[
+                            Expanded(
+                                child: Opacity(
+                                    opacity: isPreviousClickable ? 1.0 : 0.5,
+                                    child: TextButton(
+                                        onPressed: () {
+                                          isPreviousClickable ? previousButtonFunction() : null;
+                                        },
+                                        child: const Text(
+                                          'Previous',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontFamily: 'CenturySchoolbook',
+                                            fontSize: 20.0,
+                                          ),
+                                        )
+                                    )
+                                )
+                            ),
+                            Expanded(
+                                child: Opacity(
+                                    opacity: isNextClickable ? 1.0 : 0.5,
+                                    child: TextButton(
+                                        onPressed: () {
+                                          isNextClickable ? nextButtonFunction() : null;
+                                        },
+                                        child: const Text(
+                                          'Next',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontFamily: 'CenturySchoolbook',
+                                            fontSize: 20.0,
+                                          ),
+                                        )
+                                    )
+                                )
+                            ),
+                          ],
                         )
-                      ),
-                    ],
-                  )
-              )
-            ],
-          )
-         )
-      )
+                    )
+                  ],
+                ),
+            )
+        )
     );
   }
 
@@ -167,54 +173,54 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
 
 Future<void> _dialogBuilder(BuildContext context) {
   return showDialog<void>(
-      context: context,
-      builder: (BuildContext context) {
-    return AlertDialog(
-      content: const Stack(
-        children: <Widget>[
-          Text(
-            'To skip the animation and see the entire paragraph, '
-                'tap on the animated text.',
-            style: TextStyle(
-              fontFamily: 'CenturySchoolbook',
-              fontSize: 18.0,
-            ),
-          ),
-        ],
-      ),
-      title: RichText(
-        text: const TextSpan(
-          children: [
-            WidgetSpan(
-              child: Icon(Icons.tips_and_updates_rounded, color: Colors.yellow,),
-            ),
-            TextSpan(
-              text: '  Tip',
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        content: const Stack(
+          children: <Widget>[
+            Text(
+              'To skip the animation and see the entire paragraph, '
+                  'tap on the animated text.',
               style: TextStyle(
                 fontFamily: 'CenturySchoolbook',
-                fontSize: 20.0,
+                fontSize: 18.0,
               ),
             ),
           ],
         ),
-        textAlign: TextAlign.left,
-      ),
-      actions: <Widget>[
-        TextButton(
-          style: TextButton.styleFrom(
-            textStyle: Theme.of(context).textTheme.labelLarge,
+        title: RichText(
+          text: const TextSpan(
+            children: [
+              WidgetSpan(
+                child: Icon(Icons.tips_and_updates_rounded, color: Colors.yellow,),
+              ),
+              TextSpan(
+                text: '  Tip',
+                style: TextStyle(
+                  fontFamily: 'CenturySchoolbook',
+                  fontSize: 20.0,
+                ),
+              ),
+            ],
           ),
-          child: const Text('OK',
-            style: TextStyle(
-              fontFamily: 'CenturySchoolbook',
-              fontSize: 18.0,
-            ),
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
+          textAlign: TextAlign.left,
         ),
-      ],
+        actions: <Widget>[
+          TextButton(
+            style: TextButton.styleFrom(
+              textStyle: Theme.of(context).textTheme.labelLarge,
+            ),
+            child: const Text('OK',
+              style: TextStyle(
+                fontFamily: 'CenturySchoolbook',
+                fontSize: 18.0,
+              ),
+            ),
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+          ),
+        ],
       );
     },
   );
