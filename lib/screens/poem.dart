@@ -1,37 +1,6 @@
 import 'package:flutter/material.dart';
 
-class Poem extends StatefulWidget {
-  const Poem({super.key});
-
-  @override
-  State<Poem> createState() => _PoemState();
-}
-
-class _PoemState extends State<Poem> {
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text("Poem"),
-      ),
-      body: Container(
-          child: IconButton(
-            icon: const Icon(
-              Icons.tips_and_updates_rounded,
-              color: Colors.yellow,
-            ),
-            onPressed: () {
-              _showMyDialog(context);
-            },
-          )
-      ),
-    );
-  }
-}
-
-Future<void> _showMyDialog(BuildContext context) async {
+Future<void> showMyDialog(BuildContext context) async {
   return showDialog<void>(
     context: context,
     barrierDismissible: false, // user must tap button!
