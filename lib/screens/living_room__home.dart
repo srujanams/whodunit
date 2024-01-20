@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 import 'package:whodunit/screens/chats/justice_chat.dart';
 import 'package:whodunit/screens/chats/vera_chat.dart';
 import 'package:whodunit/screens/chats/philip_chat.dart';
@@ -22,6 +24,51 @@ class LivingRoom extends StatefulWidget {
 
   @override
   State<LivingRoom> createState() => _LivingRoomState();
+}
+
+void resetChats() async {
+  var collection = FirebaseFirestore.instance.collection('messages-justice');
+  var snapshots = await collection.get();
+  for (var doc in snapshots.docs) {
+    await doc.reference.delete();
+  }
+
+  collection = FirebaseFirestore.instance.collection('messages-vera');
+  snapshots = await collection.get();
+  for (var doc in snapshots.docs) {
+    await doc.reference.delete();
+  }
+
+  collection = FirebaseFirestore.instance.collection('messages-edward');
+  snapshots = await collection.get();
+  for (var doc in snapshots.docs) {
+    await doc.reference.delete();
+  }
+
+  collection = FirebaseFirestore.instance.collection('messages-emily');
+  snapshots = await collection.get();
+  for (var doc in snapshots.docs) {
+    await doc.reference.delete();
+  }
+
+  collection = FirebaseFirestore.instance.collection('messages-philip');
+  snapshots = await collection.get();
+  for (var doc in snapshots.docs) {
+    await doc.reference.delete();
+  }
+
+  collection = FirebaseFirestore.instance.collection('messages-thomas');
+  snapshots = await collection.get();
+  for (var doc in snapshots.docs) {
+    await doc.reference.delete();
+  }
+
+  collection = FirebaseFirestore.instance.collection('messages-william');
+  snapshots = await collection.get();
+  for (var doc in snapshots.docs) {
+    await doc.reference.delete();
+  }
+
 }
 
 class _LivingRoomState extends State<LivingRoom> {
