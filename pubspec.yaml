@@ -39,6 +39,8 @@ dependencies:
   chat_gpt_sdk: ^2.2.8
   equatable: ^2.0.5
   cloud_firestore: ^4.14.0
+  firebase_core: ^2.24.2
+  firebase_analytics: ^10.8.0
 
 dependency_overrides:
   photo_manager: ^3.0.0-dev.2

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1043252327465",
+    "project_id": "whodunit-13195",
+    "storage_bucket": "whodunit-13195.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1043252327465:android:efbd7cf475b210f2609838",
+        "android_client_info": {
+          "package_name": "com.example.whodunit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuFBmx4ZOgftrK2V3pEEITEPtijwnQ14k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
