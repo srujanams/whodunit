@@ -119,16 +119,20 @@ class _ThomasChatState extends State<ThomasChat> {
             .orderBy("createdAt", descending: true)
             .snapshots(),
         builder: (context, snapshot) {
-          List? items;
-          // I think here is the null check operator used on a null value
-          items = snapshot.data!.docs;
+          // I think here is the null check operator used on a null value - fixed!
+          List? items = [];
+          if(snapshot.hasData) {
+            items = snapshot.data!.docs;
+            for(int i = 0; i<items.length; i++){
+              ChatMessage message = ChatMessage.fromJson(items[i].data());
+              if(!_messages.contains(message)){
+                _messages.add(message);
+              }
+            }
+          }
           /* //does not work for some reason
             _messages = items.map((i) => ChatMessage.fromJson(i.data)).toList();
              */
-          for(int i = 0; i<items.length; i++){
-            ChatMessage message = ChatMessage.fromJson(items[i].data());
-            _messages.add(message);
-          }
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(
@@ -170,7 +174,8 @@ class _ThomasChatState extends State<ThomasChat> {
                     FirebaseFirestore.instance
                         .collection('messages-thomas')
                         .add(m.toJson());
-                  }, messages: _messages),
+                  },
+                  messages: _messages),
             ),
           );
         }

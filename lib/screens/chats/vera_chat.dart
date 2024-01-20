@@ -116,21 +116,17 @@ class VeraChat extends StatefulWidget {
               .orderBy("createdAt", descending: true)
               .snapshots(),
           builder: (context, snapshot) {
-            List items = snapshot.data!.docs;
-            /* //does not work for some reason
-            _messages = items.map((i) => ChatMessage.fromJson(i.data)).toList();
-             */
-            for(int i = 0; i<items.length; i++){
-              ChatMessage message = ChatMessage.fromJson(items[i].data());
-              _messages.add(message);
+            // I think here is the null check operator used on a null value - fixed!
+            List? items = [];
+            if(snapshot.hasData) {
+              items = snapshot.data!.docs;
+              for(int i = 0; i<items.length; i++){
+                ChatMessage message = ChatMessage.fromJson(items[i].data());
+                if(!_messages.contains(message)){
+                  _messages.add(message);
+                }
+              }
             }
-            /*
-            if(_messages.isEmpty){
-              return const Center(
-                child: Text("Ask me a question"),
-              );
-            }
-            else*/ {
               return Container(
                 decoration: const BoxDecoration(
                   image: DecorationImage(
@@ -176,7 +172,6 @@ class VeraChat extends StatefulWidget {
 
                 ),
               );
-            }
           }
       ),
     );

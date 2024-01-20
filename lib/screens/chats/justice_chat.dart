@@ -120,13 +120,15 @@ class _JusticeChatState extends State<JusticeChat> {
             .orderBy("createdAt", descending: true)
             .snapshots(),
         builder: (context, snapshot) {
-          List items = snapshot.data!.docs;
-          /* //does not work for some reason
-            _messages = items.map((i) => ChatMessage.fromJson(i.data)).toList();
-             */
-          for(int i = 0; i<items.length; i++){
-            ChatMessage message = ChatMessage.fromJson(items[i].data());
-            _messages.add(message);
+          List? items = [];
+          if(snapshot.hasData) {
+            items = snapshot.data!.docs;
+            for(int i = 0; i<items.length; i++){
+              ChatMessage message = ChatMessage.fromJson(items[i].data());
+              if(!_messages.contains(message)){
+                _messages.add(message);
+              }
+            }
           }
           /*
           if(_messages.isEmpty){
