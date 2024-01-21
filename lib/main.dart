@@ -14,6 +14,11 @@ void main() async {
   FirebaseFirestore.instance.settings = const Settings(
     persistenceEnabled: true,
   );
+
+  //resetChats();
+
+  initializeCurrentMessagesCountOfAllChats();
+
   runApp(const Whodunit());
 }
 

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
+import 'package:whodunit/context_manager.dart';
 
 class WilliamChat extends StatefulWidget {
  // const WilliamChat({super.key});
@@ -171,6 +172,7 @@ class _WilliamChatState extends State<WilliamChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
+                    setCurrentContext();
                     getChatResponse(m);
                     FirebaseFirestore.instance
                         .collection('messages-william')
@@ -247,7 +249,7 @@ class _WilliamChatState extends State<WilliamChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: dynamicContextforAI(),
+          description: getContext(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -268,6 +270,7 @@ class _WilliamChatState extends State<WilliamChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
+          setCurrentContext();
         });
       }
     }
@@ -276,11 +279,10 @@ class _WilliamChatState extends State<WilliamChat> {
     });
   }
 
-  String dynamicContextforAI() {
-    String dynamicContext = "You are William Henry Blore. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as William Henry Blore. It is crucial that you stay on topic and never leave your role as William Henry Blore!";
-    if (_messages.length > 2) {
-      dynamicContext = "You are Emily Brent. A character from the book 'And Then There Were None' by Emily Brent. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent!";
-    }
-    return dynamicContext;
+  String getContext() {
+    String context = "You are William Henry Blore. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as William Henry Blore. It is crucial that you stay on topic and never leave your role as William Henry Blore!";
+    context += getCurrentContext();
+    return context;
   }
+
 }
