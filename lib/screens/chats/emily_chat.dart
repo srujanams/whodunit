@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
+import 'package:whodunit/main.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
 import 'package:whodunit/context_manager.dart';
@@ -30,7 +31,7 @@ class _EmilyChatState extends State<EmilyChat> {
 
 
   final ChatUser _currentUser = ChatUser(
-      id: '1',
+      id: uuid,
       firstName: 'Yuliya',
       lastName: 'Litvin');
 
@@ -122,7 +123,7 @@ class _EmilyChatState extends State<EmilyChat> {
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
-            .collection('messages-emily')
+            .collection('$uuid-messages-emily')
             .orderBy("createdAt", descending: true)
             .snapshots(),
         builder: (context, snapshot) {
@@ -178,7 +179,7 @@ class _EmilyChatState extends State<EmilyChat> {
                     setCurrentContext();
                     getChatResponse(m);
                     FirebaseFirestore.instance
-                        .collection('messages-emily')
+                        .collection('$uuid-messages-emily')
                         .add(m.toJson());
                   }, messages: _messages),
             ),
@@ -268,7 +269,7 @@ class _EmilyChatState extends State<EmilyChat> {
               text: element.message!.content),
           );
           FirebaseFirestore.instance
-              .collection('messages-emily')
+              .collection('$uuid-messages-emily')
               .add(ChatMessage(
               user: _gptChatUser,
               createdAt: DateTime.now(),
