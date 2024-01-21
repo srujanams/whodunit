@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
+import 'package:whodunit/context_manager.dart';
 
 class ThomasChat extends StatefulWidget {
   //const ThomasChat({super.key});
@@ -172,6 +173,7 @@ class _ThomasChatState extends State<ThomasChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
+                    setCurrentContext();
                     getChatResponse(m);
                     FirebaseFirestore.instance
                         .collection('messages-thomas')
@@ -248,7 +250,7 @@ class _ThomasChatState extends State<ThomasChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: dynamicContextforAI(),
+          description: getContext(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -269,6 +271,7 @@ class _ThomasChatState extends State<ThomasChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
+          setCurrentContext();
         });
       }
     }
@@ -277,11 +280,10 @@ class _ThomasChatState extends State<ThomasChat> {
     });
   }
 
-  String dynamicContextforAI() {
-    String dynamicContext = "You are Thomas Rogers. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Thomas Rogers. It is crucial that you stay on topic and never leave your role as Thomas Rogers!";
-    if (_messages.length > 2) {
-      dynamicContext = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
-    }
-    return dynamicContext;
+  String getContext() {
+    String context = "You are Thomas Rogers. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Thomas Rogers. It is crucial that you stay on topic and never leave your role as Thomas Rogers!";
+    context += getCurrentContext();
+    return context;
   }
+
 }

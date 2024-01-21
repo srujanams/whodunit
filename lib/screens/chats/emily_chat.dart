@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
+import 'package:whodunit/context_manager.dart';
 
 class EmilyChat extends StatefulWidget {
  // const EmilyChat({super.key});
@@ -172,6 +173,7 @@ class _EmilyChatState extends State<EmilyChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
+                    setCurrentContext();
                     getChatResponse(m);
                     FirebaseFirestore.instance
                         .collection('messages-emily')
@@ -248,7 +250,7 @@ class _EmilyChatState extends State<EmilyChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: dynamicContextforAI(),
+          description: getContext(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -269,6 +271,7 @@ class _EmilyChatState extends State<EmilyChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
+          setCurrentContext();
         });
       }
     }
@@ -277,11 +280,10 @@ class _EmilyChatState extends State<EmilyChat> {
     });
   }
 
-  String dynamicContextforAI() {
-    String dynamicContext = "You are Emily Brent. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent!";
-    if (_messages.length > 2) {
-      dynamicContext = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
-    }
-    return dynamicContext;
+  String getContext() {
+    String context = "You are Emily Brent. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent!";
+    context += getCurrentContext();
+    return context;
   }
+
 }

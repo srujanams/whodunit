@@ -17,6 +17,8 @@ void main() async {
 
   //resetChats();
 
+  initializeCurrentMessagesCountOfAllChats();
+
   runApp(const Whodunit());
 }
 

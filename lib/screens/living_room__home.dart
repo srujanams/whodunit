@@ -16,6 +16,7 @@ import 'package:whodunit/screens/character_profiles/character_profile_screen.dar
 import 'package:whodunit/screens/poem.dart';
 import 'package:whodunit/screens/story_intro.dart';
 import 'package:whodunit/screens/story_revisit.dart';
+import 'package:whodunit/context_manager.dart';
 
 class LivingRoom extends StatefulWidget {
   const LivingRoom({super.key, required this.title});
@@ -69,6 +70,18 @@ void resetChats() async {
     await doc.reference.delete();
   }
 
+}
+
+void initializeCurrentMessagesCountOfAllChats() async {
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-justice').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-vera').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-edward').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-emily').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-philip').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-thomas').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-william').get().then((value) => value.size);
+
+  currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
 }
 
 class _LivingRoomState extends State<LivingRoom> {

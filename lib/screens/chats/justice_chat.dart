@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
+import 'package:whodunit/context_manager.dart';
 
 class JusticeChat extends StatefulWidget {
 //  const JusticeChat({super.key});
@@ -179,11 +180,14 @@ class _JusticeChatState extends State<JusticeChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
+                    setCurrentContext();
                     getChatResponse(m);
                     FirebaseFirestore.instance
                         .collection('messages-justice')
                         .add(m.toJson());
-                  }, messages: _messages),
+                  },
+                  messages: _messages
+              ),
             ),
           );
         }
@@ -255,7 +259,7 @@ class _JusticeChatState extends State<JusticeChat> {
       functions: [
         FunctionData(
           name: "response_instructions",
-          description: dynamicContextforAI(),
+          description: getContext(),
         ),
       ],
       functionCall: FunctionCall.auto,
@@ -284,12 +288,10 @@ class _JusticeChatState extends State<JusticeChat> {
     });
   }
 
-  String dynamicContextforAI() {
-    String dynamicContext = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!";
-    if (_messages.length > 2) {
-      dynamicContext = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
-      /*dynamicContext = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave! So far you only know about the first three deaths! The rest of the death you know nothing about and you are not allowed to talk about future deaths!";*/
-    }
-    return dynamicContext;
+  String getContext() {
+    String context = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!";
+    context += getCurrentContext();
+    return context;
   }
+
 }
