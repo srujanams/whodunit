@@ -6,6 +6,7 @@ import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
 import 'package:whodunit/context_manager.dart';
+import 'package:whodunit/currentDeath_popup.dart';
 
 class PhilipChat extends StatefulWidget {
  // const PhilipChat({super.key});
@@ -179,7 +180,12 @@ class _PhilipChatState extends State<PhilipChat> {
                     FirebaseFirestore.instance
                         .collection('messages-philip')
                         .add(m.toJson());
-                  }, messages: _messages),
+                    if (currentDeath_popUp != "") {
+                      showCurrentDeathOverlay(context, currentDeath_popUp);
+                      currentDeath_popUp = "";
+                    }
+                  }, messages: _messages
+              ),
             ),
           );
         }
