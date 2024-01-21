@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
+import 'package:whodunit/main.dart';
 
 class JusticeChat extends StatefulWidget {
 //  const JusticeChat({super.key});
   final List<User> characters = User.users;
-
   @override
   State<JusticeChat> createState() => _JusticeChatState();
 }
@@ -28,7 +28,7 @@ class _JusticeChatState extends State<JusticeChat> {
 
 
   final ChatUser _currentUser = ChatUser(
-      id: '1',
+      id: uuid,
       firstName: 'Yuliya',
       lastName: 'Litvin');
 
@@ -122,7 +122,7 @@ class _JusticeChatState extends State<JusticeChat> {
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
-            .collection('messages-justice')
+            .collection('$uuid-messages-justice')
             .orderBy("createdAt", descending: true)
             .snapshots(),
         builder: (context, snapshot) {
@@ -181,7 +181,7 @@ class _JusticeChatState extends State<JusticeChat> {
                   onSend: (ChatMessage m) {
                     getChatResponse(m);
                     FirebaseFirestore.instance
-                        .collection('messages-justice')
+                        .collection('$uuid-messages-justice')
                         .add(m.toJson());
                   }, messages: _messages),
             ),
@@ -271,7 +271,7 @@ class _JusticeChatState extends State<JusticeChat> {
               text: element.message!.content),
           );
           FirebaseFirestore.instance
-              .collection('messages-justice')
+              .collection('$uuid-messages-justice')
               .add(ChatMessage(
               user: _gptChatUser,
               createdAt: DateTime.now(),
