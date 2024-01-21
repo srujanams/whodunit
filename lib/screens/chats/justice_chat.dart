@@ -2,10 +2,14 @@ import 'package:chat_gpt_sdk/chat_gpt_sdk.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
 import 'package:whodunit/main.dart';
+import 'package:whodunit/uuid.dart';
+
+import '../living_room__home.dart';
 
 class JusticeChat extends StatefulWidget {
 //  const JusticeChat({super.key});

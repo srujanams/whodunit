@@ -4,6 +4,7 @@ import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/material.dart';
 import 'package:whodunit/consts.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
+import 'package:whodunit/screens/living_room__home.dart';
 import 'package:whodunit/screens/models/character_model.dart';
 
 class VeraChat extends StatefulWidget {
@@ -28,7 +29,7 @@ class _VeraChatState extends State<VeraChat> {
 
 
   final ChatUser _currentUser = ChatUser(
-      id: '1',
+      id: uuid,
       firstName: 'Yuliya',
       lastName: 'Litvin');
 
@@ -120,7 +121,7 @@ class _VeraChatState extends State<VeraChat> {
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
-          .collection('messages-vera')
+          .collection('$uuid-messages-vera')
           .orderBy('createdAt', descending: true)
           .snapshots(),
         builder: (context, snapshot) {
@@ -173,7 +174,7 @@ class _VeraChatState extends State<VeraChat> {
                   onSend: (ChatMessage m) {
                     getChatResponse(m);
                     FirebaseFirestore.instance
-                        .collection('messages-vera')
+                        .collection('$uuid-messages-vera')
                         .add(m.toJson());
                   }, messages: _messages),
             ),
@@ -263,7 +264,7 @@ class _VeraChatState extends State<VeraChat> {
               text: element.message!.content),
           );
           FirebaseFirestore.instance
-              .collection('messages-vera')
+              .collection('$uuid-messages-vera')
               .add(ChatMessage(
               user: _gptChatUser,
               createdAt: DateTime.now(),

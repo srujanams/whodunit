@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:whodunit/main.dart';
 
 import 'package:whodunit/screens/chats/justice_chat.dart';
 import 'package:whodunit/screens/chats/vera_chat.dart';
@@ -15,6 +17,10 @@ import 'package:whodunit/screens/poem.dart';
 import 'package:whodunit/screens/story_intro.dart';
 import 'package:whodunit/screens/story_revisit.dart';
 
+import '../uuid.dart';
+
+
+String uuid = "";
 class LivingRoom extends StatefulWidget {
   const LivingRoom({super.key, required this.title});
 
@@ -25,6 +31,24 @@ class LivingRoom extends StatefulWidget {
 }
 
 class _LivingRoomState extends State<LivingRoom> {
+
+  late SharedPreferences preferences;
+
+  @override
+  void initState(){
+    super.initState();
+    saveKey();
+    init();
+  }
+  Future saveKey() async {
+    preferences.setString('id', createUuid());
+  }
+  Future init() async {
+    preferences = await SharedPreferences.getInstance();
+    String? uid = preferences.getString('id');
+    if(uid==null) return;
+    setState(() => uuid = uid);
+  }
 
   @override
   Widget build(BuildContext context) {

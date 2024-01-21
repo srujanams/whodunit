@@ -5,11 +5,9 @@ import 'package:whodunit/theme/theme_data.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-
-final uuid = createUuid();
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
-
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -33,10 +31,4 @@ class Whodunit extends StatelessWidget {
       home: const LivingRoom(title: 'Living Room'),
     );
   }
-}
-
-createUuid() {
-  const uuid = Uuid();
-  //Create UUID version-4
-  return uuid.v4();
 }
