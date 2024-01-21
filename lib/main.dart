@@ -9,7 +9,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:uuid/uuid.dart';
 
-final uuid = createUuid();
+String uuid = "";
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,6 +48,26 @@ class Splash extends StatefulWidget {
 }
 
 class SplashState extends State<Splash> with AfterLayoutMixin<Splash> {
+
+  late SharedPreferences preferences;
+
+  @override
+  void initState(){
+    super.initState();
+    saveKey();
+    init();
+  }
+  Future saveKey() async {
+    preferences.setString('id', createUuid());
+  }
+
+  Future init() async {
+    preferences = await SharedPreferences.getInstance();
+    String? uid = preferences.getString('id');
+    if(uid==null) return;
+    setState(() => uuid = uid);
+  }
+
   Future checkFirstSeen() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool seen = (prefs.getBool('seen') ?? false);
@@ -60,6 +80,7 @@ class SplashState extends State<Splash> with AfterLayoutMixin<Splash> {
       Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (context) => const StoryIntroduction()));
     }
+
   }
 
   @override
