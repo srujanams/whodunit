@@ -13,6 +13,7 @@ import 'package:whodunit/screens/chats/ethel_chat.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/poem.dart';
 import 'package:whodunit/screens/story_intro.dart';
+import 'package:whodunit/screens/user_profile_screen.dart';
 
 class LivingRoom extends StatefulWidget {
   const LivingRoom({super.key, required this.title});
@@ -172,7 +173,10 @@ class _LivingRoomState extends State<LivingRoom> {
                               ),
                             ),
                           ),
-                          onPressed: () {}
+                        onPressed: () {
+                          Navigator.of(context).push(MaterialPageRoute(builder: (context) => UserProfileScreen()));
+                        },
+                        //TODO: Link to User Profile Screen
                       ),
                     ),
                   ),
