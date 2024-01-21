@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:whodunit/main.dart';
 
 import 'package:whodunit/screens/chats/justice_chat.dart';
 import 'package:whodunit/screens/chats/vera_chat.dart';
@@ -28,43 +29,43 @@ class LivingRoom extends StatefulWidget {
 }
 
 void resetChats() async {
-  var collection = FirebaseFirestore.instance.collection('messages-justice');
+  var collection = FirebaseFirestore.instance.collection('$uuid-messages-justice');
   var snapshots = await collection.get();
   for (var doc in snapshots.docs) {
     await doc.reference.delete();
   }
 
-  collection = FirebaseFirestore.instance.collection('messages-vera');
+  collection = FirebaseFirestore.instance.collection('$uuid-messages-vera');
   snapshots = await collection.get();
   for (var doc in snapshots.docs) {
     await doc.reference.delete();
   }
 
-  collection = FirebaseFirestore.instance.collection('messages-edward');
+  collection = FirebaseFirestore.instance.collection('$uuid-messages-edward');
   snapshots = await collection.get();
   for (var doc in snapshots.docs) {
     await doc.reference.delete();
   }
 
-  collection = FirebaseFirestore.instance.collection('messages-emily');
+  collection = FirebaseFirestore.instance.collection('$uuid-messages-emily');
   snapshots = await collection.get();
   for (var doc in snapshots.docs) {
     await doc.reference.delete();
   }
 
-  collection = FirebaseFirestore.instance.collection('messages-philip');
+  collection = FirebaseFirestore.instance.collection('$uuid-messages-philip');
   snapshots = await collection.get();
   for (var doc in snapshots.docs) {
     await doc.reference.delete();
   }
 
-  collection = FirebaseFirestore.instance.collection('messages-thomas');
+  collection = FirebaseFirestore.instance.collection('$uuid-messages-thomas');
   snapshots = await collection.get();
   for (var doc in snapshots.docs) {
     await doc.reference.delete();
   }
 
-  collection = FirebaseFirestore.instance.collection('messages-william');
+  collection = FirebaseFirestore.instance.collection('$uuid-messages-william');
   snapshots = await collection.get();
   for (var doc in snapshots.docs) {
     await doc.reference.delete();
@@ -73,13 +74,13 @@ void resetChats() async {
 }
 
 void initializeCurrentMessagesCountOfAllChats() async {
-  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-justice').get().then((value) => value.size);
-  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-vera').get().then((value) => value.size);
-  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-edward').get().then((value) => value.size);
-  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-emily').get().then((value) => value.size);
-  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-philip').get().then((value) => value.size);
-  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-thomas').get().then((value) => value.size);
-  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('messages-william').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-justice').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-vera').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-edward').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-emily').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-philip').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-thomas').get().then((value) => value.size);
+  currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-william').get().then((value) => value.size);
 
   currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
 }
