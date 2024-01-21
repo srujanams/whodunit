@@ -8,7 +8,7 @@ void setCurrentContext() {
   } else if (currentMessagesCountOfAllChats == 3) {
       currentContext = "You currently know only about the four first murders. The rest of the murders are in the future and you don't know about them. You may not talk about future murders. It is crucial that you only talk about the first four murders that happened!";
     } else if (currentMessagesCountOfAllChats >= 5) {
-      currentContext = "You currently know only about the three five murders. The rest of the murders are in the future and you don't know about them. You may not talk about future murders. It is crucial that you only talk about the first five murders that happened!";
+      currentContext = "You currently know only about the five first murders. The rest of the murders are in the future and you don't know about them. You may not talk about future murders. It is crucial that you only talk about the first five murders that happened!";
     }
 }
 

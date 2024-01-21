@@ -127,12 +127,14 @@ class _WilliamChatState extends State<WilliamChat> {
         builder: (context, snapshot) {
           List? items = [];
           if(snapshot.hasData) {
+
+            _messages.clear(); //list that is being displayed is being deleted
+
+            //a completely new list is build
             items = snapshot.data!.docs;
             for(int i = 0; i<items.length; i++){
               ChatMessage message = ChatMessage.fromJson(items[i].data());
-              if(!_messages.contains(message)){
-                _messages.add(message);
-              }
+              _messages.add(message);
             }
           }
           return Container(
