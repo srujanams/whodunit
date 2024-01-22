@@ -185,7 +185,8 @@ class _EmilyChatState extends State<EmilyChat> {
                       showCurrentDeathOverlay(context, currentDeath_popUp);
                       currentDeath_popUp = "";
                     }
-                  }, messages: _messages
+                  },
+                  messages: _messages
               ),
             ),
           );
@@ -279,7 +280,6 @@ class _EmilyChatState extends State<EmilyChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
-          setCurrentContext();
         });
       }
     }
@@ -289,7 +289,7 @@ class _EmilyChatState extends State<EmilyChat> {
   }
 
   String getContext() {
-    String context = "You are Emily Brent. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent!";
+    String context = "You are Emily Brent. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent! ";
     context += getCurrentContext();
     return context;
   }

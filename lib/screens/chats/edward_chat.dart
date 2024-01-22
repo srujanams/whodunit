@@ -184,7 +184,8 @@ class _EdwardChatState extends State<EdwardChat> {
                       showCurrentDeathOverlay(context, currentDeath_popUp);
                       currentDeath_popUp = "";
                     }
-                  }, messages: _messages
+                  },
+                  messages: _messages
               ),
             ),
           );
@@ -278,7 +279,6 @@ class _EdwardChatState extends State<EdwardChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
-          setCurrentContext();
         });
       }
     }
@@ -288,7 +288,7 @@ class _EdwardChatState extends State<EdwardChat> {
   }
 
   String getContext() {
-    String context = "You are Dr. Edward George Armstrong. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Dr. Edward George Armstrong. It is crucial that you stay on topic and never leave your role as Dr. Edward George Armstrong!";
+    String context = "You are Dr. Edward George Armstrong. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Dr. Edward George Armstrong. It is crucial that you stay on topic and never leave your role as Dr. Edward George Armstrong! ";
     context += getCurrentContext();
     return context;
   }

@@ -296,7 +296,7 @@ class _JusticeChatState extends State<JusticeChat> {
   }
 
   String getContext() {
-    String context = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!";
+    String context = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave! ";
     context += getCurrentContext();
     return context;
   }

@@ -184,7 +184,8 @@ class _VeraChatState extends State<VeraChat> {
                       showCurrentDeathOverlay(context, currentDeath_popUp);
                       currentDeath_popUp = "";
                     }
-                  }, messages: _messages
+                  },
+                  messages: _messages
               ),
             ),
           );
@@ -278,7 +279,6 @@ class _VeraChatState extends State<VeraChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
-          setCurrentContext();
         });
       }
     }
@@ -288,7 +288,7 @@ class _VeraChatState extends State<VeraChat> {
   }
 
   String getContext() {
-    String context = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
+    String context = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne! ";
     context += getCurrentContext();
     return context;
   }

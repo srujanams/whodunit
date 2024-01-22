@@ -184,7 +184,8 @@ class _WilliamChatState extends State<WilliamChat> {
                       showCurrentDeathOverlay(context, currentDeath_popUp);
                       currentDeath_popUp = "";
                     }
-                  }, messages: _messages
+                  },
+                  messages: _messages
               ),
             ),
           );
@@ -278,7 +279,6 @@ class _WilliamChatState extends State<WilliamChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
-          setCurrentContext();
         });
       }
     }
@@ -288,7 +288,7 @@ class _WilliamChatState extends State<WilliamChat> {
   }
 
   String getContext() {
-    String context = "You are William Henry Blore. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as William Henry Blore. It is crucial that you stay on topic and never leave your role as William Henry Blore!";
+    String context = "You are William Henry Blore. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as William Henry Blore. It is crucial that you stay on topic and never leave your role as William Henry Blore! ";
     context += getCurrentContext();
     return context;
   }

@@ -185,7 +185,8 @@ class _ThomasChatState extends State<ThomasChat> {
                       showCurrentDeathOverlay(context, currentDeath_popUp);
                       currentDeath_popUp = "";
                     }
-                  }, messages: _messages
+                  },
+                  messages: _messages
               ),
             ),
           );
@@ -279,7 +280,6 @@ class _ThomasChatState extends State<ThomasChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
-          setCurrentContext();
         });
       }
     }
@@ -289,7 +289,7 @@ class _ThomasChatState extends State<ThomasChat> {
   }
 
   String getContext() {
-    String context = "You are Thomas Rogers. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Thomas Rogers. It is crucial that you stay on topic and never leave your role as Thomas Rogers!";
+    String context = "You are Thomas Rogers. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Thomas Rogers. It is crucial that you stay on topic and never leave your role as Thomas Rogers! ";
     context += getCurrentContext();
     return context;
   }

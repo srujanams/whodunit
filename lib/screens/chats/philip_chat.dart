@@ -184,7 +184,8 @@ class _PhilipChatState extends State<PhilipChat> {
                       showCurrentDeathOverlay(context, currentDeath_popUp);
                       currentDeath_popUp = "";
                     }
-                  }, messages: _messages
+                  },
+                  messages: _messages
               ),
             ),
           );
@@ -278,7 +279,6 @@ class _PhilipChatState extends State<PhilipChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
-          setCurrentContext();
         });
       }
     }
@@ -288,7 +288,7 @@ class _PhilipChatState extends State<PhilipChat> {
   }
 
   String getContext() {
-    String context = "You are Philip Lombard. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Philip Lombard. It is crucial that you stay on topic and never leave your role as Philip Lombard!";
+    String context = "You are Philip Lombard. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Philip Lombard. It is crucial that you stay on topic and never leave your role as Philip Lombard! ";
     context += getCurrentContext();
     return context;
   }
