@@ -7,6 +7,7 @@ import 'package:whodunit/main.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
 import 'package:whodunit/context_manager.dart';
+import 'package:whodunit/currentDeath_popup.dart';
 
 class EmilyChat extends StatefulWidget {
  // const EmilyChat({super.key});
@@ -181,7 +182,13 @@ class _EmilyChatState extends State<EmilyChat> {
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-emily')
                         .add(m.toJson());
-                  }, messages: _messages),
+                    if (currentDeath_popUp != "") {
+                      showCurrentDeathOverlay(context, currentDeath_popUp);
+                      currentDeath_popUp = "";
+                    }
+                  },
+                  messages: _messages
+              ),
             ),
           );
         }
@@ -274,7 +281,6 @@ class _EmilyChatState extends State<EmilyChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
-          setCurrentContext();
         });
       }
     }
@@ -284,7 +290,7 @@ class _EmilyChatState extends State<EmilyChat> {
   }
 
   String getContext() {
-    String context = "You are Emily Brent. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent!";
+    String context = "You are Emily Brent. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Emily Brent. It is crucial that you stay on topic and never leave your role as Emily Brent! ";
     context += getCurrentContext();
     return context;
   }

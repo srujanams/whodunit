@@ -7,6 +7,7 @@ import 'package:whodunit/main.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
 import 'package:whodunit/context_manager.dart';
+import 'package:whodunit/currentDeath_popup.dart';
 
 class JusticeChat extends StatefulWidget {
 //  const JusticeChat({super.key});
@@ -188,6 +189,10 @@ class _JusticeChatState extends State<JusticeChat> {
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-justice')
                         .add(m.toJson());
+                    if (currentDeath_popUp != "") {
+                      showCurrentDeathOverlay(context, currentDeath_popUp);
+                      currentDeath_popUp = "";
+                    }
                   },
                   messages: _messages
               ),
@@ -292,7 +297,7 @@ class _JusticeChatState extends State<JusticeChat> {
   }
 
   String getContext() {
-    String context = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave!";
+    String context = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave! ";
     context += getCurrentContext();
     return context;
   }

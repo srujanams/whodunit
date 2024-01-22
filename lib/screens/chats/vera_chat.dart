@@ -7,6 +7,7 @@ import 'package:whodunit/main.dart';
 import 'package:whodunit/screens/character_profiles/character_profile_screen.dart';
 import 'package:whodunit/screens/models/character_model.dart';
 import 'package:whodunit/context_manager.dart';
+import 'package:whodunit/currentDeath_popup.dart';
 
 class VeraChat extends StatefulWidget {
   //const VeraChat({super.key});
@@ -180,7 +181,13 @@ class _VeraChatState extends State<VeraChat> {
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-vera')
                         .add(m.toJson());
-                  }, messages: _messages),
+                    if (currentDeath_popUp != "") {
+                      showCurrentDeathOverlay(context, currentDeath_popUp);
+                      currentDeath_popUp = "";
+                    }
+                  },
+                  messages: _messages
+              ),
             ),
           );
         }
@@ -273,7 +280,6 @@ class _VeraChatState extends State<VeraChat> {
               user: _gptChatUser,
               createdAt: DateTime.now(),
               text: element.message!.content).toJson());
-          setCurrentContext();
         });
       }
     }
@@ -283,7 +289,7 @@ class _VeraChatState extends State<VeraChat> {
   }
 
   String getContext() {
-    String context = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne!";
+    String context = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne! ";
     context += getCurrentContext();
     return context;
   }
