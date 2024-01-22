@@ -42,11 +42,40 @@ class UserProfileScreen extends StatelessWidget {
                       Positioned.fill(
                         child: Image.asset(
                           'lib/images/icons/detective_v2_3.png',
-                          fit: BoxFit.scaleDown,
+                          fit: BoxFit.contain,
                         ),
+                      ),
+                      Positioned.fill(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            gradient: RadialGradient(
+                              center: const Alignment(0, 0),
+                              colors: [
+                                Colors.black.withOpacity(0.0),
+                                Colors.black.withOpacity(0.8),
+                              ],
+                              radius: 1.0,
+                            ),
+                          ),
+                        ),
+                        /*Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                Colors.black.withOpacity(0.5), // Adjust overlay opacity as needed
+                              ],
+                            ),
+                          ),
+                        ), */
                       ),
                     ],
                   ),
+                  //backgroundColor: Colors.transparent, // Set the background color to transparent
+                  iconTheme: IconThemeData(color: Colors.white), // Icon color
+                  //titleTextStyle: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white), // Title text style
                 ),
                 SliverToBoxAdapter(
                   child: SingleChildScrollView(
@@ -58,7 +87,7 @@ class UserProfileScreen extends StatelessWidget {
                           // Introduction Section
                           Center(
                             child: Text(
-                              'How To Play',
+                              'This is how the game works',
                               style: TextStyle(
                                 fontFamily: 'New Century Schoolbook',
                                 color: Colors.white,
