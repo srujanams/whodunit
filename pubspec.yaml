@@ -106,6 +106,8 @@ flutter:
     - lib/images/icons/poem_icon_5.png
     - lib/images/icons/poem_icon_6.png
     - lib/images/icons/book.png
+    - lib/images/icons/char_profile.png
+    - lib/images/icons/chat_interface.png
     - lib/images/icons/story_intro_icon.png
     - lib/images/icons/story_intro_icon2.png
     - lib/images/icons/story_intro_icon3.png
