@@ -8,10 +8,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:uuid/uuid.dart';
-import 'package:flutter/services.dart';
 
-
-String uuid = "";
+String uuid = preferences.getString('id') ?? "";
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,12 +20,35 @@ void main() async {
   FirebaseFirestore.instance.settings = const Settings(
     persistenceEnabled: true,
   );
-
+  start();
   //resetChats();
 
   initializeCurrentMessagesCountOfAllChats();
 
   runApp(const Whodunit());
+}
+late SharedPreferences preferences;
+
+Future saveKey() async {
+  if(uuid==""){
+    uuid = createUuid();
+    await preferences.setString('id', uuid);
+  }
+  else {
+    return;
+  }
+  //isGeneratedUuid = true;
+}
+
+Future start() async {
+  preferences = await SharedPreferences.getInstance();
+  String uid = (preferences.getString('id') ?? "");
+  if(uid == "") {
+    saveKey();
+  } else {
+    await preferences.setString('id', uid);
+  }
+  //setState(() => uuid = uid);
 }
 
 class Whodunit extends StatelessWidget {
@@ -35,10 +56,6 @@ class Whodunit extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    //hide status bar
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-
     return MaterialApp(
       title: 'Whodunit',
       //here you can comment out the darkTheme to see how it looks without it
@@ -55,25 +72,6 @@ class Splash extends StatefulWidget {
 
 class SplashState extends State<Splash> with AfterLayoutMixin<Splash> {
 
-  late SharedPreferences preferences;
-
-  @override
-  void initState(){
-    super.initState();
-    saveKey();
-    init();
-  }
-  Future saveKey() async {
-    preferences.setString('id', createUuid());
-  }
-
-  Future init() async {
-    preferences = await SharedPreferences.getInstance();
-    String? uid = preferences.getString('id');
-    if(uid==null) return;
-    setState(() => uuid = uid);
-  }
-
   Future checkFirstSeen() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     bool seen = (prefs.getBool('seen') ?? false);
@@ -86,7 +84,6 @@ class SplashState extends State<Splash> with AfterLayoutMixin<Splash> {
       Navigator.of(context).pushReplacement(
           MaterialPageRoute(builder: (context) => const StoryIntroduction()));
     }
-
   }
 
   @override
