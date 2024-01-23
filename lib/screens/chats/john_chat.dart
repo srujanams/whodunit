@@ -20,7 +20,7 @@ class _JohnChatState extends State<JohnChat> {
     token: OPENAI_API_KEY,
     baseOption: HttpSetup(
       receiveTimeout: const Duration(
-        seconds: 5,
+        seconds: 10,
       ),
     ),
     enableLog: true,

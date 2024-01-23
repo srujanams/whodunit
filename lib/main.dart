@@ -23,7 +23,7 @@ void main() async {
   start();
   //resetChats();
 
-  initializeCurrentMessagesCountOfAllChats();
+  //initializeCurrentMessagesCountOfAllChats();
 
   runApp(const Whodunit());
 }
@@ -49,6 +49,7 @@ Future start() async {
     await preferences.setString('id', uid);
   }
   //setState(() => uuid = uid);
+  initializeCurrentMessagesCountOfAllChats();
 }
 
 class Whodunit extends StatelessWidget {
@@ -59,7 +60,7 @@ class Whodunit extends StatelessWidget {
     return MaterialApp(
       title: 'Whodunit',
       //here you can comment out the darkTheme to see how it looks without it
-      theme: darkTheme,
+      //theme: darkTheme,
       home: Splash(),
     );
   }

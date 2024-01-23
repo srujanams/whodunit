@@ -86,6 +86,10 @@ void initializeCurrentMessagesCountOfAllChats() async {
   currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
 }
 
+void setCurrentMessagesCountOfAllChatsAfterRestartGame() {
+  currentMessagesCountOfAllChats = 0;
+}
+
 class _LivingRoomState extends State<LivingRoom> {
 
   // GlobalKey to uniquely identify the Scaffold for showing SnackBars
@@ -207,6 +211,7 @@ class _LivingRoomState extends State<LivingRoom> {
                               TextButton(
                                 onPressed: () {
                                   resetChats(); // Restart the game
+                                  setCurrentMessagesCountOfAllChatsAfterRestartGame(); //get current message count
                                   Navigator.of(context).pop();
                                   Future.delayed(Duration.zero, () {
                                     showRestartSnackBar(); // Close the dialog
