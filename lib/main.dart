@@ -8,6 +8,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter/services.dart';
+
 
 String uuid = "";
 
@@ -33,6 +35,10 @@ class Whodunit extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    //hide status bar
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+
     return MaterialApp(
       title: 'Whodunit',
       //here you can comment out the darkTheme to see how it looks without it

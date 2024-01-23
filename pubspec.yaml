@@ -102,6 +102,8 @@ flutter:
     - lib/images/icons/detective_v2_2.png
     - lib/images/icons/detective_v2_3.png
     - lib/images/icons/detective_v2_4.png
+    - lib/images/icons/chat_interface.png
+    - lib/images/icons/char_profile.png
     - lib/images/icons/poem.png
     - lib/images/icons/poem_icon.png
     - lib/images/icons/poem_icon_2.png
