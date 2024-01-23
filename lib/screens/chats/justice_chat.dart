@@ -45,7 +45,7 @@ class _JusticeChatState extends State<JusticeChat> {
 
   List<ChatMessage> _messages = <ChatMessage>[];
   List<ChatUser> _typingUsers = <ChatUser>[];
-
+  bool _isLoading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +129,9 @@ class _JusticeChatState extends State<JusticeChat> {
             .orderBy("createdAt", descending: true)
             .snapshots(),
         builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(child: CircularProgressIndicator());
+          }
           List? items = [];
           if(snapshot.hasData) {
 
@@ -175,8 +178,23 @@ class _JusticeChatState extends State<JusticeChat> {
                   ),*/
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
+                  inputOptions: InputOptions(
+                    sendButtonBuilder: defaultSendButton(
+                      color: Colors.white,
+                      icon: Icons.send,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 10),
+                    ),
+                    inputTextStyle: const TextStyle(
+                      color: Colors.black87,
+                    ),
+                    cursorStyle: CursorStyle(
+                      color: Colors.black87,
+                    )
+                  ),
                   messageOptions: MessageOptions(
                     currentUserContainerColor: Colors.black54,
+                    currentUserTextColor: Colors.white,
                     containerColor: Colors.black26,
                     textColor: Colors.white,
                     showOtherUsersAvatar: false,
