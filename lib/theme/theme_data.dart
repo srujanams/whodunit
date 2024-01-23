@@ -14,8 +14,7 @@ final ThemeData darkTheme = ThemeData(
   ),
 
   colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xff6edca9),
-      //seedColor: const Color(0xff163929), //original seed I used
+      seedColor: const Color(0xff163929), //original seed I used
       //this also affects the theme significantly
       brightness: Brightness.dark
   ),
