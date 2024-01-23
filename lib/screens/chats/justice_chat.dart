@@ -173,6 +173,12 @@ class _JusticeChatState extends State<JusticeChat> {
                     ),
                     /*sendButtonBuilder: yourSendButtonBuilder,*/
                   ),*/
+                  inputOptions: InputOptions(
+                    inputTextStyle: TextStyle(
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
                   messageOptions: MessageOptions(
