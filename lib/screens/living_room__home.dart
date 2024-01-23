@@ -88,6 +88,19 @@ void initializeCurrentMessagesCountOfAllChats() async {
 
 class _LivingRoomState extends State<LivingRoom> {
 
+  // GlobalKey to uniquely identify the Scaffold for showing SnackBars
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  // Show a SnackBar to indicate that the game is restarted
+  void showRestartSnackBar() {
+      ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Game restarted'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     /*GestureDetector(
@@ -107,6 +120,7 @@ class _LivingRoomState extends State<LivingRoom> {
     );*/
 
     return Scaffold(
+      key: _scaffoldKey,
       extendBodyBehindAppBar: true,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(60),
@@ -145,10 +159,82 @@ class _LivingRoomState extends State<LivingRoom> {
                   ],
                 ),
               ),
+              // Add the Restart Game button
+              Spacer(),
+              IconButton(
+                icon: Icon(Icons.refresh, size: 28.0),
+                onPressed: () {
+                  // Show a confirmation dialog
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                        title: Text(
+                            'Do you want to restart the game?',
+                            style: TextStyle(
+                              fontFamily: 'New Century Schoolbook',
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+
+                        content: Text(
+                          'This will erase all chat conversations and you will lose all the progress made.',
+                          style: TextStyle(
+                            fontFamily: 'New Century Schoolbook',
+                            fontSize: 16.0,
+                            //color: Colors.red,
+                          ),
+                        ),
+                        actions: [
+                          Row(
+                            children: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop(); // Close the dialog
+                                },
+                                child: Text(
+                                  'Cancel',
+                                  style: TextStyle(
+                                    fontFamily: 'New Century Schoolbook',
+                                    fontSize: 18.0,
+                                    fontWeight: FontWeight.bold,
+                                    //color: Colors.black87,
+                                  ),
+                                ),
+                              ),
+                              Spacer(),
+                              TextButton(
+                                onPressed: () {
+                                  resetChats(); // Restart the game
+                                  Navigator.of(context).pop();
+                                  Future.delayed(Duration.zero, () {
+                                    showRestartSnackBar(); // Close the dialog
+                                  });
+                                  },
+                                child: Text(
+                                  'Restart Game',
+                                  style: TextStyle(
+                                    fontFamily: 'New Century Schoolbook',
+                                    fontSize: 18.0,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.redAccent,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+              ),
             ],
           ),
         ),
       ),
+
       body: Stack(
         children: [
           Container(
