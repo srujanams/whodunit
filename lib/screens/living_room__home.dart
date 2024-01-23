@@ -123,6 +123,60 @@ class _LivingRoomState extends State<LivingRoom> {
     },
     );*/
 
+
+
+    // Justice
+    String justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave.png";
+
+    if (justiceDead == true) {
+      justiceImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
+    // Vera
+    String veraImage = "lib/images/character_portraits/VeraClaythorne.png";
+
+    if (veraDead == true) {
+      veraImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
+    // Philip
+    String philipImage = "lib/images/character_portraits/PhilipLombard.png";
+
+    if (philipDead == true) {
+      philipImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
+    // Emily
+    String emilyImage = "lib/images/character_portraits/EmilyBrent.png";
+
+    if (emilyDead == true) {
+      emilyImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
+    // Edward
+    String edwardImage = "lib/images/character_portraits/DrEdwardGeorgeArmstrong.png";
+
+    if (edwardDead == true) {
+      edwardImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
+    // William
+    String williamImage = "lib/images/character_portraits/WilliamHenryBlore.png";
+
+    if (williamDead == true) {
+      williamImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
+    // Thomas
+    String thomasImage = "lib/images/character_portraits/ThomasRogers.png";
+
+    if (thomasDead == true) {
+      thomasImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
+
+
+
     return Scaffold(
       key: _scaffoldKey,
       extendBodyBehindAppBar: true,
@@ -409,7 +463,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => EthelChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/EthelRogers.png"),
+                                                    image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -439,7 +493,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),
+                                                    image: AssetImage(justiceImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -470,7 +524,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => VeraChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/VeraClaythorne.png"),
+                                                    image: AssetImage(veraImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -509,7 +563,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => ThomasChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/ThomasRogers.png"),
+                                                    image: AssetImage(thomasImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -539,7 +593,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => PhilipChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/PhilipLombard.png"),
+                                                    image: AssetImage(philipImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -577,7 +631,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/WilliamHenryBlore.png"),
+                                                    image: AssetImage(williamImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -607,7 +661,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => EmilyChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/EmilyBrent.png"),
+                                                    image: AssetImage(emilyImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -645,7 +699,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => AnthonyChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
+                                                    image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -675,7 +729,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => EdwardChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/DrEdwardGeorgeArmstrong.png"),
+                                                    image: AssetImage(edwardImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -705,7 +759,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => JohnChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
+                                                    image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,

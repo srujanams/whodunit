@@ -49,6 +49,29 @@ class _JusticeChatState extends State<JusticeChat> {
 
   @override
   Widget build(BuildContext context) {
+
+    InputOptions deadInput = InputOptions();
+
+    if (thomasDead == true) {
+      deadInput = InputOptions(
+        inputDisabled: true,
+        textController: TextEditingController(
+          text: "This character is dead. You cannot chat with him/her.",
+        ),
+        inputTextStyle: TextStyle(
+          color: Colors.red,
+          fontWeight: FontWeight.bold,
+        ),
+      );
+    }
+
+    // Justice
+    String justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave.png";
+
+    if (justiceDead == true) {
+      justiceImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
@@ -74,10 +97,14 @@ class _JusticeChatState extends State<JusticeChat> {
                   child: InkWell(
                     splashColor: Colors.black26,
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[5])));
+                      int deadIndex = 5;
+                      if (thomasDead == true) {
+                        deadIndex = 12;
+                      }
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),
+                      image: AssetImage(justiceImage),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -99,7 +126,11 @@ class _JusticeChatState extends State<JusticeChat> {
                               fontFamily: 'New Century Schoolbook',
                               letterSpacing: 1)),
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[5])));
+                        int deadIndex = 5;
+                        if (thomasDead == true) {
+                          deadIndex = 12;
+                        }
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
                       },
                     ),
                   ),
@@ -117,7 +148,11 @@ class _JusticeChatState extends State<JusticeChat> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[5])));
+                int deadIndex = 5;
+                if (thomasDead == true) {
+                  deadIndex = 12;
+                }
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
               },
             ),
           ),
@@ -141,6 +176,7 @@ class _JusticeChatState extends State<JusticeChat> {
               _messages.add(message);
             }
           }
+
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(
@@ -173,12 +209,7 @@ class _JusticeChatState extends State<JusticeChat> {
                     ),
                     /*sendButtonBuilder: yourSendButtonBuilder,*/
                   ),*/
-                  inputOptions: InputOptions(
-                    inputTextStyle: TextStyle(
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
                   messageOptions: MessageOptions(

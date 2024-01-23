@@ -47,6 +47,29 @@ class _PhilipChatState extends State<PhilipChat> {
 
   @override
   Widget build(BuildContext context) {
+
+    InputOptions deadInput = InputOptions();
+
+    if (thomasDead == true) {
+      deadInput = InputOptions(
+        inputDisabled: true,
+        textController: TextEditingController(
+          text: "This character is dead. You cannot chat with him/her.",
+        ),
+        inputTextStyle: TextStyle(
+          color: Colors.red,
+          fontWeight: FontWeight.bold,
+        ),
+      );
+    }
+
+    // Philip
+    String philipImage = "lib/images/character_portraits/PhilipLombard.png";
+
+    if (philipDead == true) {
+      philipImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
@@ -72,10 +95,14 @@ class _PhilipChatState extends State<PhilipChat> {
                   child: InkWell(
                     splashColor: Colors.black26,
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[8])));
+                      int deadIndex = 8;
+                      if (thomasDead == true) {
+                        deadIndex = 15;
+                      }
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/PhilipLombard.png"),
+                      image: AssetImage(philipImage),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -97,7 +124,11 @@ class _PhilipChatState extends State<PhilipChat> {
                               fontFamily: 'New Century Schoolbook',
                               letterSpacing: 1)),
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[8])));
+                        int deadIndex = 8;
+                        if (thomasDead == true) {
+                          deadIndex = 15;
+                        }
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
                       },
                     ),
                   ),
@@ -115,7 +146,11 @@ class _PhilipChatState extends State<PhilipChat> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[8])));
+                int deadIndex = 8;
+                if (thomasDead == true) {
+                  deadIndex = 15;
+                }
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
               },
             ),
           ),
@@ -159,12 +194,13 @@ class _PhilipChatState extends State<PhilipChat> {
                 ),
               ),
               child: DashChat(
-                  inputOptions: InputOptions(
+                  /*inputOptions: InputOptions(
                     inputToolbarStyle: BoxDecoration(
                       /*color: Colors.blue,*/
                     ),
                     /*sendButtonBuilder: yourSendButtonBuilder,*/
-                  ),
+                  ),*/
+                  inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
                   messageOptions: MessageOptions(

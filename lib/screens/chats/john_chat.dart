@@ -44,6 +44,18 @@ class _JohnChatState extends State<JohnChat> {
 
   @override
   Widget build(BuildContext context) {
+
+    InputOptions deadInput = InputOptions(
+      inputDisabled: true,
+      textController: TextEditingController(
+        text: "This character is dead. You cannot chat with him/her.",
+      ),
+      inputTextStyle: TextStyle(
+        color: Colors.red,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
@@ -72,7 +84,7 @@ class _JohnChatState extends State<JohnChat> {
                       Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[2])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
+                      image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -138,12 +150,13 @@ class _JohnChatState extends State<JohnChat> {
             ),
           ),
           child: DashChat(
-              inputOptions: InputOptions(
+              /*inputOptions: InputOptions(
                 inputToolbarStyle: BoxDecoration(
                   /*color: Colors.blue,*/
                 ),
                 /*sendButtonBuilder: yourSendButtonBuilder,*/
-              ),
+              ),*/
+              inputOptions: deadInput,
               currentUser: _currentUser,
               typingUsers: _typingUsers,
               messageOptions: MessageOptions(

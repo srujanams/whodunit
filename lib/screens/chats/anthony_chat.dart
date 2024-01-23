@@ -49,6 +49,18 @@ class _AnthonyChatState extends State<AnthonyChat> {
 
   @override
   Widget build(BuildContext context) {
+
+    InputOptions deadInput = InputOptions(
+      inputDisabled: true,
+      textController: TextEditingController(
+        text: "This character is dead. You cannot chat with him/her.",
+      ),
+      inputTextStyle: TextStyle(
+        color: Colors.red,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
@@ -78,7 +90,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
                         (builder: (context) => CharScreen(user: widget.characters[0])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
+                      image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -143,12 +155,13 @@ class _AnthonyChatState extends State<AnthonyChat> {
             ),
           ),
           child: DashChat(
-              inputOptions: InputOptions(
+              /*nputOptions: InputOptions(
                 inputToolbarStyle: BoxDecoration(
                   /*color: Colors.blue,*/
                 ),
                 /*sendButtonBuilder: yourSendButtonBuilder,*/
-              ),
+              ),*/
+              inputOptions: deadInput,
               currentUser: _currentUser,
               typingUsers: _typingUsers,
               messageOptions: MessageOptions(
