@@ -84,8 +84,6 @@ void initializeCurrentMessagesCountOfAllChats() async {
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-william').get().then((value) => value.size);
 
   currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
-
-  var b=0;
 }
 
 void setCurrentMessagesCountOfAllChatsAfterRestartGame() {
