@@ -50,7 +50,7 @@ class _EdwardChatState extends State<EdwardChat> {
 
     InputOptions deadInput = InputOptions();
 
-    if (thomasDead == true) {
+    if (edwardDead == true) {
       deadInput = InputOptions(
         inputDisabled: true,
         textController: TextEditingController(

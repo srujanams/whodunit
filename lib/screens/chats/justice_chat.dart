@@ -52,7 +52,7 @@ class _JusticeChatState extends State<JusticeChat> {
 
     InputOptions deadInput = InputOptions();
 
-    if (thomasDead == true) {
+    if (justiceDead == true) {
       deadInput = InputOptions(
         inputDisabled: true,
         textController: TextEditingController(

@@ -50,7 +50,7 @@ class _VeraChatState extends State<VeraChat> {
 
     InputOptions deadInput = InputOptions();
 
-    if (thomasDead == true) {
+    if (veraDead == true) {
       deadInput = InputOptions(
         inputDisabled: true,
         textController: TextEditingController(

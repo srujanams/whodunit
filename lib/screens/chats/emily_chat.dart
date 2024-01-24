@@ -51,7 +51,7 @@ class _EmilyChatState extends State<EmilyChat> {
 
     InputOptions deadInput = InputOptions();
 
-    if (thomasDead == true) {
+    if (emilyDead == true) {
       deadInput = InputOptions(
         inputDisabled: true,
         textController: TextEditingController(

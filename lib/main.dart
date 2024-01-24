@@ -49,6 +49,7 @@ Future start() async {
     await preferences.setString('id', uid);
   }
   //setState(() => uuid = uid);
+  initializeCurrentMessagesCountOfAllChats();
 }
 
 class Whodunit extends StatelessWidget {
@@ -57,7 +58,7 @@ class Whodunit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-   initializeCurrentMessagesCountOfAllChats();
+   //initializeCurrentMessagesCountOfAllChats();
 
     return MaterialApp(
       title: 'Whodunit',

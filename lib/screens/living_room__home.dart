@@ -75,19 +75,42 @@ void resetChats() async {
 }
 
 void initializeCurrentMessagesCountOfAllChats() async {
+  FirebaseFirestore.instance.collection('$uuid-messages-justice').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-justice').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-vera').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-vera').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-edward').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-edward').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-emily').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-emily').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-philip').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-philip').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-thomas').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-thomas').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-william').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-william').get().then((value) => value.size);
 
   currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
+
+  setCurrentContext();
 }
 
 void setCurrentMessagesCountOfAllChatsAfterRestartGame() {
   currentMessagesCountOfAllChats = 0;
+
+  thomasDead = false;
+  emilyDead = false;
+  justiceDead = false;
+  edwardDead = false;
+  williamDead = false;
+  philipDead = false;
+  veraDead = false;
 }
 
 class _LivingRoomState extends State<LivingRoom> {
@@ -125,7 +148,7 @@ class _LivingRoomState extends State<LivingRoom> {
 
 
 
-    // Justice
+       // Justice
     String justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave.png";
 
     if (justiceDead == true) {
