@@ -63,7 +63,7 @@ class Whodunit extends StatelessWidget {
     return MaterialApp(
       title: 'Whodunit',
       //here you can comment out the darkTheme to see how it looks without it
-      //theme: darkTheme,
+      theme: darkTheme,
       home: Splash(),
     );
   }

@@ -98,7 +98,7 @@ class _LivingRoomState extends State<LivingRoom> {
   // Show a SnackBar to indicate that the game is restarted
   void showRestartSnackBar() {
       ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      const SnackBar(
         content: Text('Game restarted'),
         duration: Duration(seconds: 2),
       ),
@@ -127,7 +127,7 @@ class _LivingRoomState extends State<LivingRoom> {
       key: _scaffoldKey,
       extendBodyBehindAppBar: true,
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(60),
+        preferredSize: const Size.fromHeight(60),
         child: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0.0,
@@ -142,7 +142,7 @@ class _LivingRoomState extends State<LivingRoom> {
                       child: Material(
                         color: Colors.transparent,
                         elevation: 0,
-                        shape: CircleBorder(),
+                        shape: const CircleBorder(),
                         clipBehavior: Clip.antiAliasWithSaveLayer,
                         child: InkWell(
                           /*splashColor: Colors.black26,*/
@@ -150,7 +150,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
                                 },*/
                           child: Ink.image(
-                            image: AssetImage("lib/images/logo/whodunit-504336.png"),
+                            image: const AssetImage("lib/images/logo/whodunit-504336.png"),
                             /*height: 100,
                                 width: 100,*/
                             height: 60,
@@ -163,17 +163,52 @@ class _LivingRoomState extends State<LivingRoom> {
                   ],
                 ),
               ),
-              // Add the Restart Game button
-              Spacer(),
+
+              // GUESS BUTTON ----------------------------------------------
+              const Spacer(),
+
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30.0),
+                  border: Border.all(
+                      color: Colors.white,
+                      width: 0.5),
+                  gradient: const LinearGradient(
+                    colors: [Colors.black, Color(0xFF003626)],
+                  ),
+                ),
+                child: TextButton(
+                    onPressed: (){
+                      //TODO show overlay
+                    },
+                    child: const Padding(
+                      padding: EdgeInsets.only(left: 4.0, right: 4.0),
+                      child: Text(
+                          'Guess',
+                          style: TextStyle(
+                            fontFamily: 'New Century Schoolbook',
+                            fontSize: 16.0,
+                            fontWeight: FontWeight.normal,
+                            color: Colors.white,
+                          ),
+                        ),
+                    ),
+                ),
+              ),
+
+              SizedBox(width: 10),
+
+              // RESTART GAME BUTTON -------------------------------------------------
+
               IconButton(
-                icon: Icon(Icons.refresh, size: 28.0),
+                icon: const Icon(Icons.refresh, size: 28.0),
                 onPressed: () {
                   // Show a confirmation dialog
                   showDialog(
                     context: context,
                     builder: (BuildContext context) {
                       return AlertDialog(
-                        title: Text(
+                        title: const Text(
                             'Do you want to restart the game?',
                             style: TextStyle(
                               fontFamily: 'New Century Schoolbook',
@@ -182,7 +217,7 @@ class _LivingRoomState extends State<LivingRoom> {
                             ),
                           ),
 
-                        content: Text(
+                        content: const Text(
                           'This will erase all chat conversations and you will lose all the progress made.',
                           style: TextStyle(
                             fontFamily: 'New Century Schoolbook',
@@ -197,7 +232,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                 onPressed: () {
                                   Navigator.of(context).pop(); // Close the dialog
                                 },
-                                child: Text(
+                                child: const Text(
                                   'Cancel',
                                   style: TextStyle(
                                     fontFamily: 'New Century Schoolbook',
@@ -207,7 +242,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                   ),
                                 ),
                               ),
-                              Spacer(),
+                              const Spacer(),
                               TextButton(
                                 onPressed: () {
                                   resetChats(); // Restart the game
@@ -217,7 +252,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                     showRestartSnackBar(); // Close the dialog
                                   });
                                   },
-                                child: Text(
+                                child: const Text(
                                   'Restart Game',
                                   style: TextStyle(
                                     fontFamily: 'New Century Schoolbook',
@@ -245,7 +280,7 @@ class _LivingRoomState extends State<LivingRoom> {
           Container(
             width: double.infinity,
             height: double.infinity,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage("lib/images/backgrounds/LivingRoom_V2.png"),
                 opacity: 1,
@@ -265,7 +300,7 @@ class _LivingRoomState extends State<LivingRoom> {
           ),*/
               decoration: BoxDecoration(
                 gradient: RadialGradient(
-                  center: Alignment(0, 0),
+                  center: const Alignment(0, 0),
                   colors: [
                     Colors.black.withOpacity(1.0),
                     Colors.black.withOpacity(0.3),
@@ -286,8 +321,8 @@ class _LivingRoomState extends State<LivingRoom> {
                           backgroundColor: Colors.transparent,
                           elevation: 0,
                           child: Container(
-                            margin: EdgeInsets.all(0),
-                            padding: EdgeInsets.all(0),
+                            margin: const EdgeInsets.all(0),
+                            padding: const EdgeInsets.all(0),
                             /*color: Colors.red,*/
                             /*margin: EdgeInsets.only(left: 30, top: 35,),*/
                             height: 80,
@@ -310,7 +345,7 @@ class _LivingRoomState extends State<LivingRoom> {
                               /*color: Color.fromRGBO(0, 109, 91, 1),*/
                               color: Colors.transparent,
                               elevation: 8,
-                              shape: CircleBorder(),
+                              shape: const CircleBorder(),
                               clipBehavior: Clip.antiAliasWithSaveLayer,
                               child: InkWell(
                                 splashColor: Colors.black26,
@@ -318,7 +353,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
                               }, */
                                 child: Ink.image(
-                                  image: AssetImage("lib/images/icons/detective_v2_3.png"),
+                                  image: const AssetImage("lib/images/icons/detective_v2_3.png"),
                                   height: 60,
                                   width: 60,
                                   fit: BoxFit.scaleDown,
@@ -327,7 +362,7 @@ class _LivingRoomState extends State<LivingRoom> {
                             ),
                           ),
                           onPressed: () {
-                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => UserProfileScreen()));
+                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const UserProfileScreen()));
                           }
                       ),
                     ),
@@ -387,21 +422,21 @@ class _LivingRoomState extends State<LivingRoom> {
                                 //2nd row
                                 Container(
                                   /*color: Colors.pink,*/
-                                  margin: EdgeInsets.only(bottom: 0),
+                                  margin: const EdgeInsets.only(bottom: 0),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Container(
-                                        margin: EdgeInsets.only(bottom: 0, top: 30),
+                                        margin: const EdgeInsets.only(bottom: 0, top: 30),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -409,7 +444,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => EthelChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/EthelRogers.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/EthelRogers.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -424,14 +459,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                         width: 10,
                                       ),
                                       Container(
-                                        margin: EdgeInsets.only(bottom: 30),
+                                        margin: const EdgeInsets.only(bottom: 30),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -439,7 +474,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -455,14 +490,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                         width: 10,
                                       ),
                                       Container(
-                                        margin: EdgeInsets.only(bottom: 0, top: 30),
+                                        margin: const EdgeInsets.only(bottom: 0, top: 30),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -470,7 +505,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => VeraChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/VeraClaythorne.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/VeraClaythorne.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -486,7 +521,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                 ),
                                 //3rd row
                                 Container(
-                                  margin: EdgeInsets.only(top: 0),
+                                  margin: const EdgeInsets.only(top: 0),
                                   /*color: Colors.blue,*/
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
@@ -494,14 +529,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Container(
-                                        margin: EdgeInsets.only(top: 0),
+                                        margin: const EdgeInsets.only(top: 0),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -509,7 +544,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => ThomasChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/ThomasRogers.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/ThomasRogers.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -524,14 +559,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                         width: 200,
                                       ),
                                       Container(
-                                        margin: EdgeInsets.only(top: 0),
+                                        margin: const EdgeInsets.only(top: 0),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -539,7 +574,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => PhilipChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/PhilipLombard.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/PhilipLombard.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -562,14 +597,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Container(
-                                        margin: EdgeInsets.only(top: 10),
+                                        margin: const EdgeInsets.only(top: 10),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -577,7 +612,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/WilliamHenryBlore.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/WilliamHenryBlore.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -592,14 +627,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                         width: 200,
                                       ),
                                       Container(
-                                        margin: EdgeInsets.only(top: 10),
+                                        margin: const EdgeInsets.only(top: 10),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -607,7 +642,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => EmilyChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/EmilyBrent.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/EmilyBrent.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -630,14 +665,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Container(
-                                        margin: EdgeInsets.only(top: 0, bottom: 30),
+                                        margin: const EdgeInsets.only(top: 0, bottom: 30),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -645,7 +680,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => AnthonyChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -660,14 +695,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                         width: 10,
                                       ),
                                       Container(
-                                        margin: EdgeInsets.only(top: 30),
+                                        margin: const EdgeInsets.only(top: 30),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -675,7 +710,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => EdwardChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/DrEdwardGeorgeArmstrong.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/DrEdwardGeorgeArmstrong.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -690,14 +725,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                         width: 10,
                                       ),
                                       Container(
-                                        margin: EdgeInsets.only(top: 0, bottom: 30),
+                                        margin: const EdgeInsets.only(top: 0, bottom: 30),
                                         child: Column(
                                           children: [
                                             Center(
                                               child: Material(
                                                 color: Colors.black,
                                                 elevation: 8,
-                                                shape: CircleBorder(),
+                                                shape: const CircleBorder(),
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
@@ -705,7 +740,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => JohnChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
+                                                    image: const AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -929,7 +964,7 @@ class _LivingRoomState extends State<LivingRoom> {
           //INTRO BUTTON & POEM BUTTON --------------------------------------------------------------
           Container(
             alignment: Alignment.bottomCenter,
-            margin: EdgeInsets.only(bottom: 30),
+            margin: const EdgeInsets.only(bottom: 30),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
@@ -942,10 +977,10 @@ class _LivingRoomState extends State<LivingRoom> {
                     child: InkWell(
                       splashColor: Colors.black26,
                       onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => RevisitStory()));
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => const RevisitStory()));
                       },
                       child: Ink.image(
-                        image: AssetImage("lib/images/icons/story_intro_icon2.png"),
+                        image: const AssetImage("lib/images/icons/story_intro_icon2.png"),
                         height: 55,
                         width: 55,
                         fit: BoxFit.scaleDown,
@@ -966,7 +1001,7 @@ class _LivingRoomState extends State<LivingRoom> {
                         //Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
                       },
                       child: Ink.image(
-                        image: AssetImage("lib/images/icons/poem_icon_5.png"),
+                        image: const AssetImage("lib/images/icons/poem_icon_5.png"),
                         height: 60,
                         width: 60,
                         fit: BoxFit.scaleDown,
