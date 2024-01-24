@@ -105,6 +105,111 @@ class _LivingRoomState extends State<LivingRoom> {
     );
   }
 
+  void _showGuessOverlay() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.black,
+          iconPadding: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30.0),
+            side: BorderSide(
+              color: Colors.white,
+              width: 0.5,
+            ),
+          ),
+          content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Center(
+                  child: Text(
+                    'Who Dun It',
+                    style: TextStyle(
+                      fontFamily: 'New Century Schoolbook',
+                      fontSize: 24.0,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                  child: Text(
+                    'Make a guess if you know who the killer is. Remember! You only have 3 tries.',
+                    style: TextStyle(
+                      fontFamily: 'New Century Schoolbook',
+                      fontSize: 16.0,
+                      fontWeight: FontWeight.normal,
+                      color: Colors.white,
+                    ),
+                    textAlign: TextAlign.justify,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                // Add your text field and submit button here
+                TextField(
+                  style: const TextStyle(
+                    fontFamily: 'New Century Schoolbook',
+                    fontSize: 16.0,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Enter the name of the character',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(24.0),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16.0),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Spacer(),
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(30.0),
+                        border: Border.all(
+                          color: Colors.white,
+                          width: 1.0,
+                        ),
+                       /* gradient: const LinearGradient(
+                          colors: [Colors.black, Color(0xFF003626)],
+                        ),*/
+                      ),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          // TODO: Handle submit logic
+                          Navigator.of(context).pop(); // Close the overlay
+                        },
+                        style: ElevatedButton.styleFrom(
+                          primary: Colors.transparent, // Set background color to transparent
+                          elevation: 0, // Set elevation to zero
+                        ),
+                        child: const Text(
+                          'Submit',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontFamily: 'New Century Schoolbook',// Set text color to white
+                            // Add any additional text style properties as needed
+                          ),
+                        ),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ],
+            ),
+
+        );
+      },
+    );
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     /*GestureDetector(
@@ -167,6 +272,7 @@ class _LivingRoomState extends State<LivingRoom> {
               // GUESS BUTTON ----------------------------------------------
               const Spacer(),
 
+
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30.0),
@@ -178,9 +284,7 @@ class _LivingRoomState extends State<LivingRoom> {
                   ),
                 ),
                 child: TextButton(
-                    onPressed: (){
-                      //TODO show overlay
-                    },
+                    onPressed: _showGuessOverlay,
                     child: const Padding(
                       padding: EdgeInsets.only(left: 4.0, right: 4.0),
                       child: Text(
@@ -196,7 +300,7 @@ class _LivingRoomState extends State<LivingRoom> {
                 ),
               ),
 
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
 
               // RESTART GAME BUTTON -------------------------------------------------
 
