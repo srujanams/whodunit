@@ -20,6 +20,8 @@ import 'package:whodunit/screens/story_revisit.dart';
 import 'package:whodunit/context_manager.dart';
 import 'package:whodunit/screens/character_profiles/user_profile_screen.dart';
 
+import 'package:fuzzywuzzy/fuzzywuzzy.dart';
+
 class LivingRoom extends StatefulWidget {
   const LivingRoom({super.key, required this.title});
 
@@ -105,6 +107,25 @@ class _LivingRoomState extends State<LivingRoom> {
     );
   }
 
+  final TextEditingController _userInputController = TextEditingController();
+
+  bool isGuessCorrect(String userInput) {
+
+    String mainString = "Justice Wargrave";
+
+    // Convert both strings to uppercase for case-insensitive comparison
+    String formattedUserInput = userInput.toLowerCase();
+    String formattedMainString = mainString.toLowerCase();
+
+    int similarityRatio = ratio(formattedMainString, formattedUserInput);
+    int similarityThreshold = 35;
+
+    //print(similarityRatio);
+
+    return similarityRatio >= similarityThreshold;
+
+  }
+
   void _showGuessOverlay() {
     showDialog(
       context: context,
@@ -151,6 +172,7 @@ class _LivingRoomState extends State<LivingRoom> {
                 const SizedBox(height: 20),
                 // Add your text field and submit button here
                 TextField(
+                  controller: _userInputController,
                   style: const TextStyle(
                     fontFamily: 'New Century Schoolbook',
                     fontSize: 16.0,
@@ -180,8 +202,17 @@ class _LivingRoomState extends State<LivingRoom> {
                       ),
                       child: ElevatedButton(
                         onPressed: () {
-                          // TODO: Handle submit logic
-                          Navigator.of(context).pop(); // Close the overlay
+                          //Get the input
+                          String userInput = _userInputController.text;
+
+                          //string matching
+                          bool isCorrect = isGuessCorrect(userInput);
+
+                          //TODO add the function with the win/lose overlays
+                         // _showResultsOverlay(isCorrect);
+
+                          _userInputController.clear();
+                          //Navigator.of(context).pop(); // Close the overlay
                         },
                         style: ElevatedButton.styleFrom(
                           primary: Colors.transparent, // Set background color to transparent
@@ -208,6 +239,172 @@ class _LivingRoomState extends State<LivingRoom> {
     );
   }
 
+  /*void _showResultsOverlay(bool isCorrect) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: Colors.black,
+        iconPadding: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30.0),
+          side: BorderSide(
+            color: Colors.white,
+            width: 0.5,
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Center(
+              child: Text(
+                //TODO add if statement
+                'Who Dun It',
+                 style: TextStyle(
+                  fontFamily: 'New Century Schoolbook',
+                  fontSize: 24.0,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                 ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+              child: Text(
+                //TODO add if statement
+                'Make a guess if you know who the killer is. Remember! You only have 3 tries.',
+                  style: TextStyle(
+                    fontFamily: 'New Century Schoolbook',
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.normal,
+                    color: Colors.white,
+                  ),
+                  textAlign: TextAlign.justify,
+              ),
+            ),
+             const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Spacer(),
+                //TODO add another button
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30.0),
+                    border: Border.all(
+                      color: Colors.white,
+                      width: 1.0,
+                    ),
+                    /* gradient: const LinearGradient(
+                          colors: [Colors.black, Color(0xFF003626)],
+                        ),*/
+                  ),
+                  child: ElevatedButton(
+                    onPressed: () {
+                      //Navigator.of(context).pop(); // Close the overlay
+                    },
+                    style: ElevatedButton.styleFrom(
+                      primary: Colors.transparent, // Set background color to transparent
+                      elevation: 0, // Set elevation to zero
+                    ),
+                    child: const Text(
+                      'Submit',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'New Century Schoolbook',// Set text color to white
+                        // Add any additional text style properties as needed
+                      ),
+                    ),
+                  ),
+                ),
+
+              ],
+            ),
+          ],
+        ),
+
+      );
+        },
+    );
+  } */
+
+
+
+  /*void _showUserInputOverlay(String userInput) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.black,
+          iconPadding: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30.0),
+            side: BorderSide(
+              color: Colors.white,
+              width: 0.5,
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Center(
+                child: Text(
+                  'User Input',
+                  style: TextStyle(
+                    fontFamily: 'New Century Schoolbook',
+                    fontSize: 24.0,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                child: Text(
+                  'User Input: $userInput',
+                  style: TextStyle(
+                    fontFamily: 'New Century Schoolbook',
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.normal,
+                    color: Colors.white,
+                  ),
+                  textAlign: TextAlign.justify,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop(); // Close the overlay
+                    },
+                    style: ElevatedButton.styleFrom(
+                      primary: Colors.transparent, // Set background color to transparent
+                      elevation: 0, // Set elevation to zero
+                    ),
+                    child: const Text(
+                      'OK',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'New Century Schoolbook', // Set text color to white
+                        // Add any additional text style properties as needed
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+*/
 
 
   @override
