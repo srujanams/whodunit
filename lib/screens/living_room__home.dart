@@ -96,6 +96,7 @@ class _LivingRoomState extends State<LivingRoom> {
 
   // GlobalKey to uniquely identify the Scaffold for showing SnackBars
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<State> _overlayKey = GlobalKey<State>();
 
   // Show a SnackBar to indicate that the game is restarted
   void showRestartSnackBar() {
@@ -125,12 +126,14 @@ class _LivingRoomState extends State<LivingRoom> {
     return similarityRatio >= similarityThreshold;
 
   }
+  int counter = 0;
 
   void _showGuessOverlay() {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
+          key: _overlayKey,
           backgroundColor: Colors.black,
           iconPadding: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
@@ -141,103 +144,221 @@ class _LivingRoomState extends State<LivingRoom> {
             ),
           ),
           content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Center(
-                  child: Text(
-                    'Who Dun It',
-                    style: TextStyle(
-                      fontFamily: 'New Century Schoolbook',
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Center(
+                child: Text(
+                  'Who Dun It',
+                  style: TextStyle(
+                    fontFamily: 'New Century Schoolbook',
+                    fontSize: 24.0,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
                 ),
-                const SizedBox(height: 10),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
-                  child: Text(
-                    'Make a guess if you know who the killer is. Remember! You only have 3 tries.',
-                    style: TextStyle(
-                      fontFamily: 'New Century Schoolbook',
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.normal,
-                      color: Colors.white,
-                    ),
-                    textAlign: TextAlign.justify,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                // Add your text field and submit button here
-                TextField(
-                  controller: _userInputController,
-                  style: const TextStyle(
+              ),
+              const SizedBox(height: 10),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                child: Text(
+                  'Make a guess if you know who the killer is. Remember! You only have 3 tries.',
+                  style: TextStyle(
                     fontFamily: 'New Century Schoolbook',
                     fontSize: 16.0,
+                    fontWeight: FontWeight.normal,
+                    color: Colors.white,
                   ),
-                  decoration: InputDecoration(
-                    hintText: 'Enter the name of the character',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(24.0),
-                    ),
+                  textAlign: TextAlign.justify,
+                ),
+              ),
+              const SizedBox(height: 20),
+              // Add your text field and submit button here
+              TextField(
+                controller: _userInputController,
+                style: const TextStyle(
+                  fontFamily: 'New Century Schoolbook',
+                  fontSize: 16.0,
+                ),
+                decoration: InputDecoration(
+                  hintText: 'Enter the name of the character',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(24.0),
                   ),
                 ),
-                const SizedBox(height: 16.0),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Spacer(),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(30.0),
-                        border: Border.all(
-                          color: Colors.white,
-                          width: 1.0,
-                        ),
-                       /* gradient: const LinearGradient(
+              ),
+              const SizedBox(height: 16.0),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Spacer(),
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30.0),
+                      border: Border.all(
+                        color: Colors.white,
+                        width: 1.0,
+                      ),
+                      /* gradient: const LinearGradient(
                           colors: [Colors.black, Color(0xFF003626)],
                         ),*/
+                    ),
+                    child: ElevatedButton(
+                      onPressed: () {
+                        //Get the input
+
+
+                        String userInput = _userInputController.text;
+                        var i = ++ counter;
+                        //string matching
+                        bool isCorrect = isGuessCorrect(userInput);
+
+                        _userInputController.clear();
+                        Navigator.of(context).pop(); // Close the overlay
+
+                        // Handle based on correctness and counter
+                        if (isCorrect) {
+                          // Show a new screen with "Congratulations..." message
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                // Customize the appearance as needed
+                                title: const Text('Congratulations!'),
+                                content: const Text('You cracked the case!'),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop(); // Close the overlay
+                                      // TODO: Handle "Reveal Story" button logic
+                                    },
+                                    child: const Text('Reveal Story'),
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop(); // Close the overlay
+                                      resetChats(); // Call the function to reset the game
+                                    },
+                                    child: const Text('Play Again'),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+                        } else {
+                          if (counter <= 2) {
+                            // Show a new overlay with "Wrong Guess..." message
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  // Customize the appearance as needed
+                                  title: const Text('Wrong Guess'),
+                                  content: Text('Keep playing the game to find more clues. no of tries: $i'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop(); // Close the overlay
+                                        // TODO: Handle "Continue" button logic
+                                      },
+                                      child: const Text('Continue'),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          } else if (counter == 3) {
+                            // Show a new screen with "Game Over..." message
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  // Customize the appearance as needed
+                                  title: const Text('Game Over'),
+                                  content: const Text('You have used all your attempts.'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop(); // Close the overlay
+                                        // TODO: Handle "Reveal Story" button logic
+                                      },
+                                      child: const Text('Reveal Story'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop(); // Close the overlay
+                                        resetChats(); // Call the function to reset the game
+                                      },
+                                      child: const Text('Play Again'),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          }
+                        }
+                        /*
+                        //TODO add the function with the win/lose overlays
+                        // _showResultsOverlay(isCorrect);
+                        //_updateGuessOverlay(context, userInput);
+                        if(isCorrect){
+                          //TODO dismiss existing overlay and create a new screen with text "Congrats.." and two buttons 'Reveal Story' and 'Play Again in the center
+
+                        } else {
+                          if(counter <= 2) {
+                            //TODO on a new overlay display the message "Wrong Guess.." with a button to dismiss the overlay
+                          }
+                          else if (counter == 3){
+                            //TODO dismiss existing overlay and create a new screen with text "Game Over.." and two buttons 'Reveal Story' and 'Play Again' in the center
+                          }
+
+                        }
+
+                       */
+                      },
+                      style: ElevatedButton.styleFrom(
+                        primary: Colors.transparent,
+                        // Set background color to transparent
+                        elevation: 0, // Set elevation to zero
                       ),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          //Get the input
-                          String userInput = _userInputController.text;
-
-                          //string matching
-                          bool isCorrect = isGuessCorrect(userInput);
-
-                          //TODO add the function with the win/lose overlays
-                         // _showResultsOverlay(isCorrect);
-
-                          _userInputController.clear();
-                          //Navigator.of(context).pop(); // Close the overlay
-                        },
-                        style: ElevatedButton.styleFrom(
-                          primary: Colors.transparent, // Set background color to transparent
-                          elevation: 0, // Set elevation to zero
-                        ),
-                        child: const Text(
-                          'Submit',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontFamily: 'New Century Schoolbook',// Set text color to white
-                            // Add any additional text style properties as needed
-                          ),
+                      child: const Text(
+                        'Submit',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontFamily: 'New Century Schoolbook', // Set text color to white
+                          // Add any additional text style properties as needed
                         ),
                       ),
                     ),
+                  ),
 
-                  ],
-                ),
-              ],
-            ),
+                ],
+              ),
+            ],
+          ),
 
         );
       },
     );
   }
+
+  /*void _updateGuessOverlay(BuildContext context, String userInput) {
+    // Use the GlobalKey to find the overlay context
+    BuildContext? overlayContext = _overlayKey.currentContext;
+    // Check if the overlay context is not null
+    if (_overlayContext != null) {
+      // Update the content of the existing overlay
+      showDialog(
+        context: _overlayContext!,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            // ... existing overlay content
+            // Update the content with the new userInput
+          );
+        },
+      );
+    }
+  }*/
 
   /*void _showResultsOverlay(bool isCorrect) {
     showDialog(
