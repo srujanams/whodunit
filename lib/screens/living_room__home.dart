@@ -22,6 +22,9 @@ import 'package:whodunit/screens/character_profiles/user_profile_screen.dart';
 
 import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 
+import 'package:whodunit/screens/congratulations_screen.dart';
+import 'package:whodunit/screens/game_over_screen.dart';
+
 class LivingRoom extends StatefulWidget {
   const LivingRoom({super.key, required this.title});
 
@@ -127,6 +130,8 @@ class _LivingRoomState extends State<LivingRoom> {
 
   }
   int counter = 0;
+  int j = 2;
+
 
   void _showGuessOverlay() {
     showDialog(
@@ -199,54 +204,29 @@ class _LivingRoomState extends State<LivingRoom> {
                         color: Colors.white,
                         width: 1.0,
                       ),
-                      /* gradient: const LinearGradient(
-                          colors: [Colors.black, Color(0xFF003626)],
-                        ),*/
                     ),
                     child: ElevatedButton(
                       onPressed: () {
                         //Get the input
-
-
                         String userInput = _userInputController.text;
                         var i = ++ counter;
                         //string matching
                         bool isCorrect = isGuessCorrect(userInput);
 
                         _userInputController.clear();
+
                         Navigator.of(context).pop(); // Close the overlay
+
+                        //print("Count: $i");
 
                         // Handle based on correctness and counter
                         if (isCorrect) {
-                          // Show a new screen with "Congratulations..." message
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                // Customize the appearance as needed
-                                title: const Text('Congratulations!'),
-                                content: const Text('You cracked the case!'),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context).pop(); // Close the overlay
-                                      // TODO: Handle "Reveal Story" button logic
-                                    },
-                                    child: const Text('Reveal Story'),
-                                  ),
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context).pop(); // Close the overlay
-                                      resetChats(); // Call the function to reset the game
-                                    },
-                                    child: const Text('Play Again'),
-                                  ),
-                                ],
-                              );
-                            },
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => CongratulationsScreen()),
                           );
-                        } else {
-                          if (counter <= 2) {
+                        } else if (i <= 2) {
+                          //print("Showing Wrong Guess overlay. i = $i");
                             // Show a new overlay with "Wrong Guess..." message
                             showDialog(
                               context: context,
@@ -254,7 +234,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                 return AlertDialog(
                                   // Customize the appearance as needed
                                   title: const Text('Wrong Guess'),
-                                  content: Text('Keep playing the game to find more clues. no of tries: $i'),
+                                  content: Text('Keep playing the game to find more clues.\nNumber of tries left: ${j--}'),
                                   actions: [
                                     TextButton(
                                       onPressed: () {
@@ -267,55 +247,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                 );
                               },
                             );
-                          } else if (counter == 3) {
-                            // Show a new screen with "Game Over..." message
-                            showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return AlertDialog(
-                                  // Customize the appearance as needed
-                                  title: const Text('Game Over'),
-                                  content: const Text('You have used all your attempts.'),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () {
-                                        Navigator.of(context).pop(); // Close the overlay
-                                        // TODO: Handle "Reveal Story" button logic
-                                      },
-                                      child: const Text('Reveal Story'),
-                                    ),
-                                    TextButton(
-                                      onPressed: () {
-                                        Navigator.of(context).pop(); // Close the overlay
-                                        resetChats(); // Call the function to reset the game
-                                      },
-                                      child: const Text('Play Again'),
-                                    ),
-                                  ],
-                                );
-                              },
+                          } else if (i == 3) {
+                            //counter = 0; just for testing, remove later
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => GameOverScreen()),
                             );
                           }
-                        }
-                        /*
-                        //TODO add the function with the win/lose overlays
-                        // _showResultsOverlay(isCorrect);
-                        //_updateGuessOverlay(context, userInput);
-                        if(isCorrect){
-                          //TODO dismiss existing overlay and create a new screen with text "Congrats.." and two buttons 'Reveal Story' and 'Play Again in the center
-
-                        } else {
-                          if(counter <= 2) {
-                            //TODO on a new overlay display the message "Wrong Guess.." with a button to dismiss the overlay
-                          }
-                          else if (counter == 3){
-                            //TODO dismiss existing overlay and create a new screen with text "Game Over.." and two buttons 'Reveal Story' and 'Play Again' in the center
-                          }
-
-                        }
-
-                       */
-                      },
+                        },
                       style: ElevatedButton.styleFrom(
                         primary: Colors.transparent,
                         // Set background color to transparent
@@ -331,12 +270,10 @@ class _LivingRoomState extends State<LivingRoom> {
                       ),
                     ),
                   ),
-
                 ],
               ),
             ],
           ),
-
         );
       },
     );
