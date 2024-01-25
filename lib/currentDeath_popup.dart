@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:whodunit/context_manager.dart';
+
+
 
 void showCurrentDeathOverlay(BuildContext context, String currentDeath) {
 
@@ -28,8 +31,23 @@ void showCurrentDeathOverlay(BuildContext context, String currentDeath) {
 
 }
 
-Future<void> showCurrentDeathOverlayThomas(BuildContext context) async {
-  return showDialog<void>(
+
+void refreshThomasChat() {
+  if (thomasDead == true) {
+    thomasDead = true;
+  } else {
+    thomasDead = false;
+  };
+}
+
+
+bool? shouldRefreshThomasChat = false;
+
+Future<bool?> showCurrentDeathOverlayThomas(BuildContext context) async {
+  if (shouldRefreshThomasChat == true) {
+    refreshThomasChat();
+  }
+  return shouldRefreshThomasChat = await showDialog<bool>(
     context: context,
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
@@ -72,7 +90,7 @@ Future<void> showCurrentDeathOverlayThomas(BuildContext context) async {
               ),
             ),
             onPressed: () {
-              Navigator.of(context).pop();
+              Navigator.of(context).pop(thomasDead);
             },
           ),
         ],
@@ -80,6 +98,7 @@ Future<void> showCurrentDeathOverlayThomas(BuildContext context) async {
     },
   );
 }
+
 
 Future<void> showCurrentDeathOverlayEmily(BuildContext context) async {
   return showDialog<void>(

@@ -52,23 +52,6 @@ class _ThomasChatState extends State<ThomasChat> {
   @override
   Widget build(BuildContext context) {
 
-    Widget deadSendButtonBuilder(Function send) {
-      return Center(
-        child: IconButton(
-          icon: const Icon(
-            Icons.near_me_disabled_sharp,
-            color: Colors.red,
-            size: 30,
-          ),
-          onPressed: () {},
-          style: ElevatedButton.styleFrom(
-            splashFactory: NoSplash.splashFactory,
-          ),
-        ),
-      );
-    }
-
-
     // Change Background Image
     String backgroundImage = "lib/images/backgrounds/background_V1.png";
 
@@ -79,10 +62,25 @@ class _ThomasChatState extends State<ThomasChat> {
 
 
 
-
     InputOptions deadInput = InputOptions();
 
     if (thomasDead == true) {
+      Widget deadSendButtonBuilder(Function send) {
+        return Center(
+          child: IconButton(
+            icon: const Icon(
+              Icons.near_me_disabled_sharp,
+              color: Colors.red,
+              size: 30,
+            ),
+            onPressed: () {},
+            style: ElevatedButton.styleFrom(
+              splashFactory: NoSplash.splashFactory,
+            ),
+          ),
+        );
+      }
+
       deadInput = InputOptions(
         sendButtonBuilder: deadSendButtonBuilder,
         inputDisabled: true,
