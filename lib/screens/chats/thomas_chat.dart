@@ -68,6 +68,18 @@ class _ThomasChatState extends State<ThomasChat> {
       );
     }
 
+
+    // Change Background Image
+    String backgroundImage = "lib/images/backgrounds/background_V1.png";
+
+    if (thomasDead == true) {
+      backgroundImage = "lib/images/character_portraits/User_Inspector_female.png";
+    }
+
+
+
+
+
     InputOptions deadInput = InputOptions();
 
     if (thomasDead == true) {
@@ -198,7 +210,7 @@ class _ThomasChatState extends State<ThomasChat> {
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("lib/images/backgrounds/background_V1.png"),
+                image: AssetImage(backgroundImage),
                 opacity: 1,
                 fit: BoxFit.cover,
               ),
