@@ -57,7 +57,7 @@ class _ThomasChatState extends State<ThomasChat> {
         child: IconButton(
           icon: const Icon(
             Icons.near_me_disabled_sharp,
-            color: Colors.white,
+            color: Colors.red,
             size: 30,
           ),
           onPressed: () {},

@@ -50,7 +50,7 @@ class _EthelChatState extends State<EthelChat> {
         child: IconButton(
           icon: const Icon(
             Icons.near_me_disabled_sharp,
-            color: Colors.white,
+            color: Colors.red,
             size: 30,
           ),
           onPressed: () {},
