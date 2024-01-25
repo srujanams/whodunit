@@ -12,7 +12,7 @@ bool justiceDead = false;
 bool edwardDead = false;
 bool williamDead = false;
 bool philipDead = false;
-bool veraDead = false;
+bool veraDead = true;
 
 void setCurrentContext() {
   currentMessagesCountOfAllChats++;

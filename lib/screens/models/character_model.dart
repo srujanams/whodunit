@@ -311,7 +311,7 @@ class User extends Equatable {
 
     // 16
     const User(
-      imageUrl:('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl:('lib/images/character_portraits/VeraClaythorne_DEAD.png'),
       name: 'Vera Elizabeth Claythorne',
       status: 'Dead' , //change
       mannerOfDeath: 'Hangs herself in a fit of madness and despair.' ,

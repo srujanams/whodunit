@@ -160,7 +160,7 @@ class _LivingRoomState extends State<LivingRoom> {
     String veraImage = "lib/images/character_portraits/VeraClaythorne.png";
 
     if (veraDead == true) {
-      veraImage = "lib/images/character_portraits/User_Inspector_female.png";
+      veraImage = "lib/images/character_portraits/VeraClaythorne_DEAD.png";
     }
 
     // Philip
