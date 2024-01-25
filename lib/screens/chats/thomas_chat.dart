@@ -73,7 +73,7 @@ class _ThomasChatState extends State<ThomasChat> {
     String backgroundImage = "lib/images/backgrounds/background_V1.png";
 
     if (thomasDead == true) {
-      backgroundImage = "lib/images/character_portraits/User_Inspector_female.png";
+      backgroundImage = "lib/images/backgrounds/background_V1_DEAD.png";
     }
 
 

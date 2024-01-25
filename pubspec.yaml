@@ -84,6 +84,7 @@ flutter:
 
   assets:
     - lib/images/backgrounds/background_V1.png
+    - lib/images/backgrounds/background_V1_DEAD.png
     - lib/images/backgrounds/background_V2.png
     - lib/images/backgrounds/LivingRoom_V2.png
     - lib/images/character_portraits/JudgeJusticeWargrave.png
