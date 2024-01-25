@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:whodunit/screens/living_room__home.dart';
+import 'package:whodunit/screens/reveal_story_screen.dart';
 
 class GameOverScreen extends StatefulWidget {
   @override
@@ -103,7 +104,10 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                         children: [
                           ElevatedButton(
                             onPressed: () {
-                              // TODO: Handle "Reveal Story" button logic
+                              Navigator.push(
+                                context,
+                                RevealStoryPageRoute(builder: (context) => StoryScreen()),
+                              );
                             },
                             //style: ElevatedButton.styleFrom(primary: Colors.white),
                             child: const Text(
