@@ -296,7 +296,7 @@ class _LivingRoomState extends State<LivingRoom> {
                 icon: Icon(Icons.refresh, size: 28.0),
                 onPressed: () async {
                   // Show a confirmation dialog
-                  showDialog(
+                  bool? shouldRefresh = await showDialog<bool>(
                     context: context,
                     builder: (BuildContext context) {
                       return AlertDialog(
@@ -360,6 +360,10 @@ class _LivingRoomState extends State<LivingRoom> {
                       );
                     },
                   );
+
+                  if (shouldRefresh = true) {
+                    refreshScreen();
+                  }
                 },
               ),
             ],
