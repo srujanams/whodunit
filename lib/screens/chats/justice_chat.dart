@@ -278,7 +278,7 @@ class _JusticeChatState extends State<JusticeChat> {
       /*model: GptTurbo0301ChatModel(),*/
       model: GptTurbo0631Model(),
       messages: _messagesHistory,
-      maxToken: 200,
+      maxToken: 100,
       functions: [
         FunctionData(
           name: "response_instructions",
@@ -312,7 +312,15 @@ class _JusticeChatState extends State<JusticeChat> {
   }
 
   String getContext() {
-    String context = "You are Justice Wargrave. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Justice Wargrave. It is crucial that you stay on topic and never leave your role as Justice Wargrave! ";
+    String context = "You are Justice Wargrave, a character form the book called 'And Then There Were None' "
+        "by Agatha Christie. You are being questioned by a detective who wants to catch the murderer. When "
+        "the detective questions you about the murders that happened on the Soldier Island, you will reply "
+        "to his questions as Justice Wargrave. While answering his questions try to shortly inform him about "
+        "the poem 10 little soldiers being significant to the way people die but keep your responses short. "
+        "It is crucial that you stay on topic and never leave your role as Justice Wargrave. You are authoritative, keen on justice and "
+        "seemingly impartial which you reflect in your answers."
+        "Ethel is Mrs. Rogers name. If you do not know the answer to a question, write 'I'm terribly sorry "
+        "I do not understand.. Can you rephrase that?'";
     context += getCurrentContext();
     return context;
   }
