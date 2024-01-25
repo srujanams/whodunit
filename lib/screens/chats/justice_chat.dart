@@ -50,13 +50,40 @@ class _JusticeChatState extends State<JusticeChat> {
   @override
   Widget build(BuildContext context) {
 
+    Widget yourSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.red,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
+
+
+
+    // Change Background Image
+    String backgroundImage = "lib/images/backgrounds/background_V1.png";
+
+    if (justiceDead == true) {
+      backgroundImage = "lib/images/backgrounds/background_V1_DEAD.png";
+    }
+
+
     InputOptions deadInput = InputOptions();
 
     if (justiceDead == true) {
       deadInput = InputOptions(
+        sendButtonBuilder: yourSendButtonBuilder,
         inputDisabled: true,
         textController: TextEditingController(
-          text: "This character is dead. You cannot chat with him/her.",
+          text: "DEAD - NO CHATTING",
         ),
         inputTextStyle: TextStyle(
           color: Colors.red,
@@ -69,7 +96,7 @@ class _JusticeChatState extends State<JusticeChat> {
     String justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave.png";
 
     if (justiceDead == true) {
-      justiceImage = "lib/images/character_portraits/User_Inspector_female.png";
+      justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave_DEAD.png";
     }
 
     return Scaffold(
@@ -180,7 +207,7 @@ class _JusticeChatState extends State<JusticeChat> {
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("lib/images/backgrounds/background_V1.png"),
+                image: AssetImage(backgroundImage),
                 opacity: 1,
                 fit: BoxFit.cover,
               ),

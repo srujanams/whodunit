@@ -259,7 +259,7 @@ class User extends Equatable {
 
     // 12
     const User(
-      imageUrl:('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl:('lib/images/character_portraits/JudgeJusticeWargrave_DEAD.png'),
       name: 'Justice Lawrence John Wargrave',
       status: 'Dead', //change
       mannerOfDeath: ' Gunshot wound to the head, while dressed as a judge.' ,

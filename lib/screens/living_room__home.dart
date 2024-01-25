@@ -153,7 +153,7 @@ class _LivingRoomState extends State<LivingRoom> {
     String justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave.png";
 
     if (justiceDead == true) {
-      justiceImage = "lib/images/character_portraits/User_Inspector_female.png";
+      justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave_DEAD.png";
     }
 
     // Vera
