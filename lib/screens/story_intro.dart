@@ -105,20 +105,32 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
 
                                     alignment: Alignment.bottomCenter,
 
-                                    child: ElevatedButton(
-                                      onPressed: () {
-                                        Navigator.push(
-                                        context,
-                                        MaterialPageRoute(builder: (context) =>
-                                          const LivingRoom(title: 'Living Room')),
-                                        );
-                                        },
-                                      child: const Text('Play game',
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(8.0, 16.0, 8.0, 8.0),
+                                      child: ElevatedButton.icon(
+                                        onPressed: () {
+                                          Navigator.push(
+                                          context,
+                                          MaterialPageRoute(builder: (context) =>
+                                            const LivingRoom(title: 'Living Room')),
+                                          );
+                                          },
+                                          style: FilledButton.styleFrom(
+                                              backgroundColor: const Color.fromRGBO(
+                                              141, 125, 90, 1.0),
+                                              foregroundColor: Colors.black87),
+                                        icon: const Icon(
+                                            Icons.play_arrow_rounded
+                                        ),
+                                      label: const Text(
+                                        'Play Game',
                                         style: TextStyle(
-                                          color: Colors.white,
                                           fontFamily: 'New Century Schoolbook',
-                                          fontSize: 18.0,
-                                        ),)),
+                                          fontSize: 20.0,
+                                        )
+                                      )
+                                    ),
+                                  )
                                   )
                               ],
                             ),
