@@ -98,7 +98,7 @@ void initializeCurrentMessagesCountOfAllChats() async {
 
   currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
 
-  currentMessagesCountOfAllChats -= 1;
+  //currentMessagesCountOfAllChats -= 1;
   setCurrentContext();
 }
 

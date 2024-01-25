@@ -52,14 +52,30 @@ class _ThomasChatState extends State<ThomasChat> {
   @override
   Widget build(BuildContext context) {
 
+    Widget yourSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.white,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
 
     InputOptions deadInput = InputOptions();
 
     if (thomasDead == true) {
       deadInput = InputOptions(
+        sendButtonBuilder: yourSendButtonBuilder,
         inputDisabled: true,
         textController: TextEditingController(
-          text: "This character is dead. You cannot chat with him/her.",
+          text: "DEAD - NO CHATTING",
         ),
         inputTextStyle: TextStyle(
           color: Colors.red,
