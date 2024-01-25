@@ -195,7 +195,7 @@ class _LivingRoomState extends State<LivingRoom> {
     String thomasImage = "lib/images/character_portraits/ThomasRogers.png";
 
     if (thomasDead == true) {
-      thomasImage = "lib/images/character_portraits/User_Inspector_female.png";
+      thomasImage = "lib/images/character_portraits/ThomasRogers_DEAD.png";
     }
 
 
@@ -487,7 +487,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => EthelChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
+                                                    image: AssetImage("lib/images/character_portraits/EthelRogers_DEAD.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -723,7 +723,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => AnthonyChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
+                                                    image: AssetImage("lib/images/character_portraits/AnthonyMarston_DEAD.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -783,7 +783,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => JohnChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
+                                                    image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur_DEAD.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,

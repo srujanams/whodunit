@@ -100,7 +100,7 @@ class User extends Equatable {
   static List<User> users = [
     // 0
     const User(
-      imageUrl: ('lib/images/character_portraits/User_Inspector_female.png') ,
+      imageUrl: ('lib/images/character_portraits/AnthonyMarston_DEAD.png') ,
       name: 'Anthony "Tony" James Marston',
       status: 'Dead',
       mannerOfDeath: 'Chokes to death after drinking cyanide-laced whisky',
@@ -113,7 +113,7 @@ class User extends Equatable {
 
     // 1
     const User(
-      imageUrl: ('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl: ('lib/images/character_portraits/EthelRogers_DEAD.png'),
       name: 'Ethel Rogers',
       status: 'Dead',
       mannerOfDeath: 'Found dead in her sleep after a night of fear and tension.',
@@ -126,7 +126,7 @@ class User extends Equatable {
 
     // 2
     const User(
-      imageUrl: ('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl: ('lib/images/character_portraits/GeneralJohnGordonMacarthur_DEAD.png'),
       name: 'General John Gordon Macarthur ',
       status: 'Dead',
       mannerOfDeath: 'Killed by a heavy blow to the head',
