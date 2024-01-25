@@ -101,6 +101,7 @@ class _WilliamChatState extends State<WilliamChat> {
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
           onPressed: () => Navigator.of(context).pop(),
