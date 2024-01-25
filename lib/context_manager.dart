@@ -6,13 +6,13 @@ int currentMessagesCountOfAllChats = 0;
 
 String currentDeath_popUp = "";
 
-bool thomasDead = true;
-bool emilyDead = true;
-bool justiceDead = true;
-bool edwardDead = true;
-bool williamDead = true;
-bool philipDead = true;
-bool veraDead = true;
+bool thomasDead = false;
+bool emilyDead = false;
+bool justiceDead = false;
+bool edwardDead = false;
+bool williamDead = false;
+bool philipDead = false;
+bool veraDead = false;
 
 void setCurrentContext() {
   currentMessagesCountOfAllChats++;
