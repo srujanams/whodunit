@@ -246,7 +246,7 @@ class User extends Equatable {
 
     // 11
     const User(
-      imageUrl:('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl:('lib/images/character_portraits/EmilyBrent_DEAD.png'),
       name: 'Emily Caroline Brent',
       status: 'Dead', //change,
       mannerOfDeath: ' Injected with cyanide after drinking chloral-laced coffee.' ,
