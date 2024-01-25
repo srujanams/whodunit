@@ -113,6 +113,7 @@ flutter:
     - lib/images/icons/poem_icon_5.png
     - lib/images/icons/poem_icon_6.png
     - lib/images/icons/book.png
+    - lib/images/icons/guess_button.png
     - lib/images/icons/story_intro_icon.png
     - lib/images/icons/story_intro_icon2.png
     - lib/images/icons/story_intro_icon3.png
@@ -123,6 +124,7 @@ flutter:
     - lib/images/logo/whodunit-504336.png
     - lib/images/logo/whodunit-b7a594.png
     - lib/images/logo/whodunit-c4884b.png
+
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a

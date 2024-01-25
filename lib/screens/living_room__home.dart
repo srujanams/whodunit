@@ -139,15 +139,6 @@ class _LivingRoomState extends State<LivingRoom> {
       builder: (BuildContext context) {
         return AlertDialog(
           key: _overlayKey,
-          backgroundColor: Colors.black,
-          iconPadding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30.0),
-            side: BorderSide(
-              color: Colors.white,
-              width: 0.5,
-            ),
-          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -164,18 +155,26 @@ class _LivingRoomState extends State<LivingRoom> {
                 ),
               ),
               const SizedBox(height: 10),
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
-                child: Text(
-                  'Make a guess if you know who the killer is. Remember! You only have 3 tries.',
-                  style: TextStyle(
-                    fontFamily: 'New Century Schoolbook',
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.white,
-                  ),
-                  textAlign: TextAlign.justify,
+              Text(
+                'Cracked the case? Type in the name below to see if you are right.',
+                style: TextStyle(
+                  fontFamily: 'New Century Schoolbook',
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.normal,
+                  color: Colors.white,
                 ),
+                textAlign: TextAlign.justify,
+              ),
+              SizedBox(height: 10.0),
+              Text(
+                'Remember: You only have 3 tries!',
+                style: TextStyle(
+                  fontFamily: 'New Century Schoolbook',
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.normal,
+                  color: Color(0xFFFC461d),
+                ),
+                textAlign: TextAlign.justify,
               ),
               const SizedBox(height: 20),
               // Add your text field and submit button here
@@ -198,74 +197,103 @@ class _LivingRoomState extends State<LivingRoom> {
                 children: [
                   const Spacer(),
                   Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30.0),
-                      border: Border.all(
-                        color: Colors.white,
-                        width: 1.0,
-                      ),
-                    ),
                     child: ElevatedButton(
                       onPressed: () {
-                        //Get the input
-                        String userInput = _userInputController.text;
-                        var i = ++ counter;
-                        //string matching
-                        bool isCorrect = isGuessCorrect(userInput);
+                        // Get the input
+                        String userInput = _userInputController.text.trim();
+                        if (userInput.isNotEmpty) {
+                          var i = ++counter;
+                          // String matching
+                          bool isCorrect = isGuessCorrect(userInput);
 
-                        _userInputController.clear();
+                          _userInputController.clear();
+                          Navigator.of(context).pop(); // Close the overlay
 
-                        Navigator.of(context).pop(); // Close the overlay
-
-                        //print("Count: $i");
-
-                        // Handle based on correctness and counter
-                        if (isCorrect) {
-                          Navigator.push(
+                          // Handle based on correctness and counter
+                          if (isCorrect) {
+                            Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) => CongratulationsScreen()),
-                          );
-                        } else if (i <= 2) {
-                          //print("Showing Wrong Guess overlay. i = $i");
+                            );
+                          } else if (i <= 2) {
                             // Show a new overlay with "Wrong Guess..." message
                             showDialog(
                               context: context,
                               builder: (BuildContext context) {
                                 return AlertDialog(
                                   // Customize the appearance as needed
-                                  title: const Text('Wrong Guess'),
-                                  content: Text('Keep playing the game to find more clues.\nNumber of tries left: ${j--}'),
+                                  title: Center(
+                                    child: const Text(
+                                      'Wrong Guess',
+                                      style: TextStyle(
+                                        fontFamily: 'New Century Schoolbook',
+                                      ),
+                                    ),
+                                  ),
+                                  content: Container(
+                                    height: 88.0,
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Keep playing the game to explore the story further and find more clues.',
+                                          style: TextStyle(
+                                            fontFamily: 'New Century Schoolbook',
+                                            fontSize: 16.0,
+                                          ),
+                                        ),
+                                        SizedBox(height: 8.0), // Add spacing between the texts
+                                        Text(
+                                          'Number of tries left: ${j--}',
+                                          style: TextStyle(
+                                            fontFamily: 'New Century Schoolbook',
+                                            fontSize: 16.0,
+                                            color: Color(0xFFFC461d),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                   actions: [
-                                    TextButton(
+                                    ElevatedButton(
                                       onPressed: () {
                                         Navigator.of(context).pop(); // Close the overlay
-                                        // TODO: Handle "Continue" button logic
                                       },
-                                      child: const Text('Continue'),
+                                      child: const Text(
+                                        'Continue',
+                                        style: TextStyle(
+                                          fontFamily: 'New Century Schoolbook',
+                                          fontSize: 16.0,
+                                          color: Colors.white,
+                                        ),
+                                      ),
                                     ),
                                   ],
                                 );
                               },
                             );
                           } else if (i == 3) {
-                            //counter = 0; just for testing, remove later
+                            counter = 0; // Just for testing, remove later
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) => GameOverScreen()),
                             );
                           }
-                        },
-                      style: ElevatedButton.styleFrom(
-                        primary: Colors.transparent,
-                        // Set background color to transparent
-                        elevation: 0, // Set elevation to zero
-                      ),
+                        } else {
+                          // Show a SnackBar if the input is empty
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Please enter a name before submitting.'),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        }
+                      },
                       child: const Text(
                         'Submit',
                         style: TextStyle(
                           color: Colors.white,
-                          fontFamily: 'New Century Schoolbook', // Set text color to white
-                          // Add any additional text style properties as needed
+                          fontFamily: 'New Century Schoolbook',
                         ),
                       ),
                     ),
@@ -279,190 +307,6 @@ class _LivingRoomState extends State<LivingRoom> {
     );
   }
 
-  /*void _updateGuessOverlay(BuildContext context, String userInput) {
-    // Use the GlobalKey to find the overlay context
-    BuildContext? overlayContext = _overlayKey.currentContext;
-    // Check if the overlay context is not null
-    if (_overlayContext != null) {
-      // Update the content of the existing overlay
-      showDialog(
-        context: _overlayContext!,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            // ... existing overlay content
-            // Update the content with the new userInput
-          );
-        },
-      );
-    }
-  }*/
-
-  /*void _showResultsOverlay(bool isCorrect) {
-    showDialog(
-        context: context,
-        builder: (BuildContext context) {
-      return AlertDialog(
-        backgroundColor: Colors.black,
-        iconPadding: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30.0),
-          side: BorderSide(
-            color: Colors.white,
-            width: 0.5,
-          ),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Center(
-              child: Text(
-                //TODO add if statement
-                'Who Dun It',
-                 style: TextStyle(
-                  fontFamily: 'New Century Schoolbook',
-                  fontSize: 24.0,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                 ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
-              child: Text(
-                //TODO add if statement
-                'Make a guess if you know who the killer is. Remember! You only have 3 tries.',
-                  style: TextStyle(
-                    fontFamily: 'New Century Schoolbook',
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.white,
-                  ),
-                  textAlign: TextAlign.justify,
-              ),
-            ),
-             const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Spacer(),
-                //TODO add another button
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30.0),
-                    border: Border.all(
-                      color: Colors.white,
-                      width: 1.0,
-                    ),
-                    /* gradient: const LinearGradient(
-                          colors: [Colors.black, Color(0xFF003626)],
-                        ),*/
-                  ),
-                  child: ElevatedButton(
-                    onPressed: () {
-                      //Navigator.of(context).pop(); // Close the overlay
-                    },
-                    style: ElevatedButton.styleFrom(
-                      primary: Colors.transparent, // Set background color to transparent
-                      elevation: 0, // Set elevation to zero
-                    ),
-                    child: const Text(
-                      'Submit',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'New Century Schoolbook',// Set text color to white
-                        // Add any additional text style properties as needed
-                      ),
-                    ),
-                  ),
-                ),
-
-              ],
-            ),
-          ],
-        ),
-
-      );
-        },
-    );
-  } */
-
-
-
-  /*void _showUserInputOverlay(String userInput) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: Colors.black,
-          iconPadding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30.0),
-            side: BorderSide(
-              color: Colors.white,
-              width: 0.5,
-            ),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Center(
-                child: Text(
-                  'User Input',
-                  style: TextStyle(
-                    fontFamily: 'New Century Schoolbook',
-                    fontSize: 24.0,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
-                child: Text(
-                  'User Input: $userInput',
-                  style: TextStyle(
-                    fontFamily: 'New Century Schoolbook',
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.white,
-                  ),
-                  textAlign: TextAlign.justify,
-                ),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.of(context).pop(); // Close the overlay
-                    },
-                    style: ElevatedButton.styleFrom(
-                      primary: Colors.transparent, // Set background color to transparent
-                      elevation: 0, // Set elevation to zero
-                    ),
-                    child: const Text(
-                      'OK',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'New Century Schoolbook', // Set text color to white
-                        // Add any additional text style properties as needed
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-*/
 
 
   @override
@@ -527,35 +371,44 @@ class _LivingRoomState extends State<LivingRoom> {
               // GUESS BUTTON ----------------------------------------------
               const Spacer(),
 
-
-              Container(
+              /*Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30.0),
                   border: Border.all(
-                      color: Colors.white,
-                      width: 0.5),
+                    color: Colors.white,
+                    width: 1.0,
+                  ),
                   gradient: const LinearGradient(
                     colors: [Colors.black, Color(0xFF003626)],
                   ),
                 ),
-                child: TextButton(
-                    onPressed: _showGuessOverlay,
-                    child: const Padding(
-                      padding: EdgeInsets.only(left: 4.0, right: 4.0),
-                      child: Text(
-                          'Guess',
-                          style: TextStyle(
-                            fontFamily: 'New Century Schoolbook',
-                            fontSize: 16.0,
-                            fontWeight: FontWeight.normal,
-                            color: Colors.white,
-                          ),
-                        ),
+                child: */
+                IconButton(
+                  icon: Image.asset(
+                    'lib/images/icons/guess_button.png',
+                    width: 38.0,
+                    height: 38.0,
+                    color: Colors.white,
+                  ),
+                  onPressed: _showGuessOverlay,
+                  padding: const EdgeInsets.only(top: 4.0, right: 12.0),
+                  /*style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                  ),
+                  child: Text(
+                    'Guess',
+                    style: TextStyle(
+                      fontFamily: 'New Century Schoolbook',
+                      fontSize: 18.0,
+                      fontWeight: FontWeight.normal,
+                      color: Colors.white,
                     ),
+                  ),*/
                 ),
-              ),
 
-              const SizedBox(width: 10),
+
+
+              //const SizedBox(width: 10),
 
               // RESTART GAME BUTTON -------------------------------------------------
 
@@ -617,7 +470,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                     fontFamily: 'New Century Schoolbook',
                                     fontSize: 18.0,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.redAccent,
+                                    color: Color(0xFFFC461d),
                                   ),
                                 ),
                               ),
