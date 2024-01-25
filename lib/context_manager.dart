@@ -89,10 +89,10 @@ void setCurrentContext() {
   }
 
   // 10 murders
-  if (currentMessagesCountOfAllChats >= 40) {
+  if (currentMessagesCountOfAllChats >= 35) {
     veraDead = true;
     currentContext = "You now know about all ten murders that happened on the island.";
-    if (currentMessagesCountOfAllChats == 40) {
+    if (currentMessagesCountOfAllChats == 35) {
       currentDeath_popUp = "Vera Claythorne died.";
     }
   }

@@ -597,8 +597,12 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => VeraChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => VeraChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
                                                     image: AssetImage(veraImage),
@@ -636,8 +640,12 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => ThomasChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => ThomasChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
                                                     image: AssetImage(thomasImage),
@@ -666,8 +674,12 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => PhilipChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => PhilipChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
                                                     image: AssetImage(philipImage),
@@ -704,8 +716,12 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
                                                     image: AssetImage(williamImage),
@@ -734,8 +750,12 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => EmilyChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => EmilyChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
                                                     image: AssetImage(emilyImage),
@@ -802,8 +822,12 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => EdwardChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => EdwardChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
                                                     image: AssetImage(edwardImage),
