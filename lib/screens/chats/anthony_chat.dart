@@ -50,10 +50,30 @@ class _AnthonyChatState extends State<AnthonyChat> {
   @override
   Widget build(BuildContext context) {
 
-    InputOptions deadInput = InputOptions(
+    Widget yourSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.white,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
+
+
+    InputOptions deadInput = InputOptions();
+
+    deadInput = InputOptions(
+      sendButtonBuilder: yourSendButtonBuilder,
       inputDisabled: true,
       textController: TextEditingController(
-        text: "This character is dead. You cannot chat with him/her.",
+        text: "DEAD - NO CHATTING",
       ),
       inputTextStyle: TextStyle(
         color: Colors.red,
@@ -90,7 +110,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
                         (builder: (context) => CharScreen(user: widget.characters[0])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/User_Inspector_female.png"),
+                      image: AssetImage("lib/images/character_portraits/AnthonyMarston_DEAD.png"),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -138,7 +158,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("lib/images/backgrounds/background_V1.png"),
+            image: AssetImage("lib/images/backgrounds/background_V1_DEAD.png"),
             opacity: 1,
             fit: BoxFit.cover,
           ),
