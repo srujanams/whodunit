@@ -285,7 +285,7 @@ class User extends Equatable {
 
     // 14
     const User(
-      imageUrl: ('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl: ('lib/images/character_portraits/WilliamHenryBlore_DEAD.png'),
       name: 'William Henry Blore ',
       status: 'Dead' , //change
       mannerOfDeath: 'Crushed to death by a marble bear-shaped clock statue.',

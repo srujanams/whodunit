@@ -48,13 +48,41 @@ class _WilliamChatState extends State<WilliamChat> {
   @override
   Widget build(BuildContext context) {
 
+    Widget deadSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.red,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
+
+
+
+    // Change Background Image
+    String backgroundImage = "lib/images/backgrounds/background_V1.png";
+
+    if (williamDead == true) {
+      backgroundImage = "lib/images/backgrounds/background_V1_DEAD.png";
+    }
+
+
+
     InputOptions deadInput = InputOptions();
 
     if (williamDead == true) {
       deadInput = InputOptions(
+        sendButtonBuilder: deadSendButtonBuilder,
         inputDisabled: true,
         textController: TextEditingController(
-          text: "This character is dead. You cannot chat with him/her.",
+          text: "DEAD - NO CHATTING",
         ),
         inputTextStyle: TextStyle(
           color: Colors.red,
@@ -67,7 +95,7 @@ class _WilliamChatState extends State<WilliamChat> {
     String williamImage = "lib/images/character_portraits/WilliamHenryBlore.png";
 
     if (williamDead == true) {
-      williamImage = "lib/images/character_portraits/User_Inspector_female.png";
+      williamImage = "lib/images/character_portraits/WilliamHenryBlore_DEAD.png";
     }
 
     return Scaffold(
@@ -177,7 +205,7 @@ class _WilliamChatState extends State<WilliamChat> {
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("lib/images/backgrounds/background_V1.png"),
+                image: AssetImage(backgroundImage),
                 opacity: 1,
                 fit: BoxFit.cover,
               ),
