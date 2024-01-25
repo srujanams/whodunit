@@ -50,7 +50,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
   @override
   Widget build(BuildContext context) {
 
-    Widget yourSendButtonBuilder(Function send) {
+    Widget deadSendButtonBuilder(Function send) {
       return Center(
         child: IconButton(
           icon: const Icon(
@@ -70,7 +70,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
     InputOptions deadInput = InputOptions();
 
     deadInput = InputOptions(
-      sendButtonBuilder: yourSendButtonBuilder,
+      sendButtonBuilder: deadSendButtonBuilder,
       inputDisabled: true,
       textController: TextEditingController(
         text: "DEAD - NO CHATTING",

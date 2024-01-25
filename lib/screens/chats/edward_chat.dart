@@ -48,13 +48,42 @@ class _EdwardChatState extends State<EdwardChat> {
   @override
   Widget build(BuildContext context) {
 
+
+    Widget deadSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.red,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
+
+
+
+    // Change Background Image
+    String backgroundImage = "lib/images/backgrounds/background_V1.png";
+
+    if (edwardDead == true) {
+      backgroundImage = "lib/images/backgrounds/background_V1_DEAD.png";
+    }
+
+
+
     InputOptions deadInput = InputOptions();
 
     if (edwardDead == true) {
       deadInput = InputOptions(
+        sendButtonBuilder: deadSendButtonBuilder,
         inputDisabled: true,
         textController: TextEditingController(
-          text: "This character is dead. You cannot chat with him/her.",
+          text: "DEAD - NO CHATTING",
         ),
         inputTextStyle: TextStyle(
           color: Colors.red,
@@ -67,7 +96,7 @@ class _EdwardChatState extends State<EdwardChat> {
     String edwardImage = "lib/images/character_portraits/DrEdwardGeorgeArmstrong.png";
 
     if (edwardDead == true) {
-      edwardImage = "lib/images/character_portraits/User_Inspector_female.png";
+      edwardImage = "lib/images/character_portraits/DrEdwardGeorgeArmstrong_DEAD.png";
     }
 
     return Scaffold(
@@ -177,7 +206,7 @@ class _EdwardChatState extends State<EdwardChat> {
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("lib/images/backgrounds/background_V1.png"),
+                image: AssetImage(backgroundImage),
                 opacity: 1,
                 fit: BoxFit.cover,
               ),

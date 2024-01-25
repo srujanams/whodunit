@@ -181,7 +181,7 @@ class _LivingRoomState extends State<LivingRoom> {
     String edwardImage = "lib/images/character_portraits/DrEdwardGeorgeArmstrong.png";
 
     if (edwardDead == true) {
-      edwardImage = "lib/images/character_portraits/User_Inspector_female.png";
+      edwardImage = "lib/images/character_portraits/DrEdwardGeorgeArmstrong_DEAD.png";
     }
 
     // William

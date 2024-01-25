@@ -272,7 +272,7 @@ class User extends Equatable {
 
     // 13
     const User(
-      imageUrl: ('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl: ('lib/images/character_portraits/DrEdwardGeorgeArmstrong_DEAD.png'),
       name: 'Dr. Edward George Armstrong ' ,
       status: 'Dead', //change
       mannerOfDeath: ' Drowns after being pushed off a cliff into the sea.' ,

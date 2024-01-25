@@ -49,7 +49,7 @@ class _EmilyChatState extends State<EmilyChat> {
   @override
   Widget build(BuildContext context) {
 
-    Widget yourSendButtonBuilder(Function send) {
+    Widget deadSendButtonBuilder(Function send) {
       return Center(
         child: IconButton(
           icon: const Icon(
@@ -80,7 +80,7 @@ class _EmilyChatState extends State<EmilyChat> {
 
     if (emilyDead == true) {
       deadInput = InputOptions(
-        sendButtonBuilder: yourSendButtonBuilder,
+        sendButtonBuilder: deadSendButtonBuilder,
         inputDisabled: true,
         textController: TextEditingController(
           text: "DEAD - NO CHATTING",

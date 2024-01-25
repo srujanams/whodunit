@@ -50,7 +50,7 @@ class _JusticeChatState extends State<JusticeChat> {
   @override
   Widget build(BuildContext context) {
 
-    Widget yourSendButtonBuilder(Function send) {
+    Widget deadSendButtonBuilder(Function send) {
       return Center(
         child: IconButton(
           icon: const Icon(
@@ -80,7 +80,7 @@ class _JusticeChatState extends State<JusticeChat> {
 
     if (justiceDead == true) {
       deadInput = InputOptions(
-        sendButtonBuilder: yourSendButtonBuilder,
+        sendButtonBuilder: deadSendButtonBuilder,
         inputDisabled: true,
         textController: TextEditingController(
           text: "DEAD - NO CHATTING",
