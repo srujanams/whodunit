@@ -70,7 +70,7 @@ class _EmilyChatState extends State<EmilyChat> {
     // Change Background Image
     String backgroundImage = "lib/images/backgrounds/background_V1.png";
 
-    if (thomasDead == true) {
+    if (emilyDead == true) {
       backgroundImage = "lib/images/backgrounds/background_V1_DEAD.png";
     }
 
