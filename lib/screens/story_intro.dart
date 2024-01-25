@@ -90,52 +90,59 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
                       height: .80 * MediaQuery.of(context).size.height,
                       padding: const EdgeInsets.all(16.0),
                       margin: const EdgeInsets.all(16.0),
-                      child: CustomScrollView(
-                        slivers: [
-                          SliverFillRemaining(
-                            hasScrollBody: false,
-                            child: Column(
-                              children: <Widget>[
-                                Container(
-                                  key: ValueKey(animatedParagraph.id),
-                                  child: animatedParagraph.child,
-                                ),
-                                if ((_index == 2 && _counter == 1) || (_index == 2 && _showButton == true))
+                      child: RawScrollbar(
+                        radius: Radius.circular(25.0),
+                        thumbVisibility: true,
+                        thickness: 5,
+                        //thumbColor: Color.fromRGBO(121, 111, 93, 1.0),
+                        crossAxisMargin: -15,
+                        child: CustomScrollView(
+                          slivers: [
+                            SliverFillRemaining(
+                              hasScrollBody: false,
+                              child: Column(
+                                children: <Widget>[
                                   Container(
-
-                                    alignment: Alignment.bottomCenter,
-
-                                    child: Padding(
-                                      padding: const EdgeInsets.fromLTRB(8.0, 16.0, 8.0, 8.0),
-                                      child: ElevatedButton.icon(
-                                        onPressed: () {
-                                          Navigator.push(
-                                          context,
-                                          MaterialPageRoute(builder: (context) =>
-                                            const LivingRoom(title: 'Living Room')),
-                                          );
-                                          },
-                                          style: FilledButton.styleFrom(
-                                              backgroundColor: const Color.fromRGBO(
-                                              141, 125, 90, 1.0),
-                                              foregroundColor: Colors.black87),
-                                        icon: const Icon(
-                                            Icons.play_arrow_rounded
-                                        ),
-                                      label: const Text(
-                                        'Play Game',
-                                        style: TextStyle(
-                                          fontFamily: 'New Century Schoolbook',
-                                          fontSize: 20.0,
+                                    key: ValueKey(animatedParagraph.id),
+                                    child: animatedParagraph.child,
+                                  ),
+                                  if ((_index == 2 && _counter == 1) || (_index == 2 && _showButton == true))
+                                    Container(
+                                      alignment: Alignment.bottomCenter,
+                                      child: Padding(
+                                        padding: const EdgeInsets.fromLTRB(8.0, 16.0, 8.0, 8.0),
+                                        child: ElevatedButton.icon(
+                                          onPressed: () {
+                                            Navigator.push(
+                                            context,
+                                            MaterialPageRoute(builder: (context) =>
+                                              const LivingRoom(title: 'Living Room')),
+                                            );
+                                            },
+                                            /*
+                                            style: FilledButton.styleFrom(
+                                                backgroundColor: const Color.fromRGBO(
+                                                141, 125, 90, 1.0),
+                                                foregroundColor: Colors.black87),
+                                          */
+                                          icon: const Icon(
+                                              Icons.play_arrow_rounded
+                                          ),
+                                        label: const Text(
+                                          'Play Game',
+                                          style: TextStyle(
+                                            fontFamily: 'New Century Schoolbook',
+                                            fontSize: 20.0,
+                                          )
                                         )
-                                      )
-                                    ),
-                                  )
-                                  )
-                              ],
-                            ),
-                          )
-                        ],
+                                      ),
+                                    )
+                                    )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
                       )
                   ),
                   Container(
