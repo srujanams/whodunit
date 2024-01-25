@@ -88,15 +88,25 @@ flutter:
     - lib/images/backgrounds/background_V2.png
     - lib/images/backgrounds/LivingRoom_V2.png
     - lib/images/character_portraits/JudgeJusticeWargrave.png
+    - lib/images/character_portraits/JudgeJusticeWargrave_DEAD.png
     - lib/images/character_portraits/EthelRogers.png
+    - lib/images/character_portraits/EthelRogers_DEAD.png
     - lib/images/character_portraits/VeraClaythorne.png
+    - lib/images/character_portraits/VeraClaythorne_DEAD.png
     - lib/images/character_portraits/ThomasRogers.png
+    - lib/images/character_portraits/ThomasRogers_DEAD.png
     - lib/images/character_portraits/PhilipLombard.png
+    - lib/images/character_portraits/PhilipLombard_DEAD.png
     - lib/images/character_portraits/WilliamHenryBlore.png
+    - lib/images/character_portraits/WilliamHenryBlore_DEAD.png
     - lib/images/character_portraits/EmilyBrent.png
+    - lib/images/character_portraits/EmilyBrent_DEAD.png
     - lib/images/character_portraits/AnthonyMarston.png
+    - lib/images/character_portraits/AnthonyMarston_DEAD.png
     - lib/images/character_portraits/GeneralJohnGordonMacarthur.png
+    - lib/images/character_portraits/GeneralJohnGordonMacarthur_DEAD.png
     - lib/images/character_portraits/DrEdwardGeorgeArmstrong.png
+    - lib/images/character_portraits/DrEdwardGeorgeArmstrong_DEAD.png
     - lib/images/character_portraits/User_Inspector_male.png
     - lib/images/character_portraits/User_Inspector_female.png
     - lib/images/icons/detective_v1.png

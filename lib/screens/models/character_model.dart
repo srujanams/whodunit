@@ -233,7 +233,7 @@ class User extends Equatable {
 
     // 10
     const User(
-      imageUrl: ('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl: ('lib/images/character_portraits/ThomasRogers_DEAD.png'),
       name: 'Thomas Rogers' ,
       status: 'Dead', //change
       mannerOfDeath: 'Killed with an axe while chopping wood',

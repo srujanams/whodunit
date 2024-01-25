@@ -100,7 +100,7 @@ class _ThomasChatState extends State<ThomasChat> {
     String thomasImage = "lib/images/character_portraits/ThomasRogers.png";
 
     if (thomasDead == true) {
-      thomasImage = "lib/images/character_portraits/User_Inspector_female.png";
+      thomasImage = "lib/images/character_portraits/ThomasRogers_DEAD.png";
     }
 
     return Scaffold(
