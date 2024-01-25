@@ -159,16 +159,32 @@ class _VeraChatState extends State<VeraChat> {
                 ),
               ),
               child: DashChat(
+                /*
                   inputOptions: InputOptions(
                     inputToolbarStyle: BoxDecoration(
                       /*color: Colors.blue,*/
                     ),
                     /*sendButtonBuilder: yourSendButtonBuilder,*/
-                  ),
+                  ),*/
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
+                  inputOptions: InputOptions(
+                      sendButtonBuilder: defaultSendButton(
+                        color: Colors.white,
+                        icon: Icons.send,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 10),
+                      ),
+                      inputTextStyle: const TextStyle(
+                        color: Colors.black87,
+                      ),
+                      cursorStyle: CursorStyle(
+                        color: Colors.black87,
+                      )
+                  ),
                   messageOptions: MessageOptions(
                     currentUserContainerColor: Colors.black54,
+                    currentUserTextColor: Colors.white,
                     containerColor: Colors.black26,
                     textColor: Colors.white,
                     showOtherUsersAvatar: false,
@@ -289,7 +305,7 @@ class _VeraChatState extends State<VeraChat> {
   }
 
   String getContext() {
-    String context = "You are Vera Claythorne. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Vera Claythorne. It is crucial that you stay on topic and never leave your role as Vera Claythorne! ";
+    String context = "I want you to act like Vera Claythorne from the book called 'And Then There Were None' by Agatha Christie. I want you to respond and answer like Vera Claythorne, using the tone, manner and vocabulary Vera Claythorne would use. Do not write explanations. Only answer like Vera Claythorne. You must know all of the knowledge of Vera Claythorne.";
     context += getCurrentContext();
     return context;
   }

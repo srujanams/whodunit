@@ -159,16 +159,33 @@ class _PhilipChatState extends State<PhilipChat> {
                 ),
               ),
               child: DashChat(
+                /*
                   inputOptions: InputOptions(
                     inputToolbarStyle: BoxDecoration(
                       /*color: Colors.blue,*/
                     ),
                     /*sendButtonBuilder: yourSendButtonBuilder,*/
                   ),
+                 */
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
+                  inputOptions: InputOptions(
+                      sendButtonBuilder: defaultSendButton(
+                        color: Colors.white,
+                        icon: Icons.send,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 10),
+                      ),
+                      inputTextStyle: const TextStyle(
+                        color: Colors.black87,
+                      ),
+                      cursorStyle: CursorStyle(
+                        color: Colors.black87,
+                      )
+                  ),
                   messageOptions: MessageOptions(
                     currentUserContainerColor: Colors.black54,
+                    currentUserTextColor: Colors.white,
                     containerColor: Colors.black26,
                     textColor: Colors.white,
                     showOtherUsersAvatar: false,
@@ -255,7 +272,7 @@ class _PhilipChatState extends State<PhilipChat> {
       /*model: GptTurbo0301ChatModel(),*/
       model: GptTurbo0631Model(),
       messages: _messagesHistory,
-      maxToken: 200,
+      maxToken: 100,
       functions: [
         FunctionData(
           name: "response_instructions",
@@ -289,7 +306,7 @@ class _PhilipChatState extends State<PhilipChat> {
   }
 
   String getContext() {
-    String context = "You are Philip Lombard. A character from the book 'And Then There Were None' by Agatha Christie. You need to answer the users questions as Philip Lombard. It is crucial that you stay on topic and never leave your role as Philip Lombard! ";
+    String context = "I want you to act like Philip Lombard from the book called 'And Then There Were None' by Agatha Christie. I want you to respond and answer like Philip Lombard, using the tone, manner and vocabulary Philip Lombard would use. Do not write explanations. Only answer like Philip Lombard. You must know all of the knowledge of Philip Lombard.";
     context += getCurrentContext();
     return context;
   }
