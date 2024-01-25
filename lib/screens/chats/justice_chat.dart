@@ -173,10 +173,25 @@ class _JusticeChatState extends State<JusticeChat> {
                     ),
                     /*sendButtonBuilder: yourSendButtonBuilder,*/
                   ),*/
+                  inputOptions: InputOptions(
+                      sendButtonBuilder: defaultSendButton(
+                        color: Colors.white,
+                        icon: Icons.send,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 10),
+                      ),
+                      inputTextStyle: const TextStyle(
+                        color: Colors.black87,
+                      ),
+                      cursorStyle: const CursorStyle(
+                        color: Colors.black87,
+                      )
+                  ),
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
                   messageOptions: MessageOptions(
                     currentUserContainerColor: Colors.black54,
+                    currentUserTextColor: Colors.white,
                     containerColor: Colors.black26,
                     textColor: Colors.white,
                     showOtherUsersAvatar: false,
