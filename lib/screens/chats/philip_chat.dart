@@ -105,7 +105,7 @@ class _PhilipChatState extends State<PhilipChat> {
         scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).pop(thomasDead || emilyDead || justiceDead || philipDead || veraDead || williamDead || edwardDead),
         ),
         /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
         /*backgroundColor: Color(0x44000000),*/

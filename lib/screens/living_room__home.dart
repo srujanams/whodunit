@@ -149,6 +149,55 @@ class _LivingRoomState extends State<LivingRoom> {
 
 
 
+    void refreshScreen() {
+      setState(() {
+
+        if (thomasDead == true) {
+          thomasDead = true;
+        } else {
+          thomasDead = false;
+        };
+
+        if (edwardDead == true) {
+          edwardDead = true;
+        } else {
+          edwardDead = false;
+        };
+
+        if (emilyDead == true) {
+          emilyDead = true;
+        } else {
+          emilyDead = false;
+        };
+
+        if (justiceDead == true) {
+          justiceDead = true;
+        } else {
+          justiceDead = false;
+        };
+
+        if (philipDead == true) {
+          philipDead = true;
+        } else {
+          philipDead = false;
+        };
+
+        if (veraDead == true) {
+          veraDead = true;
+        } else {
+          veraDead = false;
+        };
+
+        if (williamDead == true) {
+          williamDead = true;
+        } else {
+          williamDead = false;
+        };
+
+      });
+    }
+
+
        // Justice
     String justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave.png";
 
@@ -245,7 +294,7 @@ class _LivingRoomState extends State<LivingRoom> {
               Spacer(),
               IconButton(
                 icon: Icon(Icons.refresh, size: 28.0),
-                onPressed: () {
+                onPressed: () async {
                   // Show a confirmation dialog
                   showDialog(
                     context: context,
@@ -513,8 +562,12 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
                                                     image: AssetImage(justiceImage),
