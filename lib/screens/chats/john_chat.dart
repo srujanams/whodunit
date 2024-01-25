@@ -119,7 +119,7 @@ class _JohnChatState extends State<JohnChat> {
                   child: Container(
                     margin: EdgeInsets.only(left: 10),
                     child: TextButton(
-                      child: Text("John Macarthur",
+                      child: Text("General Macarthur",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               color: Colors.white,

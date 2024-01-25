@@ -146,7 +146,7 @@ class _EdwardChatState extends State<EdwardChat> {
                   child: Container(
                     margin: EdgeInsets.only(left: 10),
                     child: TextButton(
-                      child: Text("Edward Armstrong",
+                      child: Text("Dr. Armstrong",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               color: Colors.white,

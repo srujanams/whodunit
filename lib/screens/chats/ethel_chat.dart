@@ -119,7 +119,7 @@ class _EthelChatState extends State<EthelChat> {
                   child: Container(
                     margin: EdgeInsets.only(left: 10),
                     child: TextButton(
-                      child: Text("Ethel Rogers",
+                      child: Text("Mrs. Rogers",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               color: Colors.white,
