@@ -298,7 +298,7 @@ class User extends Equatable {
 
     // 15
     const User(
-      imageUrl: ('lib/images/character_portraits/User_Inspector_female.png'),
+      imageUrl: ('lib/images/character_portraits/PhilipLombard_DEAD.png'),
       name: 'Philip Lombard' ,
       status: 'Dead', //change
       mannerOfDeath: 'Shot dead by Vera Claythorne on the beach with his own revolver.',
