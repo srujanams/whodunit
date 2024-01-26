@@ -41,13 +41,9 @@ void refreshThomasChat() {
 }
 
 
-bool? shouldRefreshThomasChat = false;
 
-Future<bool?> showCurrentDeathOverlayThomas(BuildContext context) async {
-  if (shouldRefreshThomasChat == true) {
-    refreshThomasChat();
-  }
-  return shouldRefreshThomasChat = await showDialog<bool>(
+Future<void> showCurrentDeathOverlayThomas(BuildContext context) {
+  return showDialog<bool>(
     context: context,
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
