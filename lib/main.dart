@@ -50,6 +50,7 @@ Future start() async {
     await preferences.setString('id', uid);
   }
   //setState(() => uuid = uid);
+  initializeCurrentMessagesCountOfAllChats();
 }
 
 class Whodunit extends StatelessWidget {

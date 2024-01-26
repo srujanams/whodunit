@@ -44,9 +44,42 @@ class _JohnChatState extends State<JohnChat> {
 
   @override
   Widget build(BuildContext context) {
+
+    Widget deadSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.red,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
+
+
+    InputOptions deadInput = InputOptions();
+
+    deadInput = InputOptions(
+      sendButtonBuilder: deadSendButtonBuilder,
+      inputDisabled: true,
+      textController: TextEditingController(
+        text: "DEAD - NO CHATTING",
+      ),
+      inputTextStyle: TextStyle(
+        color: Colors.red,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
           onPressed: () => Navigator.of(context).pop(),
@@ -72,7 +105,7 @@ class _JohnChatState extends State<JohnChat> {
                       Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[2])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
+                      image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur_DEAD.png"),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -86,7 +119,7 @@ class _JohnChatState extends State<JohnChat> {
                   child: Container(
                     margin: EdgeInsets.only(left: 10),
                     child: TextButton(
-                      child: Text("John Macarthur",
+                      child: Text("General Macarthur",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               color: Colors.white,
@@ -121,7 +154,7 @@ class _JohnChatState extends State<JohnChat> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("lib/images/backgrounds/background_V1.png"),
+            image: AssetImage("lib/images/backgrounds/background_V1_DEAD.png"),
             opacity: 1,
             fit: BoxFit.cover,
           ),
@@ -138,12 +171,13 @@ class _JohnChatState extends State<JohnChat> {
             ),
           ),
           child: DashChat(
-              inputOptions: InputOptions(
+              /*inputOptions: InputOptions(
                 inputToolbarStyle: BoxDecoration(
                   /*color: Colors.blue,*/
                 ),
                 /*sendButtonBuilder: yourSendButtonBuilder,*/
-              ),
+              ),*/
+              inputOptions: deadInput,
               currentUser: _currentUser,
               typingUsers: _typingUsers,
               messageOptions: MessageOptions(

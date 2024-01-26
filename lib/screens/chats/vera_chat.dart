@@ -47,12 +47,79 @@ class _VeraChatState extends State<VeraChat> {
 
   @override
   Widget build(BuildContext context) {
+
+    Widget deadSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.red,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
+
+
+
+    // Change Background Image
+    String backgroundImage = "lib/images/backgrounds/background_V1.png";
+
+    if (veraDead == true) {
+      backgroundImage = "lib/images/backgrounds/background_V1_DEAD.png";
+    }
+
+
+
+    InputOptions deadInput = InputOptions();
+
+    if (veraDead == true) {
+      deadInput = InputOptions(
+        sendButtonBuilder: deadSendButtonBuilder,
+        inputDisabled: true,
+        textController: TextEditingController(
+          text: "DEAD - NO CHATTING",
+        ),
+        inputTextStyle: TextStyle(
+          color: Colors.red,
+          fontWeight: FontWeight.bold,
+        ),
+      );
+    } else {
+	    deadInput = InputOptions(
+		    sendButtonBuilder: defaultSendButton(
+		        color: Colors.white,
+		        icon: Icons.send,
+		        padding: const EdgeInsets.symmetric(
+		            horizontal: 8, vertical: 10),
+		   	),
+		    inputTextStyle: const TextStyle(
+		        color: Colors.black87,
+		    ),
+		    cursorStyle: const CursorStyle(
+		        color: Colors.black87,
+		    ),
+	    );
+    }
+
+    // Vera
+    String veraImage = "lib/images/character_portraits/VeraClaythorne.png";
+
+    if (veraDead == true) {
+      veraImage = "lib/images/character_portraits/VeraClaythorne_DEAD.png";
+    }
+
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).pop(thomasDead || emilyDead || justiceDead || philipDead || veraDead || williamDead || edwardDead),
         ),
         /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
         /*backgroundColor: Color(0x44000000),*/
@@ -72,10 +139,14 @@ class _VeraChatState extends State<VeraChat> {
                   child: InkWell(
                     splashColor: Colors.black26,
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[9])));
+                      int deadIndex = 9;
+                      if (thomasDead == true) {
+                        deadIndex = 16;
+                      }
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/VeraClaythorne.png"),
+                      image: AssetImage(veraImage),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -97,7 +168,11 @@ class _VeraChatState extends State<VeraChat> {
                               fontFamily: 'New Century Schoolbook',
                               letterSpacing: 1)),
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[9])));
+                        int deadIndex = 9;
+                        if (thomasDead == true) {
+                          deadIndex = 16;
+                        }
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
                       },
                     ),
                   ),
@@ -115,7 +190,11 @@ class _VeraChatState extends State<VeraChat> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[9])));
+                int deadIndex = 9;
+                if (thomasDead == true) {
+                  deadIndex = 16;
+                }
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
               },
             ),
           ),
@@ -142,7 +221,7 @@ class _VeraChatState extends State<VeraChat> {
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("lib/images/backgrounds/background_V1.png"),
+                image: AssetImage(backgroundImage),
                 opacity: 1,
                 fit: BoxFit.cover,
               ),
@@ -159,20 +238,13 @@ class _VeraChatState extends State<VeraChat> {
                 ),
               ),
               child: DashChat(
-                  inputOptions: InputOptions(
-                      sendButtonBuilder: defaultSendButton(
-                        color: Colors.white,
-                        icon: Icons.send,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 10),
-                      ),
-                      inputTextStyle: const TextStyle(
-                        color: Colors.black87,
-                      ),
-                      cursorStyle: const CursorStyle(
-                        color: Colors.black87,
-                      )
-                  ),
+                  /*inputOptions: InputOptions(
+                    inputToolbarStyle: BoxDecoration(
+                      /*color: Colors.blue,*/
+                    ),
+                    /*sendButtonBuilder: yourSendButtonBuilder,*/
+                  ),*/
+                  inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
                   messageOptions: MessageOptions(

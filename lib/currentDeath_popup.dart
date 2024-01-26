@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:whodunit/context_manager.dart';
+
+
 
 void showCurrentDeathOverlay(BuildContext context, String currentDeath) {
 
@@ -28,18 +31,34 @@ void showCurrentDeathOverlay(BuildContext context, String currentDeath) {
 
 }
 
-Future<void> showCurrentDeathOverlayThomas(BuildContext context) async {
-  return showDialog<void>(
+
+void refreshThomasChat() {
+  if (thomasDead == true) {
+    thomasDead = true;
+  } else {
+    thomasDead = false;
+  };
+}
+
+
+bool? shouldRefreshThomasChat = false;
+
+Future<bool?> showCurrentDeathOverlayThomas(BuildContext context) async {
+  if (shouldRefreshThomasChat == true) {
+    refreshThomasChat();
+  }
+  return shouldRefreshThomasChat = await showDialog<bool>(
     context: context,
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: Colors.brown.shade300,
+        backgroundColor: Color.fromRGBO(163, 24, 24, 1.0),
         title: const Text(
-          '!ATTENTION!',
+          '!!! ATTENTION !!!',
           style: TextStyle(
             fontFamily: 'New Century Schoolbook',
-            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
         content: const RawScrollbar(
@@ -54,8 +73,7 @@ Future<void> showCurrentDeathOverlayThomas(BuildContext context) async {
               'Thomas Rogers died.',
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
-                fontStyle: FontStyle.italic,
-                color: Colors.black,
+                color: Colors.white,
                 fontSize: 14.0,
               ),
             ),
@@ -68,11 +86,11 @@ Future<void> showCurrentDeathOverlayThomas(BuildContext context) async {
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
             onPressed: () {
-              Navigator.of(context).pop();
+              Navigator.of(context).pop(thomasDead);
             },
           ),
         ],
@@ -81,18 +99,20 @@ Future<void> showCurrentDeathOverlayThomas(BuildContext context) async {
   );
 }
 
+
 Future<void> showCurrentDeathOverlayEmily(BuildContext context) async {
   return showDialog<void>(
     context: context,
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: Colors.brown.shade300,
+        backgroundColor: Color.fromRGBO(163, 24, 24, 1.0),
         title: const Text(
-          '!ATTENTION!',
+          '!!! ATTENTION !!!',
           style: TextStyle(
             fontFamily: 'New Century Schoolbook',
-            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
         content: const RawScrollbar(
@@ -107,8 +127,7 @@ Future<void> showCurrentDeathOverlayEmily(BuildContext context) async {
               'Emily Brent died.',
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
-                fontStyle: FontStyle.italic,
-                color: Colors.black,
+                color: Colors.white,
                 fontSize: 14.0,
               ),
             ),
@@ -121,7 +140,7 @@ Future<void> showCurrentDeathOverlayEmily(BuildContext context) async {
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
             onPressed: () {
@@ -140,12 +159,13 @@ Future<void> showCurrentDeathOverlayJustice(BuildContext context) async {
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: Colors.brown.shade300,
+        backgroundColor: Color.fromRGBO(163, 24, 24, 1.0),
         title: const Text(
-          '!ATTENTION!',
+          '!!! ATTENTION !!!',
           style: TextStyle(
             fontFamily: 'New Century Schoolbook',
-            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
         content: const RawScrollbar(
@@ -160,8 +180,7 @@ Future<void> showCurrentDeathOverlayJustice(BuildContext context) async {
               'Justice Wargrave has died',
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
-                fontStyle: FontStyle.italic,
-                color: Colors.black,
+                color: Colors.white,
                 fontSize: 14.0,
               ),
             ),
@@ -174,7 +193,7 @@ Future<void> showCurrentDeathOverlayJustice(BuildContext context) async {
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
             onPressed: () {
@@ -193,12 +212,13 @@ Future<void> showCurrentDeathOverlayEdward(BuildContext context) async {
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: Colors.brown.shade300,
+        backgroundColor: Color.fromRGBO(163, 24, 24, 1.0),
         title: const Text(
-          '!ATTENTION!',
+          '!!! ATTENTION !!!',
           style: TextStyle(
             fontFamily: 'New Century Schoolbook',
-            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
         content: const RawScrollbar(
@@ -213,8 +233,7 @@ Future<void> showCurrentDeathOverlayEdward(BuildContext context) async {
               'Edward Armstrong died.',
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
-                fontStyle: FontStyle.italic,
-                color: Colors.black,
+                color: Colors.white,
                 fontSize: 14.0,
               ),
             ),
@@ -227,7 +246,7 @@ Future<void> showCurrentDeathOverlayEdward(BuildContext context) async {
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
             onPressed: () {
@@ -246,12 +265,13 @@ Future<void> showCurrentDeathOverlayWilliam(BuildContext context) async {
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: Colors.brown.shade300,
+        backgroundColor: Color.fromRGBO(163, 24, 24, 1.0),
         title: const Text(
-          '!ATTENTION!',
+          '!!! ATTENTION !!!',
           style: TextStyle(
             fontFamily: 'New Century Schoolbook',
-            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
         content: const RawScrollbar(
@@ -266,8 +286,7 @@ Future<void> showCurrentDeathOverlayWilliam(BuildContext context) async {
               'William Blore died.',
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
-                fontStyle: FontStyle.italic,
-                color: Colors.black,
+                color: Colors.white,
                 fontSize: 14.0,
               ),
             ),
@@ -280,7 +299,7 @@ Future<void> showCurrentDeathOverlayWilliam(BuildContext context) async {
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
             onPressed: () {
@@ -299,12 +318,13 @@ Future<void> showCurrentDeathOverlayPhilip(BuildContext context) async {
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: Colors.brown.shade300,
+        backgroundColor: Color.fromRGBO(163, 24, 24, 1.0),
         title: const Text(
-          '!ATTENTION!',
+          '!!! ATTENTION !!!',
           style: TextStyle(
             fontFamily: 'New Century Schoolbook',
-            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
         content: const RawScrollbar(
@@ -319,8 +339,7 @@ Future<void> showCurrentDeathOverlayPhilip(BuildContext context) async {
               'Philip Lombard died.',
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
-                fontStyle: FontStyle.italic,
-                color: Colors.black,
+                color: Colors.white,
                 fontSize: 14.0,
               ),
             ),
@@ -333,7 +352,7 @@ Future<void> showCurrentDeathOverlayPhilip(BuildContext context) async {
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
             onPressed: () {
@@ -352,12 +371,13 @@ Future<void> showCurrentDeathOverlayVera(BuildContext context) async {
     barrierDismissible: false, // user must tap button!
     builder: (BuildContext context) {
       return AlertDialog(
-        backgroundColor: Colors.brown.shade300,
+        backgroundColor: Color.fromRGBO(163, 24, 24, 1.0),
         title: const Text(
-          '!ATTENTION!',
+          '!!! ATTENTION !!!',
           style: TextStyle(
             fontFamily: 'New Century Schoolbook',
-            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
         content: const RawScrollbar(
@@ -372,8 +392,7 @@ Future<void> showCurrentDeathOverlayVera(BuildContext context) async {
               'Vera Claythorne died.',
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
-                fontStyle: FontStyle.italic,
-                color: Colors.black,
+                color: Colors.white,
                 fontSize: 14.0,
               ),
             ),
@@ -386,7 +405,7 @@ Future<void> showCurrentDeathOverlayVera(BuildContext context) async {
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
                 fontWeight: FontWeight.bold,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
             onPressed: () {

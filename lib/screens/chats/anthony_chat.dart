@@ -49,9 +49,42 @@ class _AnthonyChatState extends State<AnthonyChat> {
 
   @override
   Widget build(BuildContext context) {
+
+    Widget deadSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.red,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
+
+
+    InputOptions deadInput = InputOptions();
+
+    deadInput = InputOptions(
+      sendButtonBuilder: deadSendButtonBuilder,
+      inputDisabled: true,
+      textController: TextEditingController(
+        text: "DEAD - NO CHATTING",
+      ),
+      inputTextStyle: TextStyle(
+        color: Colors.red,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
           onPressed: () => Navigator.of(context).pop(),
@@ -78,7 +111,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
                         (builder: (context) => CharScreen(user: widget.characters[0])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
+                      image: AssetImage("lib/images/character_portraits/AnthonyMarston_DEAD.png"),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -126,7 +159,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("lib/images/backgrounds/background_V1.png"),
+            image: AssetImage("lib/images/backgrounds/background_V1_DEAD.png"),
             opacity: 1,
             fit: BoxFit.cover,
           ),
@@ -143,12 +176,13 @@ class _AnthonyChatState extends State<AnthonyChat> {
             ),
           ),
           child: DashChat(
-              inputOptions: InputOptions(
+              /*nputOptions: InputOptions(
                 inputToolbarStyle: BoxDecoration(
                   /*color: Colors.blue,*/
                 ),
                 /*sendButtonBuilder: yourSendButtonBuilder,*/
-              ),
+              ),*/
+              inputOptions: deadInput,
               currentUser: _currentUser,
               typingUsers: _typingUsers,
               messageOptions: MessageOptions(

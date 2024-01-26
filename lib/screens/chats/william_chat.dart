@@ -47,12 +47,79 @@ class _WilliamChatState extends State<WilliamChat> {
 
   @override
   Widget build(BuildContext context) {
+
+    Widget deadSendButtonBuilder(Function send) {
+      return Center(
+        child: IconButton(
+          icon: const Icon(
+            Icons.near_me_disabled_sharp,
+            color: Colors.red,
+            size: 30,
+          ),
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            splashFactory: NoSplash.splashFactory,
+          ),
+        ),
+      );
+    }
+
+
+
+    // Change Background Image
+    String backgroundImage = "lib/images/backgrounds/background_V1.png";
+
+    if (williamDead == true) {
+      backgroundImage = "lib/images/backgrounds/background_V1_DEAD.png";
+    }
+
+
+
+    InputOptions deadInput = InputOptions();
+
+    if (williamDead == true) {
+      deadInput = InputOptions(
+        sendButtonBuilder: deadSendButtonBuilder,
+        inputDisabled: true,
+        textController: TextEditingController(
+          text: "DEAD - NO CHATTING",
+        ),
+        inputTextStyle: TextStyle(
+          color: Colors.red,
+          fontWeight: FontWeight.bold,
+        ),
+      );
+    } else {
+	    deadInput = InputOptions(
+		    sendButtonBuilder: defaultSendButton(
+		        color: Colors.white,
+		        icon: Icons.send,
+		        padding: const EdgeInsets.symmetric(
+		            horizontal: 8, vertical: 10),
+		    ),
+		    inputTextStyle: const TextStyle(
+		        color: Colors.black87,
+		    ),
+		    cursorStyle: const CursorStyle(
+		        color: Colors.black87,
+		    ),
+	    );
+    }
+
+    // William
+    String williamImage = "lib/images/character_portraits/WilliamHenryBlore.png";
+
+    if (williamDead == true) {
+      williamImage = "lib/images/character_portraits/WilliamHenryBlore_DEAD.png";
+    }
+
     return Scaffold(
       extendBodyBehindAppBar: false,
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).pop(thomasDead || emilyDead || justiceDead || philipDead || veraDead || williamDead || edwardDead),
         ),
         /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
         /*backgroundColor: Color(0x44000000),*/
@@ -72,10 +139,14 @@ class _WilliamChatState extends State<WilliamChat> {
                   child: InkWell(
                     splashColor: Colors.black26,
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[7])));
+                      int deadIndex = 7;
+                      if (thomasDead == true) {
+                        deadIndex = 14;
+                      }
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/WilliamHenryBlore.png"),
+                      image: AssetImage(williamImage),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -97,7 +168,11 @@ class _WilliamChatState extends State<WilliamChat> {
                               fontFamily: 'New Century Schoolbook',
                               letterSpacing: 1)),
                       onPressed: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[7])));
+                        int deadIndex = 7;
+                        if (thomasDead == true) {
+                          deadIndex = 14;
+                        }
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
                       },
                     ),
                   ),
@@ -115,7 +190,11 @@ class _WilliamChatState extends State<WilliamChat> {
                 size: 30,
               ),
               onPressed: () {
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[7])));
+                int deadIndex = 7;
+                if (thomasDead == true) {
+                  deadIndex = 14;
+                }
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
               },
             ),
           ),
@@ -142,7 +221,7 @@ class _WilliamChatState extends State<WilliamChat> {
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("lib/images/backgrounds/background_V1.png"),
+                image: AssetImage(backgroundImage),
                 opacity: 1,
                 fit: BoxFit.cover,
               ),
@@ -159,20 +238,13 @@ class _WilliamChatState extends State<WilliamChat> {
                 ),
               ),
               child: DashChat(
-                  inputOptions: InputOptions(
-                      sendButtonBuilder: defaultSendButton(
-                        color: Colors.white,
-                        icon: Icons.send,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 10),
-                      ),
-                      inputTextStyle: const TextStyle(
-                        color: Colors.black87,
-                      ),
-                      cursorStyle: const CursorStyle(
-                        color: Colors.black87,
-                      )
-                  ),
+                  /*inputOptions: InputOptions(
+                    inputToolbarStyle: BoxDecoration(
+                      /*color: Colors.blue,*/
+                    ),
+                    /*sendButtonBuilder: yourSendButtonBuilder,*/
+                  ),*/
+               	  inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
                   messageOptions: MessageOptions(

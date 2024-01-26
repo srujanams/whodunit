@@ -80,19 +80,43 @@ void resetChats() async {
 }
 
 void initializeCurrentMessagesCountOfAllChats() async {
+  FirebaseFirestore.instance.collection('$uuid-messages-justice').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-justice').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-vera').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-vera').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-edward').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-edward').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-emily').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-emily').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-philip').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-philip').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-thomas').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-thomas').get().then((value) => value.size);
+
+  FirebaseFirestore.instance.collection('$uuid-messages-william').orderBy("createdAt", descending: true);
   currentMessagesCountOfAllChats += await FirebaseFirestore.instance.collection('$uuid-messages-william').get().then((value) => value.size);
 
   currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
+
+  //currentMessagesCountOfAllChats -= 1;
+  setCurrentContext();
 }
 
 void setCurrentMessagesCountOfAllChatsAfterRestartGame() {
   currentMessagesCountOfAllChats = 0;
+
+  thomasDead = false;
+  emilyDead = false;
+  justiceDead = false;
+  edwardDead = false;
+  williamDead = false;
+  philipDead = false;
+  veraDead = false;
 }
 
 class _LivingRoomState extends State<LivingRoom> {
@@ -327,6 +351,109 @@ class _LivingRoomState extends State<LivingRoom> {
     },
     );*/
 
+
+
+    void refreshScreen() {
+      setState(() {
+
+        if (thomasDead == true) {
+          thomasDead = true;
+        } else {
+          thomasDead = false;
+        };
+
+        if (edwardDead == true) {
+          edwardDead = true;
+        } else {
+          edwardDead = false;
+        };
+
+        if (emilyDead == true) {
+          emilyDead = true;
+        } else {
+          emilyDead = false;
+        };
+
+        if (justiceDead == true) {
+          justiceDead = true;
+        } else {
+          justiceDead = false;
+        };
+
+        if (philipDead == true) {
+          philipDead = true;
+        } else {
+          philipDead = false;
+        };
+
+        if (veraDead == true) {
+          veraDead = true;
+        } else {
+          veraDead = false;
+        };
+
+        if (williamDead == true) {
+          williamDead = true;
+        } else {
+          williamDead = false;
+        };
+
+      });
+    }
+
+
+       // Justice
+    String justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave.png";
+
+    if (justiceDead == true) {
+      justiceImage = "lib/images/character_portraits/JudgeJusticeWargrave_DEAD.png";
+    }
+
+    // Vera
+    String veraImage = "lib/images/character_portraits/VeraClaythorne.png";
+
+    if (veraDead == true) {
+      veraImage = "lib/images/character_portraits/VeraClaythorne_DEAD.png";
+    }
+
+    // Philip
+    String philipImage = "lib/images/character_portraits/PhilipLombard.png";
+
+    if (philipDead == true) {
+      philipImage = "lib/images/character_portraits/PhilipLombard_DEAD.png";
+    }
+
+    // Emily
+    String emilyImage = "lib/images/character_portraits/EmilyBrent.png";
+
+    if (emilyDead == true) {
+      emilyImage = "lib/images/character_portraits/EmilyBrent_DEAD.png";
+    }
+
+    // Edward
+    String edwardImage = "lib/images/character_portraits/DrEdwardGeorgeArmstrong.png";
+
+    if (edwardDead == true) {
+      edwardImage = "lib/images/character_portraits/DrEdwardGeorgeArmstrong_DEAD.png";
+    }
+
+    // William
+    String williamImage = "lib/images/character_portraits/WilliamHenryBlore.png";
+
+    if (williamDead == true) {
+      williamImage = "lib/images/character_portraits/WilliamHenryBlore_DEAD.png";
+    }
+
+    // Thomas
+    String thomasImage = "lib/images/character_portraits/ThomasRogers.png";
+
+    if (thomasDead == true) {
+      thomasImage = "lib/images/character_portraits/ThomasRogers_DEAD.png";
+    }
+
+
+
+
     return Scaffold(
       key: _scaffoldKey,
       extendBodyBehindAppBar: true,
@@ -413,10 +540,10 @@ class _LivingRoomState extends State<LivingRoom> {
               // RESTART GAME BUTTON -------------------------------------------------
 
               IconButton(
-                icon: const Icon(Icons.refresh, size: 28.0),
-                onPressed: () {
+                icon: Icon(Icons.refresh, size: 28.0),
+                onPressed: () async {
                   // Show a confirmation dialog
-                  showDialog(
+                  bool? shouldRefresh = await showDialog<bool>(
                     context: context,
                     builder: (BuildContext context) {
                       return AlertDialog(
@@ -480,6 +607,10 @@ class _LivingRoomState extends State<LivingRoom> {
                       );
                     },
                   );
+
+                  if (shouldRefresh = true) {
+                    refreshScreen();
+                  }
                 },
               ),
             ],
@@ -656,7 +787,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => EthelChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/EthelRogers.png"),
+                                                    image: AssetImage("lib/images/character_portraits/EthelRogers_DEAD.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -682,11 +813,15 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => JusticeChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/JudgeJusticeWargrave.png"),
+                                                    image: AssetImage(justiceImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -713,11 +848,15 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => VeraChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => VeraChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/VeraClaythorne.png"),
+                                                    image: AssetImage(veraImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -752,11 +891,15 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => ThomasChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => ThomasChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/ThomasRogers.png"),
+                                                    image: AssetImage(thomasImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -782,11 +925,15 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => PhilipChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => PhilipChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/PhilipLombard.png"),
+                                                    image: AssetImage(philipImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -820,11 +967,15 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => WilliamChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/WilliamHenryBlore.png"),
+                                                    image: AssetImage(williamImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -850,11 +1001,15 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => EmilyChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => EmilyChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/EmilyBrent.png"),
+                                                    image: AssetImage(emilyImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -892,7 +1047,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => AnthonyChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/AnthonyMarston.png"),
+                                                    image: AssetImage("lib/images/character_portraits/AnthonyMarston_DEAD.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -918,11 +1073,15 @@ class _LivingRoomState extends State<LivingRoom> {
                                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                                 child: InkWell(
                                                   splashColor: Colors.black26,
-                                                  onTap: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => EdwardChat()));
+                                                  onTap: () async {
+                                                    bool refresh = await Navigator.of(context).push(MaterialPageRoute(builder: (context) => EdwardChat()));
+
+                                                    if (refresh == true) {
+                                                      refreshScreen();
+                                                    }
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/DrEdwardGeorgeArmstrong.png"),
+                                                    image: AssetImage(edwardImage),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
@@ -952,7 +1111,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                     Navigator.of(context).push(MaterialPageRoute(builder: (context) => JohnChat()));
                                                   },
                                                   child: Ink.image(
-                                                    image: const AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur.png"),
+                                                    image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur_DEAD.png"),
                                                     height: 80,
                                                     width: 80,
                                                     fit: BoxFit.cover,
