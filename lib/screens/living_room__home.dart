@@ -219,6 +219,19 @@ class _LivingRoomState extends State<LivingRoom> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  //Cancel Button
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop(); // Close the overlay
+                    },
+                    child: const Text(
+                      'Cancel',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'New Century Schoolbook',
+                      ),
+                    ),
+                  ),
                   const Spacer(),
                   Container(
                     child: ElevatedButton(
@@ -279,6 +292,25 @@ class _LivingRoomState extends State<LivingRoom> {
                                     ),
                                   ),
                                   actions: [
+                                    // "Cancel" button
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        ElevatedButton(
+                                          onPressed: () {
+                                            Navigator.of(context).pop(); // Close the overlay
+                                          },
+                                          child: const Text(
+                                            'Cancel',
+                                            style: TextStyle(
+                                              fontFamily: 'New Century Schoolbook',
+                                              fontSize: 16.0,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                    Spacer(),
+                                    // "Continue" button
                                     ElevatedButton(
                                       onPressed: () {
                                         Navigator.of(context).pop(); // Close the overlay
@@ -292,6 +324,8 @@ class _LivingRoomState extends State<LivingRoom> {
                                         ),
                                       ),
                                     ),
+                                      ], //children
+                                        ),
                                   ],
                                 );
                               },
