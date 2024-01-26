@@ -14,6 +14,8 @@ bool williamDead = false;
 bool philipDead = false;
 bool veraDead = false;
 
+bool visibilityGuessButton = false;
+
 void setCurrentContext() {
   currentMessagesCountOfAllChats++;
 
@@ -25,6 +27,7 @@ void setCurrentContext() {
   // 4 murders
   if (currentMessagesCountOfAllChats >= 5) {
     thomasDead = true;
+    visibilityGuessButton = true;
     if (currentMessagesCountOfAllChats == 5) {
       currentDeath_popUp = "Thomas Rogers died.";
     }

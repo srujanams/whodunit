@@ -452,6 +452,12 @@ class _LivingRoomState extends State<LivingRoom> {
     }
 
 
+    //Show Guess Button
+    bool showGuessButton = false;
+
+    if (visibilityGuessButton == true) {
+      showGuessButton = true;
+    }
 
 
     return Scaffold(
@@ -510,16 +516,18 @@ class _LivingRoomState extends State<LivingRoom> {
                   ),
                 ),
                 child: */
-                IconButton(
-                  icon: Image.asset(
-                    'lib/images/icons/guess_button.png',
-                    width: 38.0,
-                    height: 38.0,
-                    color: Colors.white,
-                  ),
-                  onPressed: _showGuessOverlay,
-                  padding: const EdgeInsets.only(top: 4.0, right: 12.0),
-                  /*style: TextButton.styleFrom(
+                Visibility(
+                  visible: showGuessButton,
+                    child: IconButton(
+                      icon: Image.asset(
+                        'lib/images/icons/guess_button.png',
+                        width: 38.0,
+                        height: 38.0,
+                        color: Colors.white,
+                      ),
+                      onPressed: _showGuessOverlay,
+                      padding: const EdgeInsets.only(top: 4.0, right: 12.0),
+                      /*style: TextButton.styleFrom(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
                   ),
                   child: Text(
@@ -531,7 +539,7 @@ class _LivingRoomState extends State<LivingRoom> {
                       color: Colors.white,
                     ),
                   ),*/
-                ),
+                    ),),
 
 
 
