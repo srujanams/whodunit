@@ -268,7 +268,11 @@ class _JusticeChatState extends State<JusticeChat> {
                   ),
                   onSend: (ChatMessage m) {
                     setCurrentContext();
-                    getChatResponse(m);
+                    if (justiceDead == false) {
+                      getChatResponse(m);
+                    } else {
+                      setState(() {});
+                    }
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-justice')
                         .add(m.toJson());

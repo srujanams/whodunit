@@ -8,6 +8,7 @@ import 'package:whodunit/screens/character_profiles/character_profile_screen.dar
 import 'package:whodunit/screens/models/character_model.dart';
 import 'package:whodunit/context_manager.dart';
 import 'package:whodunit/currentDeath_popup.dart';
+import 'package:whodunit/screens/living_room__home.dart';
 
 class VeraChat extends StatefulWidget {
   //const VeraChat({super.key});
@@ -121,7 +122,10 @@ class _VeraChatState extends State<VeraChat> {
         scrolledUnderElevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
-          onPressed: () => Navigator.of(context).pop(thomasDead || emilyDead || justiceDead || philipDead || veraDead || williamDead || edwardDead),
+          onPressed: () {
+            /*_showGuessOverlay();*/
+            Navigator.of(context).pop(thomasDead || emilyDead || justiceDead || philipDead || veraDead || williamDead || edwardDead);
+          }
         ),
         /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
         /*backgroundColor: Color(0x44000000),*/
@@ -260,7 +264,11 @@ class _VeraChatState extends State<VeraChat> {
                   ),
                   onSend: (ChatMessage m) {
                     setCurrentContext();
-                    getChatResponse(m);
+                    if (veraDead == false) {
+                      getChatResponse(m);
+                    } else {
+                      setState(() {});
+                    }
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-vera')
                         .add(m.toJson());

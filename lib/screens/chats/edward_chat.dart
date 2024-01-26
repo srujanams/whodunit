@@ -261,7 +261,11 @@ class _EdwardChatState extends State<EdwardChat> {
                   ),
                   onSend: (ChatMessage m) {
                     setCurrentContext();
-                    getChatResponse(m);
+                    if (edwardDead == false) {
+                      getChatResponse(m);
+                    } else {
+                      setState(() {});
+                    }
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-edward')
                         .add(m.toJson());

@@ -261,7 +261,11 @@ class _PhilipChatState extends State<PhilipChat> {
                   ),
                   onSend: (ChatMessage m) {
                     setCurrentContext();
-                    getChatResponse(m);
+                    if (philipDead == false) {
+                      getChatResponse(m);
+                    } else {
+                      setState(() {});
+                    }
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-philip')
                         .add(m.toJson());

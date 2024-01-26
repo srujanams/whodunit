@@ -261,7 +261,11 @@ class _EmilyChatState extends State<EmilyChat> {
                   ),
                   onSend: (ChatMessage m) {
                     setCurrentContext();
-                    getChatResponse(m);
+                    if (emilyDead == false) {
+                      getChatResponse(m);
+                    } else {
+                      setState(() {});
+                    }
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-emily')
                         .add(m.toJson());

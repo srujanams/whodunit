@@ -399,6 +399,11 @@ class _LivingRoomState extends State<LivingRoom> {
         };
 
       });
+
+      // Show Guess Overlay after the last character died
+      if (veraDead == true) {
+        _showGuessOverlay();
+      }
     }
 
 
@@ -458,6 +463,11 @@ class _LivingRoomState extends State<LivingRoom> {
     if (visibilityGuessButton == true) {
       showGuessButton = true;
     }
+
+    // Show Guess Overlay after the last character died
+    /*if (thomasDead == true) {
+      _showGuessOverlay();
+    }*/
 
 
 

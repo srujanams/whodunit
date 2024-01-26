@@ -48,8 +48,6 @@ class _ThomasChatState extends State<ThomasChat> {
   List<ChatUser> _typingUsers = <ChatUser>[];
 
 
-
-
   @override
   Widget build(BuildContext context) {
 
@@ -262,15 +260,19 @@ class _ThomasChatState extends State<ThomasChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
-                    setCurrentContext();
-                    getChatResponse(m);
-                    FirebaseFirestore.instance
-                        .collection('$uuid-messages-thomas')
-                        .add(m.toJson());
-                    if (currentDeath_popUp != "") {
-                      showCurrentDeathOverlay(context, currentDeath_popUp);
-                      currentDeath_popUp = "";
-                    }
+                      setCurrentContext();
+                      if (thomasDead == false) {
+                        getChatResponse(m);
+                      } else {
+                        setState(() {});
+                      }
+                      FirebaseFirestore.instance
+                          .collection('$uuid-messages-thomas')
+                          .add(m.toJson());
+                      if (currentDeath_popUp != "") {
+                        showCurrentDeathOverlay(context, currentDeath_popUp);
+                        currentDeath_popUp = "";
+                      }
                   },
                   messages: _messages
               ),
