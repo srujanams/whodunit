@@ -452,12 +452,21 @@ class _LivingRoomState extends State<LivingRoom> {
     }
 
 
-    //Show Guess Button
+    // Show Guess Button
     bool showGuessButton = false;
 
     if (visibilityGuessButton == true) {
       showGuessButton = true;
     }
+
+
+    // Game Over
+    /*if (gameOver == true) {
+      Navigator.push(context, MaterialPageRoute(builder: (context) => GameOverScreen()),
+      );
+    }*/
+
+
 
 
     return Scaffold(

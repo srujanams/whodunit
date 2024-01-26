@@ -16,6 +16,8 @@ bool veraDead = false;
 
 bool visibilityGuessButton = false;
 
+bool gameOver = false;
+
 void setCurrentContext() {
   currentMessagesCountOfAllChats++;
 
@@ -94,6 +96,7 @@ void setCurrentContext() {
   // 10 murders
   if (currentMessagesCountOfAllChats >= 35) {
     veraDead = true;
+    gameOver = true;
     currentContext = "You now know about all ten murders that happened on the island.";
     if (currentMessagesCountOfAllChats == 35) {
       currentDeath_popUp = "Vera Claythorne died.";
