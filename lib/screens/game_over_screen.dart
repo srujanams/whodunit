@@ -109,7 +109,6 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                                 context,
                                 RevealStoryPageRoute(builder: (context) => StoryScreen()),
                               );
-                              gameOver = false;
                             },
                             //style: ElevatedButton.styleFrom(primary: Colors.white),
                             child: const Text(
@@ -127,7 +126,6 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                                 MaterialPageRoute(builder: (context) => LivingRoom(title: 'YourTitleHere')),
                                     (route) => false, // This removes all routes from the stack, effectively resetting the navigation stack
                               );
-                              gameOver = false;
                               Future.delayed(Duration.zero, () {
                                 showPlayAgainSnackBar(context);
                               });

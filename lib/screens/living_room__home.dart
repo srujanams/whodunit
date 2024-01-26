@@ -460,12 +460,6 @@ class _LivingRoomState extends State<LivingRoom> {
     }
 
 
-    // Game Over
-    /*if (gameOver == true) {
-      Navigator.push(context, MaterialPageRoute(builder: (context) => GameOverScreen()),
-      );
-    }*/
-
 
 
 
@@ -603,7 +597,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                 onPressed: () {
                                   resetChats(); // Restart the game
                                   setCurrentMessagesCountOfAllChatsAfterRestartGame(); //get current message count
-                                  visibilityGuessButton = false; 
+                                  visibilityGuessButton = false;
                                   Navigator.of(context).pop();
                                   Future.delayed(Duration.zero, () {
                                     showRestartSnackBar(); // Close the dialog
