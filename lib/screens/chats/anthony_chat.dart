@@ -33,8 +33,8 @@ class _AnthonyChatState extends State<AnthonyChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: '1',
-      firstName: 'The',
-      lastName: 'Detective'
+      firstName: 'Detective',
+      lastName: 'Columbo',
   );
 
   final ChatUser _gptChatUser = ChatUser(

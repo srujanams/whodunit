@@ -32,8 +32,9 @@ class _EdwardChatState extends State<EdwardChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: uuid,
-      firstName: 'Yuliya',
-      lastName: 'Litvin');
+      firstName: 'Detective',
+      lastName: 'Columbo',
+  );
 
   final ChatUser _gptChatUser = ChatUser(
     id: '2',

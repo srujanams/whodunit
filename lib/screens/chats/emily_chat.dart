@@ -33,8 +33,9 @@ class _EmilyChatState extends State<EmilyChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: uuid,
-      firstName: 'Yuliya',
-      lastName: 'Litvin');
+      firstName: 'Detective',
+      lastName: 'Columbo',
+  );
 
   final ChatUser _gptChatUser = ChatUser(
     id: '2',

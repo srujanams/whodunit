@@ -29,8 +29,9 @@ class _JohnChatState extends State<JohnChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: '1',
-      firstName: 'Yuliya',
-      lastName: 'Litvin');
+      firstName: 'Detective',
+      lastName: 'Columbo',
+  );
 
   final ChatUser _gptChatUser = ChatUser(
     id: '2',
