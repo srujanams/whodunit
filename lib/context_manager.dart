@@ -89,7 +89,7 @@ void setCurrentContext() {
       currentDeath_popUp = "Philip Lombard died.";
     }
     if (currentMessagesCountOfAllChats < 35) {
-      currentContext = "You currently know ONLY about the first nine murders– Anthony Marston, Mrs. Rogers, General Macarthur, Emily Brent, Mr. Rogers, Justice Wargrave, Dr. Armstrong, William Blore, and now Philip Lombard. Philip Lombard was shot by Vera Claythorne using Lombard’s revolver. You are now Vera Claythorne, who is exquisitely happy and at peace. You have conquered fear. You have now lost your mind. You will reply to all messages talking only about Hugo and how he is waiting upstairs for you. And you talk about what Hugo would have wanted and then you say one last sentence “He went and hanged himself and then there were none…”. Stop responding after this.";
+      currentContext = "You currently know ONLY about the first nine murders– Anthony Marston, Mrs. Rogers, General Macarthur, Emily Brent, Mr. Rogers, Justice Wargrave, Dr. Armstrong, William Blore, and now Philip Lombard. Philip Lombard was shot by Vera Claythorne using Lombard’s revolver. You are now Vera Claythorne, who is exquisitely happy and at peace. You have conquered fear. You have now lost your mind. You will reply to all messages talking only about Hugo and how he is waiting upstairs for you. And you talk about what Hugo would have wanted. You keep reciting the last line of the poem: 'He went out and hanged himself and then there were none'";
     }
   }
 

@@ -72,7 +72,7 @@ Future<bool?> showCurrentDeathOverlayThomas(BuildContext context) async {
           child: SingleChildScrollView(
             child: Text(
               "Mr. Rogers was found in the little washhouse across the yard. He had been chopping sticks in preparation for lighting the kitchen fire. The small chopper was still in his hand. A bigger chopper, a heavy affair, was leaning against the"
-              "door—the metal of it stained a dull brown. It corresponded only too well"
+              "door—the metal of it stained a dull brown. It corresponded only too well "
               "with the deep wound in the back of Rogers’ head…",
               style: TextStyle(
                 fontFamily: 'New Century Schoolbook',
@@ -391,7 +391,7 @@ Future<void> showCurrentDeathOverlayVera(BuildContext context) async {
       return AlertDialog(
         backgroundColor: Color.fromRGBO(163, 24, 24, 1.0),
         title: const Text(
-          '"And Then There Were None..."',
+          'And Then There Were None...',
           style: TextStyle(
             fontFamily: 'New Century Schoolbook',
             fontWeight: FontWeight.bold,
