@@ -196,7 +196,7 @@ class _LivingRoomState extends State<LivingRoom> {
                   fontFamily: 'New Century Schoolbook',
                   fontSize: 16.0,
                   fontWeight: FontWeight.normal,
-                  color: Color(0xFFFC461d),
+                  color: Color.fromRGBO(163, 24, 24, 1.0),
                 ),
                 textAlign: TextAlign.justify,
               ),
@@ -206,7 +206,7 @@ class _LivingRoomState extends State<LivingRoom> {
                 controller: _userInputController,
                 style: const TextStyle(
                   fontFamily: 'New Century Schoolbook',
-                  fontSize: 16.0,
+                  fontSize: 14.0,
                 ),
                 decoration: InputDecoration(
                   hintText: 'Enter the name of the character',
@@ -268,7 +268,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                     ),
                                   ),
                                   content: Container(
-                                    height: 88.0,
+                                    height: 100.0,
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
@@ -285,7 +285,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                           style: TextStyle(
                                             fontFamily: 'New Century Schoolbook',
                                             fontSize: 16.0,
-                                            color: Color(0xFFFC461d),
+                                            color: Color.fromRGBO(163, 24, 24, 1.0),
                                           ),
                                         ),
                                       ],
