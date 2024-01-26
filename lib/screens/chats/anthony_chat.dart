@@ -55,7 +55,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
         child: IconButton(
           icon: const Icon(
             Icons.near_me_disabled_sharp,
-            color: Colors.red,
+            color: Colors.grey,
             size: 30,
           ),
           onPressed: () {},
@@ -73,11 +73,12 @@ class _AnthonyChatState extends State<AnthonyChat> {
       sendButtonBuilder: deadSendButtonBuilder,
       inputDisabled: true,
       textController: TextEditingController(
-        text: "DEAD - NO CHATTING",
+        text: "No more chatting with this character.",
       ),
       inputTextStyle: TextStyle(
-        color: Colors.red,
+        color: Colors.black38,
         fontWeight: FontWeight.bold,
+        fontSize: 16,
       ),
     );
 
