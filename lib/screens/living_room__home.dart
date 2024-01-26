@@ -603,6 +603,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                 onPressed: () {
                                   resetChats(); // Restart the game
                                   setCurrentMessagesCountOfAllChatsAfterRestartGame(); //get current message count
+                                  visibilityGuessButton = false; 
                                   Navigator.of(context).pop();
                                   Future.delayed(Duration.zero, () {
                                     showRestartSnackBar(); // Close the dialog
