@@ -140,7 +140,7 @@ class _VeraChatState extends State<VeraChat> {
                     splashColor: Colors.black26,
                     onTap: () {
                       int deadIndex = 9;
-                      if (thomasDead == true) {
+                      if (veraDead == true) {
                         deadIndex = 16;
                       }
                       Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
@@ -169,7 +169,7 @@ class _VeraChatState extends State<VeraChat> {
                               letterSpacing: 1)),
                       onPressed: () {
                         int deadIndex = 9;
-                        if (thomasDead == true) {
+                        if (veraDead == true) {
                           deadIndex = 16;
                         }
                         Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
@@ -191,7 +191,7 @@ class _VeraChatState extends State<VeraChat> {
               ),
               onPressed: () {
                 int deadIndex = 9;
-                if (thomasDead == true) {
+                if (veraDead == true) {
                   deadIndex = 16;
                 }
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));

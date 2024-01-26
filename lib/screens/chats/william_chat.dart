@@ -140,7 +140,7 @@ class _WilliamChatState extends State<WilliamChat> {
                     splashColor: Colors.black26,
                     onTap: () {
                       int deadIndex = 7;
-                      if (thomasDead == true) {
+                      if (williamDead == true) {
                         deadIndex = 14;
                       }
                       Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
@@ -169,7 +169,7 @@ class _WilliamChatState extends State<WilliamChat> {
                               letterSpacing: 1)),
                       onPressed: () {
                         int deadIndex = 7;
-                        if (thomasDead == true) {
+                        if (williamDead == true) {
                           deadIndex = 14;
                         }
                         Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
@@ -191,7 +191,7 @@ class _WilliamChatState extends State<WilliamChat> {
               ),
               onPressed: () {
                 int deadIndex = 7;
-                if (thomasDead == true) {
+                if (williamDead == true) {
                   deadIndex = 14;
                 }
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));

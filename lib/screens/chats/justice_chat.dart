@@ -141,7 +141,7 @@ class _JusticeChatState extends State<JusticeChat> {
                     splashColor: Colors.black26,
                     onTap: () {
                       int deadIndex = 5;
-                      if (thomasDead == true) {
+                      if (justiceDead == true) {
                         deadIndex = 12;
                       }
                       Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
@@ -170,7 +170,7 @@ class _JusticeChatState extends State<JusticeChat> {
                               letterSpacing: 1)),
                       onPressed: () {
                         int deadIndex = 5;
-                        if (thomasDead == true) {
+                        if (justiceDead == true) {
                           deadIndex = 12;
                         }
                         Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
@@ -192,7 +192,7 @@ class _JusticeChatState extends State<JusticeChat> {
               ),
               onPressed: () {
                 int deadIndex = 5;
-                if (thomasDead == true) {
+                if (justiceDead == true) {
                   deadIndex = 12;
                 }
                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharScreen(user: widget.characters[deadIndex])));
