@@ -1,6 +1,7 @@
 import 'package:whodunit/currentDeath_popup.dart';
 import 'package:whodunit/screens/living_room__home.dart';
 
+bool loading = true;
 
 String currentContext = "";
 int currentMessagesCountOfAllChats = 0;
@@ -21,6 +22,8 @@ void setCurrentContext(bool initialize) {
   if (initialize == false) {
     currentMessagesCountOfAllChats++;
   }
+
+  currentDeath_popUp = "";
 
   // 3 murders
   if (currentMessagesCountOfAllChats < 5) {
@@ -103,7 +106,7 @@ void setCurrentContext(bool initialize) {
     }
   }
 
-
+  loading = false;
 }
 
 String getCurrentContext() {
