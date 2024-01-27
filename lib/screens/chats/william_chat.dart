@@ -32,8 +32,9 @@ class _WilliamChatState extends State<WilliamChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: uuid,
-      firstName: 'Yuliya',
-      lastName: 'Litvin');
+      firstName: 'Detective',
+      lastName: 'Columbo',
+  );
 
   final ChatUser _gptChatUser = ChatUser(
     id: '2',
@@ -53,7 +54,7 @@ class _WilliamChatState extends State<WilliamChat> {
         child: IconButton(
           icon: const Icon(
             Icons.near_me_disabled_sharp,
-            color: Colors.red,
+            color: Colors.grey,
             size: 30,
           ),
           onPressed: () {},
@@ -82,11 +83,12 @@ class _WilliamChatState extends State<WilliamChat> {
         sendButtonBuilder: deadSendButtonBuilder,
         inputDisabled: true,
         textController: TextEditingController(
-          text: "DEAD - NO CHATTING",
+          text: "No more chatting with this character.",
         ),
         inputTextStyle: TextStyle(
-          color: Colors.red,
+          color: Colors.black38,
           fontWeight: FontWeight.bold,
+          fontSize: 16,
         ),
       );
     } else {
@@ -257,8 +259,12 @@ class _WilliamChatState extends State<WilliamChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
-                    setCurrentContext();
-                    getChatResponse(m);
+                    setCurrentContext(false);
+                    if (williamDead == false) {
+                      getChatResponse(m);
+                    } else {
+                      setState(() {});
+                    }
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-william')
                         .add(m.toJson());

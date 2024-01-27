@@ -32,8 +32,9 @@ class _JusticeChatState extends State<JusticeChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: uuid,
-      firstName: 'Yuliya',
-      lastName: 'Litvin');
+      firstName: 'Detective',
+      lastName: 'Columbo',
+  );
 
   final ChatUser _gptChatUser = ChatUser(
     id: '2',
@@ -55,7 +56,7 @@ class _JusticeChatState extends State<JusticeChat> {
         child: IconButton(
           icon: const Icon(
             Icons.near_me_disabled_sharp,
-            color: Colors.red,
+            color: Colors.grey,
             size: 30,
           ),
           onPressed: () {},
@@ -83,11 +84,12 @@ class _JusticeChatState extends State<JusticeChat> {
         sendButtonBuilder: deadSendButtonBuilder,
         inputDisabled: true,
         textController: TextEditingController(
-          text: "DEAD - NO CHATTING",
+          text: "No more chatting with this character.",
         ),
         inputTextStyle: TextStyle(
-          color: Colors.red,
+          color: Colors.black38,
           fontWeight: FontWeight.bold,
+          fontSize: 16,
         ),
       );
     } else {
@@ -265,8 +267,12 @@ class _JusticeChatState extends State<JusticeChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
-                    setCurrentContext();
-                    getChatResponse(m);
+                    setCurrentContext(false);
+                    if (justiceDead == false) {
+                      getChatResponse(m);
+                    } else {
+                      setState(() {});
+                    }
                     FirebaseFirestore.instance
                         .collection('$uuid-messages-justice')
                         .add(m.toJson());

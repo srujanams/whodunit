@@ -29,8 +29,9 @@ class _JohnChatState extends State<JohnChat> {
 
   final ChatUser _currentUser = ChatUser(
       id: '1',
-      firstName: 'Yuliya',
-      lastName: 'Litvin');
+      firstName: 'Detective',
+      lastName: 'Columbo',
+  );
 
   final ChatUser _gptChatUser = ChatUser(
     id: '2',
@@ -50,7 +51,7 @@ class _JohnChatState extends State<JohnChat> {
         child: IconButton(
           icon: const Icon(
             Icons.near_me_disabled_sharp,
-            color: Colors.red,
+            color: Colors.grey,
             size: 30,
           ),
           onPressed: () {},
@@ -68,11 +69,12 @@ class _JohnChatState extends State<JohnChat> {
       sendButtonBuilder: deadSendButtonBuilder,
       inputDisabled: true,
       textController: TextEditingController(
-        text: "DEAD - NO CHATTING",
+        text: "No more chatting with this character.",
       ),
       inputTextStyle: TextStyle(
-        color: Colors.red,
+        color: Colors.black38,
         fontWeight: FontWeight.bold,
+        fontSize: 16,
       ),
     );
 

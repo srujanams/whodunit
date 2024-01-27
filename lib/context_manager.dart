@@ -1,4 +1,5 @@
 import 'package:whodunit/currentDeath_popup.dart';
+import 'package:whodunit/screens/living_room__home.dart';
 
 
 String currentContext = "";
@@ -16,10 +17,10 @@ bool veraDead = false;
 
 bool visibilityGuessButton = false;
 
-bool gameOver = false;
-
-void setCurrentContext() {
-  currentMessagesCountOfAllChats++;
+void setCurrentContext(bool initialize) {
+  if (initialize == false) {
+    currentMessagesCountOfAllChats++;
+  }
 
   // 3 murders
   if (currentMessagesCountOfAllChats < 5) {
@@ -34,7 +35,7 @@ void setCurrentContext() {
       currentDeath_popUp = "Thomas Rogers died.";
     }
     if(currentMessagesCountOfAllChats < 10) {
-      currentContext = "You currently know ONLY about the first four murders – Anthony Marston, Mrs Ethel Rogers, General Macarthur and now Mr Thomas Rogers. Mr Rogers was hit by an axe on the back of his head. Philip Lombard was the first to suspect that Mr Rogers was missing. Everybody was asleep when this happened but Miss Emily Brent’s room was empty and she was wandering about the island alone.’";
+      currentContext = "You refreshLivingRoomcurrently know ONLY about the first four murders – Anthony Marston, Mrs Ethel Rogers, General Macarthur and now Mr Thomas Rogers. Mr Rogers was hit by an axe on the back of his head. Philip Lombard was the first to suspect that Mr Rogers was missing. Everybody was asleep when this happened but Miss Emily Brent’s room was empty and she was wandering about the island alone.’";
     }
   }
 
@@ -96,7 +97,6 @@ void setCurrentContext() {
   // 10 murders
   if (currentMessagesCountOfAllChats >= 35) {
     veraDead = true;
-    gameOver = true;
     currentContext = "You now know about all ten murders that happened on the island.";
     if (currentMessagesCountOfAllChats == 35) {
       currentDeath_popUp = "Vera Claythorne died.";
