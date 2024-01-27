@@ -62,8 +62,6 @@ class Whodunit extends StatelessWidget {
     //Hide the status bar
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: []);
 
-   initializeCurrentMessagesCountOfAllChats();
-
     return MaterialApp(
       title: 'Whodunit',
       debugShowCheckedModeBanner: false,
