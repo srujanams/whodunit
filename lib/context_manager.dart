@@ -17,8 +17,10 @@ bool veraDead = false;
 
 bool visibilityGuessButton = false;
 
-void setCurrentContext() {
-  currentMessagesCountOfAllChats++;
+void setCurrentContext(bool initialize) {
+  if (initialize == false) {
+    currentMessagesCountOfAllChats++;
+  }
 
   // 3 murders
   if (currentMessagesCountOfAllChats < 5) {
@@ -33,7 +35,7 @@ void setCurrentContext() {
       currentDeath_popUp = "Thomas Rogers died.";
     }
     if(currentMessagesCountOfAllChats < 10) {
-      currentContext = "You currently know only about the first four murders. The rest of the murders are in the future and you don't know about them. You may not talk about future murders. It is crucial that you only talk about the first four murders that happened!";
+     currentContext = "You currently know only about the first four murders. The rest of the murders are in the future and you don't know about them. You may not talk about future murders. It is crucial that you only talk about the first four murders that happened!";
     }
   }
 

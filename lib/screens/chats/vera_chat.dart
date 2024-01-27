@@ -263,7 +263,7 @@ class _VeraChatState extends State<VeraChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
-                    setCurrentContext();
+                    setCurrentContext(false);
                     if (veraDead == false) {
                       getChatResponse(m);
                     } else {

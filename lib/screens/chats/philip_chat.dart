@@ -260,7 +260,7 @@ class _PhilipChatState extends State<PhilipChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
-                    setCurrentContext();
+                    setCurrentContext(false);
                     if (philipDead == false) {
                       getChatResponse(m);
                     } else {

@@ -267,7 +267,7 @@ class _JusticeChatState extends State<JusticeChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
-                    setCurrentContext();
+                    setCurrentContext(false);
                     if (justiceDead == false) {
                       getChatResponse(m);
                     } else {

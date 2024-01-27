@@ -103,8 +103,7 @@ void initializeCurrentMessagesCountOfAllChats() async {
 
   currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
 
-  //currentMessagesCountOfAllChats -= 1;
-  setCurrentContext();
+  setCurrentContext(true);
 }
 
 void setCurrentMessagesCountOfAllChatsAfterRestartGame() {

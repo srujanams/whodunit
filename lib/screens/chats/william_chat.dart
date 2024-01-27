@@ -259,7 +259,7 @@ class _WilliamChatState extends State<WilliamChat> {
                     avatarBuilder: yourAvatarBuilder,
                   ),
                   onSend: (ChatMessage m) {
-                    setCurrentContext();
+                    setCurrentContext(false);
                     if (williamDead == false) {
                       getChatResponse(m);
                     } else {
