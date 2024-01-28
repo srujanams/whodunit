@@ -177,8 +177,24 @@ class UserProfileScreen extends StatelessWidget {
                               // Chat Interface Image
                               Column(
                                 children: [
-                                  Image.asset(
-                                    'lib/images/icons/chat_interface.png',
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(20),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.white.withOpacity(0.2), // Shadow color
+                                          spreadRadius: 2, // Spread radius
+                                          blurRadius: 5, // Blur radius
+                                          offset: Offset(0, 3), // Offset in x and y directions
+                                        ),
+                                      ],
+                                  ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(20),
+                                      child: Image.asset(
+                                        'lib/images/icons/chat_interface.png',
+                                      ),
+                                    ),
                                   ),
                                   const SizedBox(height: 15),
                                   const Text(
@@ -229,8 +245,7 @@ class UserProfileScreen extends StatelessWidget {
                                   // Round Image 1
                                   CircleAvatar(
                                     backgroundImage: AssetImage(
-                                      //TODO update image to the dead version
-                                      'lib/images/character_portraits/EthelRogers.png',
+                                      'lib/images/character_portraits/EthelRogers_DEAD.png',
                                     ),
                                     radius: 40.0,
                                   ),
@@ -238,8 +253,7 @@ class UserProfileScreen extends StatelessWidget {
                                   // Round Image 2
                                   CircleAvatar(
                                     backgroundImage: AssetImage(
-                                      //TODO update image to the dead version
-                                      'lib/images/character_portraits/AnthonyMarston.png',
+                                      'lib/images/character_portraits/AnthonyMarston_DEAD.png',
                                     ),
                                     radius: 40.0,
                                   ),
@@ -247,8 +261,7 @@ class UserProfileScreen extends StatelessWidget {
                                   // Round Image 3
                                   CircleAvatar(
                                     backgroundImage: AssetImage(
-                                      //TODO update image to the dead version
-                                      'lib/images/character_portraits/GeneralJohnGordonMacarthur.png',
+                                      'lib/images/character_portraits/GeneralJohnGordonMacarthur_DEAD.png',
                                     ),
                                     radius: 40.0,
                                   ),
@@ -295,8 +308,7 @@ class UserProfileScreen extends StatelessWidget {
                                     child: Padding(
                                       padding: EdgeInsets.all(8.0),
                                       child: Text(
-                                        'Click on the story icon to uncover narrative clues that might hold the key to solving the mystery.',
-                                        style: TextStyle(
+                                         'Click on this \'Story\' icon to reveal narrative cues that may unveil the key to solving the puzzle.',                                        style: TextStyle(
                                           fontFamily: 'New Century Schoolbook',
                                           color: Colors.white,
                                           fontSize: 16.0,
@@ -322,8 +334,7 @@ class UserProfileScreen extends StatelessWidget {
                                     child: Padding(
                                       padding: EdgeInsets.all(8.0),
                                       child: Text(
-                                        'Explore the poem icon to unravel poetic clues that might hold the key to solving the mystery.',
-                                        style: TextStyle(
+                                        'Delve into this \'Poem\' icon to decipher poetic hints that could unlock the mystery.',                                        style: TextStyle(
                                           fontFamily: 'New Century Schoolbook',
                                           color: Colors.white,
                                           fontSize: 16.0,
@@ -340,7 +351,7 @@ class UserProfileScreen extends StatelessWidget {
 
                           // Other Section
                           const Text(
-                            'Other',  //TODO choose a better name
+                            'Other',
                             style: TextStyle(
                               fontFamily: 'New Century Schoolbook',
                               color: Colors.white,
@@ -356,17 +367,17 @@ class UserProfileScreen extends StatelessWidget {
                               Row(
                                 children: [
                                   Image.asset(
-                                    //TODO add the right image
-                                    'lib/images/logo/whodunit-504336.png',
-                                    height: 60.0,
-                                    width: 60.0,
+                                    'lib/images/icons/guess_button.png',
+                                    height: 50.0,
+                                    width: 50.0,
+                                    color: Colors.white,
                                   ),
-                                  const SizedBox(width: 10),
+                                  const SizedBox(width: 20),
                                   const Expanded(
                                     child: Padding(
                                       padding: EdgeInsets.all(8.0),
                                       child: Text(
-                                        'Ready to make a guess? Click on this button and type in the name of the character who did it. You have 3 tries to make the right guess.',
+                                        'As you play, this \'Guess\' button will appear. Click on it when you\'re ready to type the name of the character you suspect. You only have 3 attempts to make the correct guess.',
                                         style: TextStyle(
                                           fontFamily: 'New Century Schoolbook',
                                           color: Colors.white,
@@ -380,21 +391,17 @@ class UserProfileScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 15),
                               // Second set of image and text
-                              Row(
+                              const Row(
                                 children: [
                                   // Image 2
-                                  Image.asset(
-                                    //TODO add the right image
-                                    'lib/images/logo/whodunit-504336.png',
-                                    height: 60.0,
-                                    width: 60.0,
-                                  ),
-                                  const SizedBox(width: 10),
-                                  const Expanded(
+                                  SizedBox(width:10),
+                                  Icon(Icons.refresh, size: 38.0),
+                                  SizedBox(width: 20),
+                                  Expanded(
                                     child: Padding(
                                       padding: EdgeInsets.all(8.0),
                                       child: Text(
-                                        'Click on this button to lose all progress in the game and to start from the beginning.',
+                                        'Click on this \'Restart\' button to lose all progress in the game and to start from the beginning.',
                                         style: TextStyle(
                                           fontFamily: 'New Century Schoolbook',
                                           color: Colors.white,
