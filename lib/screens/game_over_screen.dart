@@ -121,7 +121,7 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                 children: [
                   // Background Image
                   Image.asset(
-                    'lib/images/backgrounds/LivingRoom_V2.png', // Replace with your image asset
+                    'lib/images/backgrounds/LivingRoom_V2.png',
                     fit: BoxFit.cover,
                   ),
                   // Gradient Overlay
@@ -145,7 +145,7 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
+                          const Text(
                             'Game Over!',
                             style: TextStyle(
                               fontFamily: 'New Century Schoolbook',
@@ -165,7 +165,7 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                             ),
                             textAlign: TextAlign.justify,
                           ),
-                          SizedBox(height: 20),
+                          const SizedBox(height: 20),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -176,31 +176,28 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                                     RevealStoryPageRoute(builder: (context) => StoryScreen()),
                                   );
                                 },
-                                //style: ElevatedButton.styleFrom(primary: Colors.white),
                                 child: const Text(
                                   'Reveal Story',
                                   style: TextStyle(
                                     fontFamily: 'New Century Schoolbook',
                                     fontSize: 16.0,
                                     color: Colors.white,
-                                  ),),                          ),
-                              SizedBox(width: 20.0),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 20.0),
                               ElevatedButton(
                                 onPressed: () async {
                                   resetChats();
                                   setCurrentMessagesCountOfAllChatsAfterRestartGame();
-                                  await Future.delayed(Duration(seconds: 5));
-                                  /*Navigator.pushAndRemoveUntil(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => LivingRoom(title: 'YourTitleHere')),
-                                        (route) => false, // This removes all routes from the stack, effectively resetting the navigation stack
-                                  );*/
-                                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => LivingRoom(title: 'Living Room')));
+                                  await Future.delayed(const Duration(seconds: 5));
+
+                                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => const LivingRoom(title: 'Living Room')));
                                   await Future.delayed(Duration.zero, () {
                                     showPlayAgainSnackBar(context);
                                   });
                                 },
-                                //style: ElevatedButton.styleFrom(primary: Colors.white),
+
                                 child: const Text(
                                   'Play Again',
                                   style: TextStyle(
@@ -208,7 +205,8 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                                     fontSize: 16.0,
                                     color: Colors.white,
                                   ),
-                                ),                          ),
+                                ),
+                              ),
                             ],
                           ),
                         ],

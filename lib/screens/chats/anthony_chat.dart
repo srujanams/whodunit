@@ -6,12 +6,9 @@ import 'package:whodunit/screens/character_profiles/character_profile_screen.dar
 import 'package:whodunit/screens/models/character_model.dart';
 
 class AnthonyChat extends StatefulWidget {
-  //const AnthonyChat({super.key});
 
   final List<User> characters = User.users;
-  /*User findUserByName(String name) {
-    return characters.firstWhere((user) => user.name == name);
-  } */
+
 
 
   @override
@@ -67,7 +64,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
     }
 
 
-    InputOptions deadInput = InputOptions();
+    InputOptions deadInput = const InputOptions();
 
     deadInput = InputOptions(
       sendButtonBuilder: deadSendButtonBuilder,
@@ -75,7 +72,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
       textController: TextEditingController(
         text: "No more chatting with this character.",
       ),
-      inputTextStyle: TextStyle(
+      inputTextStyle: const TextStyle(
         color: Colors.black38,
         fontWeight: FontWeight.bold,
         fontSize: 16,
@@ -87,23 +84,19 @@ class _AnthonyChatState extends State<AnthonyChat> {
       appBar: AppBar(
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.white,),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
-        /*backgroundColor: Color(0x44000000),*/
         backgroundColor: Colors.black,
-        /*backgroundColor: Colors.transparent,*/
-        /*title: Text("Character Chat", style: TextStyle(color: Colors.white),),*/
         title: Container(
           child: Row(
             children: [
               Container(
-                margin: EdgeInsets.all(0),
+                margin: const EdgeInsets.all(0),
                 child: Material(
                   color: Colors.black,
                   elevation: 8,
-                  shape: CircleBorder(),
+                  shape: const CircleBorder(),
                   clipBehavior: Clip.antiAliasWithSaveLayer,
                   child: InkWell(
                     splashColor: Colors.black26,
@@ -112,7 +105,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
                         (builder: (context) => CharScreen(user: widget.characters[0])));
                     },
                     child: Ink.image(
-                      image: AssetImage("lib/images/character_portraits/AnthonyMarston_DEAD.png"),
+                      image: const AssetImage("lib/images/character_portraits/AnthonyMarston_DEAD.png"),
                       /*height: 100,
                                 width: 100,*/
                       height: 40,
@@ -124,9 +117,9 @@ class _AnthonyChatState extends State<AnthonyChat> {
               ),
               Flexible(
                   child: Container(
-                    margin: EdgeInsets.only(left: 10),
+                    margin: const EdgeInsets.only(left: 10),
                     child: TextButton(
-                      child: Text("Anthony Marston",
+                      child: const Text("Anthony Marston",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               color: Colors.white,
@@ -143,7 +136,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
         ),
         actions: [
           Container(
-            /*margin: EdgeInsets.only(left: 60),*/
+
             child: IconButton(
               icon: const Icon(
                 Icons.info_outline_rounded,
@@ -158,7 +151,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
         ],
       ),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage("lib/images/backgrounds/background_V1_DEAD.png"),
             opacity: 1,
@@ -168,7 +161,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
         child: Container(
           decoration: BoxDecoration(
             gradient: RadialGradient(
-              center: Alignment(0, 0),
+              center: const Alignment(0, 0),
               colors: [
                 Colors.black.withOpacity(0.3),
                 Colors.black.withOpacity(0.9),
@@ -177,12 +170,6 @@ class _AnthonyChatState extends State<AnthonyChat> {
             ),
           ),
           child: DashChat(
-              /*nputOptions: InputOptions(
-                inputToolbarStyle: BoxDecoration(
-                  /*color: Colors.blue,*/
-                ),
-                /*sendButtonBuilder: yourSendButtonBuilder,*/
-              ),*/
               inputOptions: deadInput,
               currentUser: _currentUser,
               typingUsers: _typingUsers,
@@ -202,40 +189,11 @@ class _AnthonyChatState extends State<AnthonyChat> {
     );
   }
 
-  /*Widget yourSendButtonBuilder(Function send) {
-    return Center(
-        child: IconButton(
-            icon: const Icon(
-              Icons.send_rounded,
-              color: Colors.white,
-              size: 30,
-            ),
-          onPressed: () {},
-        ),
-    );
-  }*/
-
-  /*Widget Function(Function send) defaultSendButton({
-    required Color color,
-    IconData icon = Icons.send_rounded,
-    EdgeInsets? padding,
-}) =>
-      (Function fct) => InkWell(
-        onTap: () => fct(),
-        child: Padding(
-          padding: padding ??
-          const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-          child: Icon(
-            Icons.send_rounded,
-            color: Colors.white,
-          ),
-        ),
-      );*/
 
   Widget yourAvatarBuilder(ChatUser user, Function? onAvatarTap, Function? onAvatarLongPress) {
     return Center(
       child: Material(
-        shape: CircleBorder(),
+        shape: const CircleBorder(),
         clipBehavior: Clip.antiAliasWithSaveLayer,
         child: Image.asset(
           'lib/images/character_portraits/AnthonyMarston.png',
@@ -259,7 +217,7 @@ class _AnthonyChatState extends State<AnthonyChat> {
       }
     }).toList();
     final request = ChatCompleteText(
-      /*model: GptTurbo0301ChatModel(),*/
+
       model: GptTurbo0631Model(),
       messages: _messagesHistory,
       maxToken: 200,

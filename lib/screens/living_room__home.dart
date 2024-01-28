@@ -115,51 +115,6 @@ displayOverlay() async {
   return false;
 }
 
-/*void resetChats() async {
-  var collection = FirebaseFirestore.instance.collection('$uuid-messages-justice');
-  var snapshots = await collection.get();
-  for (var doc in snapshots.docs) {
-    await doc.reference.delete();
-  }
-
-  collection = FirebaseFirestore.instance.collection('$uuid-messages-vera');
-  snapshots = await collection.get();
-  for (var doc in snapshots.docs) {
-    await doc.reference.delete();
-  }
-
-  collection = FirebaseFirestore.instance.collection('$uuid-messages-edward');
-  snapshots = await collection.get();
-  for (var doc in snapshots.docs) {
-    await doc.reference.delete();
-  }
-
-  collection = FirebaseFirestore.instance.collection('$uuid-messages-emily');
-  snapshots = await collection.get();
-  for (var doc in snapshots.docs) {
-    await doc.reference.delete();
-  }
-
-  collection = FirebaseFirestore.instance.collection('$uuid-messages-philip');
-  snapshots = await collection.get();
-  for (var doc in snapshots.docs) {
-    await doc.reference.delete();
-  }
-
-  collection = FirebaseFirestore.instance.collection('$uuid-messages-thomas');
-  snapshots = await collection.get();
-  for (var doc in snapshots.docs) {
-    await doc.reference.delete();
-  }
-
-  collection = FirebaseFirestore.instance.collection('$uuid-messages-william');
-  snapshots = await collection.get();
-  for (var doc in snapshots.docs) {
-    await doc.reference.delete();
-  }
-
-}*/
-
 void setCurrentMessagesCountOfAllChatsAfterRestartGame() {
   currentMessagesCountOfAllChats = 0;
 
@@ -206,8 +161,6 @@ class _LivingRoomState extends State<LivingRoom> {
     currentMessagesCountOfAllChats = (currentMessagesCountOfAllChats / 2).round();
 
     setCurrentContext(true);
-
-    //  await Future.delayed(Duration(seconds: 3));
 
     setState(() {
       _isLoaded = true;
@@ -293,13 +246,7 @@ class _LivingRoomState extends State<LivingRoom> {
         showOverlay(context);
       }
     });
-    /*
-    WidgetsBinding.instance.addPostFrameCallback((_){
 
-      showOverlay(context);
-
-    });
-    */
     super.initState();
   }
 
@@ -315,8 +262,6 @@ class _LivingRoomState extends State<LivingRoom> {
 
     int similarityRatio = ratio(formattedMainString, formattedUserInput);
     int similarityThreshold = 35;
-
-    //print(similarityRatio);
 
     return similarityRatio >= similarityThreshold;
 
@@ -359,13 +304,12 @@ class _LivingRoomState extends State<LivingRoom> {
               ),
               const SizedBox(height: 10.0),
               Text(
-                '${j} / 3 guess(es) left',
+                'Remember:\nYou only have 3 tries in total!\n--- ${j} left ---',
                 style: const TextStyle(
                   fontFamily: 'New Century Schoolbook',
                   fontSize: 16.0,
                   fontWeight: FontWeight.normal,
-                  //color: Color.fromRGBO(163, 24, 24, 1.0),
-                  color: Colors.yellow,
+                  color: Color.fromRGBO(163, 24, 24, 1.0),
                 ),
                 textAlign: TextAlign.justify,
               ),
@@ -450,12 +394,11 @@ class _LivingRoomState extends State<LivingRoom> {
                                         ),
                                         const SizedBox(height: 8.0), // Add spacing between the texts
                                         Text(
-                                          '${--j} / 3 guess(es) left',
+                                          'Number of tries left: ${--j}',
                                           style: const TextStyle(
                                             fontFamily: 'New Century Schoolbook',
                                             fontSize: 16.0,
-                                            //color: Color.fromRGBO(163, 24, 24, 1.0),
-                                            color: Colors.yellow,
+                                            color: Color.fromRGBO(163, 24, 24, 1.0),
                                           ),
                                         ),
                                       ],
@@ -466,22 +409,9 @@ class _LivingRoomState extends State<LivingRoom> {
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        ElevatedButton(
-                                          onPressed: () {
-                                            Navigator.of(context).pop(); // Close the overlay
-                                          },
-                                          child: const Text(
-                                            'Cancel',
-                                            style: TextStyle(
-                                              fontFamily: 'New Century Schoolbook',
-                                              fontSize: 16.0,
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                        ),
-                                    const Spacer(),
+                                     const Spacer(),
                                     // "Continue" button
-                                    ElevatedButton(
+                                     ElevatedButton(
                                       onPressed: () {
                                         Navigator.of(context).pop(); // Close the overlay
                                       },
@@ -501,7 +431,7 @@ class _LivingRoomState extends State<LivingRoom> {
                               },
                             );
                           } else if (i == 3) {
-                            counter = 0; // Just for testing, remove later
+                            //counter = 0; // Just for testing, remove later
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) => GameOverScreen()),
@@ -539,21 +469,6 @@ class _LivingRoomState extends State<LivingRoom> {
 
   @override
   Widget build(BuildContext context) {
-    /*GestureDetector(
-      child: Container(
-        width: 120,
-        height: 40,
-        decoration: BoxDecoration(
-          color: Colors.black,
-          image: DecorationImage(
-            image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
-      ), onTap: () {
-        print("you clicked me");
-    },
-    );*/
 
     if(loading == true) {
       loadDatabase();
@@ -670,13 +585,6 @@ class _LivingRoomState extends State<LivingRoom> {
       showGuessButton = true;
     }
 
-    // Show Guess Overlay after the last character died
-    /*if (thomasDead == true) {
-      _showGuessOverlay();
-    }*/
-
-
-
 
 
     return Stack (
@@ -693,7 +601,7 @@ class _LivingRoomState extends State<LivingRoom> {
               title: Row(
                 children: [
                   Container(
-                    /*color: Colors.red,*/
+
                     child: Column(
                       children: [
                         Center(
@@ -703,10 +611,6 @@ class _LivingRoomState extends State<LivingRoom> {
                             shape: const CircleBorder(),
                             clipBehavior: Clip.antiAliasWithSaveLayer,
                             child: InkWell(
-                              /*splashColor: Colors.black26,*/
-                              /*onTap: () {
-                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
-                                    },*/
                               child: Ink.image(
                                 image: const AssetImage("lib/images/logo/whodunit-504336.png"),
                                 /*height: 100,
@@ -725,18 +629,6 @@ class _LivingRoomState extends State<LivingRoom> {
                   // GUESS BUTTON ----------------------------------------------
                   const Spacer(),
 
-                  /*Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30.0),
-                      border: Border.all(
-                        color: Colors.white,
-                        width: 1.0,
-                      ),
-                      gradient: const LinearGradient(
-                        colors: [Colors.black, Color(0xFF003626)],
-                      ),
-                    ),
-                    child: */
                   Visibility(
                     visible: showGuessButton,
                     child: IconButton(
@@ -748,23 +640,10 @@ class _LivingRoomState extends State<LivingRoom> {
                       ),
                       onPressed: _showGuessOverlay,
                       padding: const EdgeInsets.only(top: 4.0, right: 12.0),
-                      /*style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-                      ),
-                      child: Text(
-                        'Guess',
-                        style: TextStyle(
-                          fontFamily: 'New Century Schoolbook',
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.normal,
-                          color: Colors.white,
-                        ),
-                      ),*/
-                    ),),
+                    ),
+                  ),
 
 
-
-                  //const SizedBox(width: 10),
 
                   // RESTART GAME BUTTON -------------------------------------------------
 
@@ -806,7 +685,6 @@ class _LivingRoomState extends State<LivingRoom> {
                                         fontFamily: 'New Century Schoolbook',
                                         fontSize: 18.0,
                                         fontWeight: FontWeight.bold,
-                                        //color: Colors.black87,
                                       ),
                                     ),
                                   ),
@@ -861,16 +739,6 @@ class _LivingRoomState extends State<LivingRoom> {
                   ),
                 ),
                 child: Container(
-                  /*decoration: BoxDecoration(
-                gradient: LinearGradient(colors: [
-                  Colors.black.withOpacity(0.2),
-                  Colors.black.withOpacity(0.9),
-                  Colors.black.withOpacity(0.2),
-                ],
-                  stops: [0.0, 0.5, 1],
-                  begin: Alignment.topCenter,
-                ),
-              ),*/
                   decoration: BoxDecoration(
                     gradient: RadialGradient(
                       center: const Alignment(0, 0),
@@ -896,35 +764,15 @@ class _LivingRoomState extends State<LivingRoom> {
                               child: Container(
                                 margin: const EdgeInsets.all(0),
                                 padding: const EdgeInsets.all(0),
-                                /*color: Colors.red,*/
-                                /*margin: EdgeInsets.only(left: 30, top: 35,),*/
                                 height: 80,
                                 width: 80,
-                                /*child: FittedBox(
-                                  child: FloatingActionButton(
-                                    onPressed: () {
-                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
-                                    },
-                                    tooltip: 'Poem',
-                                    child: Icon(
-                                      Icons.heart_broken,
-                                      color: Colors.red,
-                                    ),
-                                    backgroundColor: Colors.transparent,
-                                    /*shape: CircleBorder(),*/
-                                  ),
-                                ),*/
                                 child: Material(
-                                  /*color: Color.fromRGBO(0, 109, 91, 1),*/
                                   color: Colors.transparent,
                                   elevation: 8,
                                   shape: const CircleBorder(),
                                   clipBehavior: Clip.antiAliasWithSaveLayer,
                                   child: InkWell(
                                     splashColor: Colors.black26,
-                                    /*onTap: () {
-                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
-                                  }, */
                                     child: Ink.image(
                                       image: const AssetImage("lib/images/icons/detective_v2_3.png"),
                                       height: 60,
@@ -943,12 +791,7 @@ class _LivingRoomState extends State<LivingRoom> {
 
                       //LIST OF CHARACTER CHATS ---------------------------------------------------------------
                       Container(
-                        /*color: Colors.yellow,*/
                         alignment: Alignment.center,
-                        /*margin: EdgeInsets.only(top: 100),*/
-                        /*margin: EdgeInsets.only(top: 140),*/
-                        /*margin: EdgeInsets.only(top: 160),*/
-                        /*margin: EdgeInsets.only(top: 100),*/
                         //2nd row
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -956,45 +799,13 @@ class _LivingRoomState extends State<LivingRoom> {
                             //chat list circle
                             Center(
                               child: Container(
-                                /*color: Colors.red,*/
                                 child: Column(
-                                  /*mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,*/
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    //1st row
-                                    /*Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Column(
-                          children: [
-                            Center(
-                              child: Material(
-                                color: Colors.blue,
-                                elevation: 8,
-                                shape: CircleBorder(),
-                                clipBehavior: Clip.antiAliasWithSaveLayer,
-                                child: InkWell(
-                                  splashColor: Colors.black26,
-                                  onTap: () {},
-                                  child: Ink.image(
-                                    image: AssetImage("images/character_portraits/JudgeJusticeWargrave.png"),
-                                    height: 80,
-                                    width: 80,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),*/
+
                                     //2nd row
                                     Container(
-                                      /*color: Colors.pink,*/
+
                                       margin: const EdgeInsets.only(bottom: 0),
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
@@ -1062,7 +873,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                               ],
                                             ),
                                           ),
-                                          /*const Spacer(),*/
+
                                           const SizedBox(
                                             width: 10,
                                           ),
@@ -1103,7 +914,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                     //3rd row
                                     Container(
                                       margin: const EdgeInsets.only(top: 0),
-                                      /*color: Colors.blue,*/
+
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -1179,7 +990,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                     ),
                                     //4th row
                                     Container(
-                                      /*color: Colors.yellow,*/
+
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -1255,7 +1066,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                     ),
                                     //5th row
                                     Container(
-                                      /*color: Colors.purple,*/
+
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -1355,32 +1166,6 @@ class _LivingRoomState extends State<LivingRoom> {
                                         ],
                                       ),
                                     ),
-                                    //6th row
-                                    /*Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Center(
-                          child: Material(
-                            color: Colors.blue,
-                            elevation: 8,
-                            shape: CircleBorder(),
-                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                            child: InkWell(
-                              splashColor: Colors.black26,
-                              onTap: () {},
-                              child: Ink.image(
-                                image: AssetImage("images/character_portraits/DrEdwardGeorgeArmstrong.png"),
-                                height: 80,
-                                width: 80,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),*/
                                   ],
                                 ),
                               ),
@@ -1388,177 +1173,8 @@ class _LivingRoomState extends State<LivingRoom> {
                           ],
                         ),
                       ),
-
-                      //INTRO BUTTON & POEM BUTTON --------------------------------------------------------------
-                      /*Container(
-                        child: Row(
-                          children: [
-                            Column(
-                              children: [
-                                Container(
-                                  margin: EdgeInsets.only(top: 125, left: 60),
-                                  child: Material(
-                                    /*color: Color.fromRGBO(0, 109, 91, 1),*/
-                                    color: Colors.transparent,
-                                    elevation: 8,
-                                    /*shape: CircleBorder(),*/
-                                    clipBehavior: Clip.antiAliasWithSaveLayer,
-                                    child: InkWell(
-                                      splashColor: Colors.black26,
-                                      onTap: () {
-                                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => StoryIntro()));
-                                      },
-                                      child: Ink.image(
-                                        image: AssetImage("lib/images/icons/story_intro_icon2.png"),
-                                        height: 85,
-                                        width: 85,
-                                        fit: BoxFit.scaleDown,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-
-                            const Spacer(),
-
-                            Column(
-                              children: [
-                                Container(
-                                  child: Material(
-                                    color: Colors.transparent,
-                                    elevation: 8,
-                                    /*shape: CircleBorder(),*/
-                                    clipBehavior: Clip.antiAliasWithSaveLayer,
-                                    child: InkWell(
-                                      splashColor: Colors.black26,
-                                      onTap: () {
-                                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
-                                      },
-                                      child: Ink.image(
-                                        image: AssetImage("lib/images/icons/poem_icon_5.png"),
-                                        height: 70,
-                                        width: 70,
-                                        fit: BoxFit.scaleDown,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),*/
                     ],
                   ),
-                  /*child: Column(
-                children: [
-
-                  //APPBAR -----------------------------------------------------------------------------
-                  /*Container(
-                    /*color: Colors.blue,*/
-                    /*margin: EdgeInsets.only(top: 50, left: 20),*/
-                    margin: EdgeInsets.only(top: 20, left: 20),
-                    //1st row
-                    child: Row(
-                      children: [
-                        Container(
-                          /*color: Colors.red,*/
-                          child: Column(
-                            children: [
-                              Center(
-                                child: Material(
-                                  color: Colors.black,
-                                  elevation: 8,
-                                  shape: CircleBorder(),
-                                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                                  child: InkWell(
-                                    splashColor: Colors.black26,
-                                    /*onTap: () {
-                                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
-                                    },*/
-                                    child: Ink.image(
-                                      image: AssetImage("lib/images/logo/whodunit-text-logo-v2-light-green-no-safe-area.png"),
-                                      /*height: 100,
-                                    width: 100,*/
-                                      height: 60,
-                                      width: 60,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),*/
-
-
-
-                  /*Container(
-                    /*color: Colors.white,*/
-                    child: Row(
-                      children: [
-                        Column(
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(top: 125, left: 60),
-                              child: Material(
-                                /*color: Color.fromRGBO(0, 109, 91, 1),*/
-                                color: Colors.transparent,
-                                elevation: 8,
-                                /*shape: CircleBorder(),*/
-                                clipBehavior: Clip.antiAliasWithSaveLayer,
-                                child: InkWell(
-                                  splashColor: Colors.black26,
-                                  onTap: () {
-                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => StoryIntro()));
-                                  },
-                                  child: Ink.image(
-                                    image: AssetImage("lib/images/icons/story_intro_icon2.png"),
-                                    height: 85,
-                                    width: 85,
-                                    fit: BoxFit.scaleDown,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const Spacer(),
-                        Column(
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(top: 125, right: 50),
-                              child: Material(
-                                /*color: Color.fromRGBO(0, 109, 91, 1),*/
-                                color: Colors.transparent,
-                                elevation: 8,
-                                /*shape: CircleBorder(),*/
-                                clipBehavior: Clip.antiAliasWithSaveLayer,
-                                child: InkWell(
-                                  splashColor: Colors.black26,
-                                  onTap: () {
-                                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
-                                  },
-                                  child: Ink.image(
-                                    image: AssetImage("lib/images/icons/poem_icon_5.png"),
-                                    height: 70,
-                                    width: 70,
-                                    fit: BoxFit.scaleDown,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),*/
-                ],
-              ),*/
                 ),
               ),
 
@@ -1573,7 +1189,6 @@ class _LivingRoomState extends State<LivingRoom> {
                       child: Material(
                         color: Colors.transparent,
                         elevation: 8,
-                        /*shape: CircleBorder(),*/
                         clipBehavior: Clip.antiAliasWithSaveLayer,
                         child: InkWell(
                           splashColor: Colors.black26,
@@ -1593,13 +1208,11 @@ class _LivingRoomState extends State<LivingRoom> {
                       child: Material(
                         color: Colors.transparent,
                         elevation: 8,
-                        /*shape: CircleBorder(),*/
                         clipBehavior: Clip.antiAliasWithSaveLayer,
                         child: InkWell(
                           splashColor: Colors.black26,
                           onTap: () {
                             showPoemOverlay(context);
-                            //Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
                           },
                           child: Ink.image(
                             image: const AssetImage("lib/images/icons/poem_icon_5.png"),
@@ -1615,84 +1228,6 @@ class _LivingRoomState extends State<LivingRoom> {
               ),
             ],
           ),
-          /*floatingActionButton: FloatingActionButton.large(
-            onPressed: () {
-              Navigator.of(context).push(MaterialPageRoute(builder: (context) => GroupChat()));
-            },
-            tooltip: 'Group Chat',
-            child: const Icon(Icons.groups),
-            backgroundColor: Colors.green,
-            shape: CircleBorder(),
-          ),
-          floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,*/
-
-          //Button for group chat
-          /*floatingActionButton: Center(
-            child: Container(
-              margin: EdgeInsets.only(left: 32.5, top: 50),
-              height: 80,
-              width: 80,
-              child: FittedBox(
-                child: FloatingActionButton(
-                  onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => GroupChat()));
-                  },
-                  tooltip: 'Group Chat',
-                  child: const Icon(
-                      Icons.groups,
-                      color: Colors.white,),
-                  backgroundColor: Color.fromRGBO(0, 109, 91, 1),
-                  shape: CircleBorder(),
-                ),
-              ),
-            ),
-          ),*/
-          /*floatingActionButton: Container(
-            /*color: Colors.blue,*/
-            child: Center(
-              child: Container(
-                margin: EdgeInsets.all(0),
-                padding: EdgeInsets.all(0),
-                color: Colors.red,
-                /*margin: EdgeInsets.only(left: 30, top: 35,),*/
-                height: 80,
-                width: 80,
-                /*child: FittedBox(
-                child: FloatingActionButton(
-                  onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => Poem()));
-                  },
-                  tooltip: 'Poem',
-                  child: Icon(
-                    Icons.heart_broken,
-                    color: Colors.red,
-                  ),
-                  backgroundColor: Colors.transparent,
-                  /*shape: CircleBorder(),*/
-                ),
-              ),*/
-                child: Material(
-                  /*color: Color.fromRGBO(0, 109, 91, 1),*/
-                  color: Colors.transparent,
-                  elevation: 8,
-                  shape: CircleBorder(),
-                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                  child: InkWell(
-                    splashColor: Colors.black26,
-                    /*onTap: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => CharacterProfile()));
-                  }, */
-                    child: Ink.image(
-                      image: AssetImage("lib/images/icons/detective_v1.png"),
-                      height: 60,
-                      width: 60,
-                      fit: BoxFit.scaleDown,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),*/
         ),
         if (_isReset == false || _isLoaded == false)
           const Opacity(

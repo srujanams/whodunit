@@ -35,7 +35,6 @@ Future saveKey() async {
   else {
     return;
   }
-  //isGeneratedUuid = true;
 }
 
 Future start() async {
@@ -46,7 +45,6 @@ Future start() async {
   } else {
     await preferences.setString('id', uid);
   }
-  //setState(() => uuid = uid);
 }
 
 class Whodunit extends StatelessWidget {

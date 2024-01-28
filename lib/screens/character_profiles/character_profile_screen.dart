@@ -20,7 +20,7 @@ class CharScreen extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               gradient: RadialGradient(
-                center: Alignment(0, 0),
+                center: const Alignment(0, 0),
                 colors: [
                   Colors.black.withOpacity(0.3),
                   Colors.black.withOpacity(0.9),
@@ -35,7 +35,7 @@ class CharScreen extends StatelessWidget {
                 expandedHeight: MediaQuery.of(context).size.height / 2,
                 pinned: true,
                 leading: IconButton(
-                  icon: Icon(Icons.arrow_back_ios, color: Colors.white),
+                  icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
                 flexibleSpace: Stack(
@@ -57,30 +57,30 @@ class CharScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 25),
+                          const SizedBox(height: 25),
                           _buildText(user.name, fontSize: 28, fontWeight: FontWeight.bold),
                           _buildSection('Status', ' ${user.status}'),
-                          SizedBox(height: 40),
+                          const SizedBox(height: 40),
                           if (user.status == 'Dead') ...[
                             _buildSection('Manner of Death', '${user.mannerOfDeath}'),
-                            SizedBox(height: 25),
+                            const SizedBox(height: 25),
                           ],
                           _buildSection('Background', '${user.background}'),
-                          SizedBox(height: 25),
+                          const SizedBox(height: 25),
                           _buildSection('Accusation', '${user.accusation}'),
-                          SizedBox(height: 25),
+                          const SizedBox(height: 25),
                           _buildSection('The Invitation', '${user.reason}'),
-                          SizedBox(height: 25),
+                          const SizedBox(height: 25),
                           _buildSection('Personality', ''),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
                           _buildPersonalityRow(context),
-                          SizedBox(height: 40),
+                          const SizedBox(height: 40),
                           if (user.status == 'Dead') ...[
                             _buildSection('Poem', ''),
-                            SizedBox(height: 10),
-                            _buildSection('', '${user.poem}', textStyle: TextStyle(fontSize: 18, fontFamily: 'New Century Schoolbook', fontWeight: FontWeight.normal, fontStyle: FontStyle.italic)),
+                            const SizedBox(height: 10),
+                            _buildSection('', '${user.poem}', textStyle: const TextStyle(fontSize: 18, fontFamily: 'New Century Schoolbook', fontWeight: FontWeight.normal, fontStyle: FontStyle.italic)),
                           ],
-                          SizedBox(height: 25),
+                          const SizedBox(height: 25),
                         ],
                       ),
                     ),
@@ -107,7 +107,7 @@ class CharScreen extends StatelessWidget {
   Widget _buildSection(String heading, String text, {TextStyle? textStyle}) {
     return RichText(
       text: TextSpan(
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.bold,
           fontFamily: 'New Century Schoolbook',
@@ -119,7 +119,7 @@ class CharScreen extends StatelessWidget {
           ],
           TextSpan(
             text: text,
-            style: textStyle ?? TextStyle(fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'New Century Schoolbook', color: Colors.white),
+            style: textStyle ?? const TextStyle(fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'New Century Schoolbook', color: Colors.white),
           ),
         ],
       ),
@@ -131,9 +131,9 @@ class CharScreen extends StatelessWidget {
     return Scrollbar(
       thumbVisibility: true,
       thickness: 4.0,
-      radius: Radius.circular(3.0), // Adjust the radius of the scrollbar thumb
+      radius: const Radius.circular(3.0), // Adjust the radius of the scrollbar thumb
       child: SingleChildScrollView(
-        padding: EdgeInsets.only(bottom: 16.0), // Add padding to the bottom
+        padding: const EdgeInsets.only(bottom: 16.0), // Add padding to the bottom
         scrollDirection: Axis.horizontal,
         child: Row(
           children: user.personality.map(
@@ -142,15 +142,15 @@ class CharScreen extends StatelessWidget {
                 children: [
                   Text(
                     trait,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 18,
                       fontFamily: 'New Century Schoolbook',
                       color: Colors.white,
                     ),
                   ),
                   if (user.personality.last != trait) // Add separator if not the last trait
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8.0),
                       child: Text(
                         ' | ',
                         style: TextStyle(

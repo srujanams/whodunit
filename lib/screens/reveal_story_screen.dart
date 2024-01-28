@@ -289,13 +289,6 @@ class RevealStoryWidget extends StatelessWidget {
                     textAlign: TextAlign.justify,
                   ),
                   SizedBox(height: 24.0),
-                  /*Text(
-                    'Signed:',
-                    style: TextStyle(
-                      fontFamily: 'New Century Schoolbook',
-                      fontSize: 18.0,
-                    ),
-                  ),*/
                   Text(
                     '- Lawrence Wargrave',
                     style: TextStyle(
@@ -306,8 +299,6 @@ class RevealStoryWidget extends StatelessWidget {
                     textAlign: TextAlign.right,
                   ),
                   SizedBox(height: 12.0),
-
-                  // Add more story content as needed
                 ],
               ),
             ),

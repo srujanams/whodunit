@@ -94,7 +94,6 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
                         radius: const Radius.circular(25.0),
                         thumbVisibility: true,
                         thickness: 5,
-                        //thumbColor: Color.fromRGBO(121, 111, 93, 1.0),
                         crossAxisMargin: -15,
                         child: CustomScrollView(
                           slivers: [
@@ -119,12 +118,6 @@ class _StoryIntroductionState extends State<StoryIntroduction> {
                                                   const LivingRoom(title: 'Living Room')),
                                                 );
                                               },
-                                              /*
-                                            style: FilledButton.styleFrom(
-                                                backgroundColor: const Color.fromRGBO(
-                                                141, 125, 90, 1.0),
-                                                foregroundColor: Colors.black87),
-                                          */
                                               icon: const Icon(
                                                   Icons.play_arrow_rounded
                                               ),

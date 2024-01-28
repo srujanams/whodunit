@@ -58,24 +58,10 @@ class UserProfileScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        /*Container(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.transparent,
-                                Colors.black.withOpacity(0.5), // Adjust overlay opacity as needed
-                              ],
-                            ),
-                          ),
-                        ), */
                       ),
                     ],
                   ),
-                  //backgroundColor: Colors.transparent, // Set the background color to transparent
                   iconTheme: const IconThemeData(color: Colors.white), // Icon color
-                  //titleTextStyle: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white), // Title text style
                 ),
                 SliverToBoxAdapter(
                   child: SingleChildScrollView(
@@ -185,7 +171,7 @@ class UserProfileScreen extends StatelessWidget {
                                           color: Colors.white.withOpacity(0.2), // Shadow color
                                           spreadRadius: 2, // Spread radius
                                           blurRadius: 5, // Blur radius
-                                          offset: Offset(0, 3), // Offset in x and y directions
+                                          offset: const Offset(0, 3), // Offset in x and y directions
                                         ),
                                       ],
                                   ),
@@ -215,7 +201,7 @@ class UserProfileScreen extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
+                                    const Text(
                                       'Remember:',
                                       style: TextStyle(
                                         fontFamily: 'New Century Schoolbook',
@@ -225,10 +211,10 @@ class UserProfileScreen extends StatelessWidget {
                                         fontStyle: FontStyle.italic,
                                       ),
                                     ),
-                                    SizedBox(height: 8.0), // Adjust the spacing between heading and bullet points
+                                    const SizedBox(height: 8.0), // Adjust the spacing between heading and bullet points
                                     RichText(
                                       textAlign: TextAlign.justify,
-                                      text: TextSpan(
+                                      text: const TextSpan(
                                         children: [
                                           TextSpan(
                                             text: '• ',
@@ -249,10 +235,10 @@ class UserProfileScreen extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    SizedBox(height: 12),
+                                    const SizedBox(height: 12),
                                     RichText(
                                       textAlign: TextAlign.justify,
-                                      text: TextSpan(
+                                      text: const TextSpan(
                                         children: [
                                           TextSpan(
                                             text: '• ',
@@ -272,10 +258,10 @@ class UserProfileScreen extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    SizedBox(height: 12),
+                                    const SizedBox(height: 12),
                                     RichText(
                                       textAlign: TextAlign.justify,
-                                      text: TextSpan(
+                                      text: const TextSpan(
                                         children: [
                                           TextSpan(
                                             text: '• ',

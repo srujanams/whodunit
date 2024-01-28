@@ -39,7 +39,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
                 Text(
@@ -48,7 +47,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
                 Text(
@@ -57,7 +55,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
                 Text(
@@ -66,7 +63,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
                 Text(
@@ -75,7 +71,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
                 Text(
@@ -84,7 +79,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
                 Text(
@@ -93,7 +87,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
                 Text(
@@ -102,7 +95,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
                 Text(
@@ -111,7 +103,6 @@ Future<void> showPoemOverlay(BuildContext context) async {
                     fontFamily: 'New Century Schoolbook',
                     fontStyle: FontStyle.italic,
                     color: Colors.black,
-                    //fontSize: 18.0,
                   ),
                 ),
               ],

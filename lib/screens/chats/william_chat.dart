@@ -10,7 +10,7 @@ import 'package:whodunit/context_manager.dart';
 import 'package:whodunit/currentDeath_popup.dart';
 
 class WilliamChat extends StatefulWidget {
- // const WilliamChat({super.key});
+
   final List<User> characters = User.users;
 
   @override
@@ -76,7 +76,7 @@ class _WilliamChatState extends State<WilliamChat> {
 
 
 
-    InputOptions deadInput = InputOptions();
+    InputOptions deadInput = const InputOptions();
 
     if (williamDead == true) {
       deadInput = InputOptions(
@@ -85,7 +85,7 @@ class _WilliamChatState extends State<WilliamChat> {
         textController: TextEditingController(
           text: "No more chatting with this character.",
         ),
-        inputTextStyle: TextStyle(
+        inputTextStyle: const TextStyle(
           color: Colors.black38,
           fontWeight: FontWeight.bold,
           fontSize: 16,
@@ -120,23 +120,19 @@ class _WilliamChatState extends State<WilliamChat> {
       appBar: AppBar(
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.white,),
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.white,),
           onPressed: () => Navigator.of(context).pop(thomasDead || emilyDead || justiceDead || philipDead || veraDead || williamDead || edwardDead),
         ),
-        /*backgroundColor: Theme.of(context).colorScheme.inversePrimary,*/
-        /*backgroundColor: Color(0x44000000),*/
         backgroundColor: Colors.black,
-        /*backgroundColor: Colors.transparent,*/
-        /*title: Text("Character Chat", style: TextStyle(color: Colors.white),),*/
         title: Container(
           child: Row(
             children: [
               Container(
-                margin: EdgeInsets.all(0),
+                margin: const EdgeInsets.all(0),
                 child: Material(
                   color: Colors.black,
                   elevation: 8,
-                  shape: CircleBorder(),
+                  shape: const CircleBorder(),
                   clipBehavior: Clip.antiAliasWithSaveLayer,
                   child: InkWell(
                     splashColor: Colors.black26,
@@ -149,8 +145,6 @@ class _WilliamChatState extends State<WilliamChat> {
                     },
                     child: Ink.image(
                       image: AssetImage(williamImage),
-                      /*height: 100,
-                                width: 100,*/
                       height: 40,
                       width: 40,
                       fit: BoxFit.cover,
@@ -160,9 +154,9 @@ class _WilliamChatState extends State<WilliamChat> {
               ),
               Flexible(
                   child: Container(
-                    margin: EdgeInsets.only(left: 10),
+                    margin: const EdgeInsets.only(left: 10),
                     child: TextButton(
-                      child: Text("William Blore",
+                      child: const Text("William Blore",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               color: Colors.white,
@@ -184,7 +178,6 @@ class _WilliamChatState extends State<WilliamChat> {
         ),
         actions: [
           Container(
-            /*margin: EdgeInsets.only(left: 60),*/
             child: IconButton(
               icon: const Icon(
                 Icons.info_outline_rounded,
@@ -231,7 +224,7 @@ class _WilliamChatState extends State<WilliamChat> {
             child: Container(
               decoration: BoxDecoration(
                 gradient: RadialGradient(
-                  center: Alignment(0, 0),
+                  center: const Alignment(0, 0),
                   colors: [
                     Colors.black.withOpacity(0.3),
                     Colors.black.withOpacity(0.9),
@@ -240,12 +233,6 @@ class _WilliamChatState extends State<WilliamChat> {
                 ),
               ),
               child: DashChat(
-                  /*inputOptions: InputOptions(
-                    inputToolbarStyle: BoxDecoration(
-                      /*color: Colors.blue,*/
-                    ),
-                    /*sendButtonBuilder: yourSendButtonBuilder,*/
-                  ),*/
                	  inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
@@ -282,40 +269,11 @@ class _WilliamChatState extends State<WilliamChat> {
     );
   }
 
-  /*Widget yourSendButtonBuilder(Function send) {
-    return Center(
-        child: IconButton(
-            icon: const Icon(
-              Icons.send_rounded,
-              color: Colors.white,
-              size: 30,
-            ),
-          onPressed: () {},
-        ),
-    );
-  }*/
-
-  /*Widget Function(Function send) defaultSendButton({
-    required Color color,
-    IconData icon = Icons.send_rounded,
-    EdgeInsets? padding,
-}) =>
-      (Function fct) => InkWell(
-        onTap: () => fct(),
-        child: Padding(
-          padding: padding ??
-          const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-          child: Icon(
-            Icons.send_rounded,
-            color: Colors.white,
-          ),
-        ),
-      );*/
 
   Widget yourAvatarBuilder(ChatUser user, Function? onAvatarTap, Function? onAvatarLongPress) {
     return Center(
       child: Material(
-        shape: CircleBorder(),
+        shape: const CircleBorder(),
         clipBehavior: Clip.antiAliasWithSaveLayer,
         child: Image.asset(
           'lib/images/character_portraits/WilliamHenryBlore.png',

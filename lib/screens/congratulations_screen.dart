@@ -120,7 +120,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> with Sing
             children: [
               // Background Image
               Image.asset(
-                'lib/images/backgrounds/LivingRoom_V2.png', // Replace with your image asset
+                'lib/images/backgrounds/LivingRoom_V2.png',
                 fit: BoxFit.cover,
               ),
               // Gradient Overlay
@@ -176,10 +176,6 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> with Sing
                                   RevealStoryPageRoute(builder: (context) => StoryScreen()),
                                 );
                               },
-                              /*style: ElevatedButton.styleFrom(
-                              primary: Colors.white,
-                              onPrimary: Colors.black,
-                            ),*/
                               child: const Text(
                                 'Reveal Story',
                                 style: TextStyle(
@@ -194,20 +190,13 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> with Sing
                                     resetChats();
                                     setCurrentMessagesCountOfAllChatsAfterRestartGame();
                                     await Future.delayed(Duration(seconds: 5));
-                                /*Navigator.pushAndRemoveUntil(
-                                  context,
-                                  MaterialPageRoute(builder: (context) => const LivingRoom(title: 'YourTitleHere')),
-                                      (route) => false, // This removes all routes from the stack, effectively resetting the navigation stack
-                                );*/
+
                                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => LivingRoom(title: 'Living Room')));
                                 await Future.delayed(Duration.zero, () {
                                   showPlayAgainSnackBar(context);
                                 });
                               },
-                              /*style: ElevatedButton.styleFrom(
-                              primary: Colors.white,
-                              onPrimary: Colors.black,
-                            ),*/
+
                               child: const Text(
                                 'Play Again',
                                 style: TextStyle(
