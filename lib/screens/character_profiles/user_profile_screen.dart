@@ -343,6 +343,19 @@ class UserProfileScreen extends StatelessWidget {
                                     ),
                                     radius: 40.0,
                                   ),
+                                  SizedBox(width: 20.0),
+                                  Padding(
+                                    padding: EdgeInsets.only(top: 48.0),
+                                    child: Text(
+                                      '. . .',
+                                      style: TextStyle(
+                                        fontFamily: 'New Century Schoolbook',
+                                        color: Colors.white,
+                                        fontSize: 24.0,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  )
                                 ],
                               ),
                               const SizedBox(height: 15),
