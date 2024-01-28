@@ -290,7 +290,7 @@ class RevealStoryWidget extends StatelessWidget {
                   ),
                   SizedBox(height: 24.0),
                   Text(
-                    '- Lawrence Wargrave',
+                    '- Justice Wargrave',
                     style: TextStyle(
                       fontFamily: 'New Century Schoolbook',
                       fontSize: 18.0,
