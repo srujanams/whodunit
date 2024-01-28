@@ -23,7 +23,7 @@ List<AnimatedStoryParagraph> animatedParagraphs({
                   "However, the orchestrator of this peculiar gathering remained "
                   "shrouded in mystery.",
               textStyle: const TextStyle(
-                fontSize: 20.0,
+                fontSize: 18,
                 color: Colors.white,
                 fontFamily: 'New Century Schoolbook',
               ),
@@ -56,7 +56,7 @@ List<AnimatedStoryParagraph> animatedParagraphs({
                   "Three lives have been extinguished, leaving an ominous aura hanging "
                   "over the island.",
               textStyle: const TextStyle(
-                fontSize: 20.0,
+                fontSize: 18,
                 color: Colors.white,
                 fontFamily: 'New Century Schoolbook',
               ),
@@ -87,7 +87,7 @@ List<AnimatedStoryParagraph> animatedParagraphs({
                   "The detective, you, now stands at the threshold of this enigmatic journey, "
                   "tasked with unraveling the secrets that bind these fates together.",
               textStyle: const TextStyle(
-                fontSize: 20.0,
+                fontSize: 18,
                 color: Colors.white,
                 fontFamily: 'New Century Schoolbook',
               ),

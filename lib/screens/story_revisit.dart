@@ -103,7 +103,7 @@ class _RevisitStoryState extends State<RevisitStory> {
                               "tasked with unraveling the secrets that bind these fates together."
                           ,
                           style: TextStyle(
-                            fontSize: 20.0,
+                            fontSize: 18,
                             color: Colors.white,
                             fontFamily: 'New Century Schoolbook',
                           ),

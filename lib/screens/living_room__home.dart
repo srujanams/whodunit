@@ -86,7 +86,7 @@ void showOverlay(BuildContext context){
                           color: Colors.yellow,
                           width: 4.0,
                         ),
-                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                        borderRadius: const BorderRadius.all(Radius.circular(100)),
                       ),
                     ),
                   ),
@@ -347,7 +347,7 @@ class _LivingRoomState extends State<LivingRoom> {
                 ),
               ),
               const SizedBox(height: 10),
-              Text(
+              const Text(
                 'Cracked the case? Type in the name below to see if you are right.',
                 style: TextStyle(
                   fontFamily: 'New Century Schoolbook',
@@ -357,14 +357,15 @@ class _LivingRoomState extends State<LivingRoom> {
                 ),
                 textAlign: TextAlign.justify,
               ),
-              SizedBox(height: 10.0),
+              const SizedBox(height: 10.0),
               Text(
-                'Remember:\nYou only have 3 tries in total!\n--- ${j} left ---',
-                style: TextStyle(
+                '${j} / 3 guess(es) left',
+                style: const TextStyle(
                   fontFamily: 'New Century Schoolbook',
                   fontSize: 16.0,
                   fontWeight: FontWeight.normal,
-                  color: Color.fromRGBO(163, 24, 24, 1.0),
+                  //color: Color.fromRGBO(163, 24, 24, 1.0),
+                  color: Colors.yellow,
                 ),
                 textAlign: TextAlign.justify,
               ),
@@ -427,8 +428,8 @@ class _LivingRoomState extends State<LivingRoom> {
                               builder: (BuildContext context) {
                                 return AlertDialog(
                                   // Customize the appearance as needed
-                                  title: Center(
-                                    child: const Text(
+                                  title: const Center(
+                                    child: Text(
                                       'Wrong Guess',
                                       style: TextStyle(
                                         fontFamily: 'New Century Schoolbook',
@@ -440,20 +441,21 @@ class _LivingRoomState extends State<LivingRoom> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Text(
+                                        const Text(
                                           'Keep playing the game to explore the story further and find more clues.',
                                           style: TextStyle(
                                             fontFamily: 'New Century Schoolbook',
                                             fontSize: 16.0,
                                           ),
                                         ),
-                                        SizedBox(height: 8.0), // Add spacing between the texts
+                                        const SizedBox(height: 8.0), // Add spacing between the texts
                                         Text(
-                                          'Number of tries left: ${--j}',
-                                          style: TextStyle(
+                                          '${--j} / 3 guess(es) left',
+                                          style: const TextStyle(
                                             fontFamily: 'New Century Schoolbook',
                                             fontSize: 16.0,
-                                            color: Color.fromRGBO(163, 24, 24, 1.0),
+                                            //color: Color.fromRGBO(163, 24, 24, 1.0),
+                                            color: Colors.yellow,
                                           ),
                                         ),
                                       ],
@@ -477,7 +479,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                             ),
                                           ),
                                         ),
-                                    Spacer(),
+                                    const Spacer(),
                                     // "Continue" button
                                     ElevatedButton(
                                       onPressed: () {
@@ -508,7 +510,7 @@ class _LivingRoomState extends State<LivingRoom> {
                         } else {
                           // Show a SnackBar if the input is empty
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
+                            const SnackBar(
                               content: Text('Please enter a name before submitting.'),
                               duration: Duration(seconds: 2),
                             ),
@@ -767,7 +769,7 @@ class _LivingRoomState extends State<LivingRoom> {
                   // RESTART GAME BUTTON -------------------------------------------------
 
                   IconButton(
-                    icon: Icon(Icons.refresh, size: 28.0),
+                    icon: const Icon(Icons.refresh, size: 28.0),
                     onPressed: () async {
                       // Show a confirmation dialog
                       bool? shouldRefresh = await showDialog<bool>(
@@ -1015,7 +1017,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                         Navigator.of(context).push(MaterialPageRoute(builder: (context) => EthelChat()));
                                                       },
                                                       child: Ink.image(
-                                                        image: AssetImage("lib/images/character_portraits/EthelRogers_DEAD.png"),
+                                                        image: const AssetImage("lib/images/character_portraits/EthelRogers_DEAD.png"),
                                                         height: 80,
                                                         width: 80,
                                                         fit: BoxFit.cover,
@@ -1275,7 +1277,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                         Navigator.of(context).push(MaterialPageRoute(builder: (context) => AnthonyChat()));
                                                       },
                                                       child: Ink.image(
-                                                        image: AssetImage("lib/images/character_portraits/AnthonyMarston_DEAD.png"),
+                                                        image: const AssetImage("lib/images/character_portraits/AnthonyMarston_DEAD.png"),
                                                         height: 80,
                                                         width: 80,
                                                         fit: BoxFit.cover,
@@ -1339,7 +1341,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                                         Navigator.of(context).push(MaterialPageRoute(builder: (context) => JohnChat()));
                                                       },
                                                       child: Ink.image(
-                                                        image: AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur_DEAD.png"),
+                                                        image: const AssetImage("lib/images/character_portraits/GeneralJohnGordonMacarthur_DEAD.png"),
                                                         height: 80,
                                                         width: 80,
                                                         fit: BoxFit.cover,

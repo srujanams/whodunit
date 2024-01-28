@@ -306,7 +306,7 @@ class UserProfileScreen extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 15),
                                   const Text(
-                                    'Click on character names within the chat to access detailed profiles. Understand their backgrounds, motives, and possible involvements in the crimes.',
+                                    'Click on character names or info button within the chat to access detailed profiles. Understand their backgrounds, motives, and possible involvements in the crimes.',
                                     style: TextStyle(
                                       fontFamily: 'New Century Schoolbook',
                                       color: Colors.white,
