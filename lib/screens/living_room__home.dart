@@ -59,6 +59,7 @@ void showOverlay(BuildContext context){
               child: GestureDetector(
                 onTap: () {
                   overlayEntry.remove();
+                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => const UserProfileScreen()));
                 },
                 child: Align(
                     alignment: Alignment.center,
