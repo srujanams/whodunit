@@ -304,12 +304,12 @@ class _LivingRoomState extends State<LivingRoom> {
               ),
               const SizedBox(height: 10.0),
               Text(
-                'Remember:\nYou only have 3 tries in total!\n--- ${j} left ---',
+                '${j} / 3 guess(es) left',
                 style: const TextStyle(
                   fontFamily: 'New Century Schoolbook',
                   fontSize: 16.0,
                   fontWeight: FontWeight.normal,
-                  color: Color.fromRGBO(163, 24, 24, 1.0),
+                  color: Colors.yellow,
                 ),
                 textAlign: TextAlign.justify,
               ),
@@ -392,13 +392,14 @@ class _LivingRoomState extends State<LivingRoom> {
                                             fontSize: 16.0,
                                           ),
                                         ),
-                                        const SizedBox(height: 8.0), // Add spacing between the texts
+                                        //const SizedBox(height: 8.0), // Add spacing between the texts
+                                        const Spacer(),
                                         Text(
-                                          'Number of tries left: ${--j}',
+                                          '${--j} / 3 guess(es) left',
                                           style: const TextStyle(
                                             fontFamily: 'New Century Schoolbook',
                                             fontSize: 16.0,
-                                            color: Color.fromRGBO(163, 24, 24, 1.0),
+                                            color: Colors.yellow,
                                           ),
                                         ),
                                       ],
