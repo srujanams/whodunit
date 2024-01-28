@@ -242,18 +242,9 @@ class _JusticeChatState extends State<JusticeChat> {
                 ),
               ),
               child: DashChat(
-                  /*inputOptions: InputOptions(
-                    textController: TextEditingController(
-                      text: "Ask a wise question...",
-                    ),
-                    inputTextStyle: TextStyle(
-                      color: Colors.green,
-                    ),
-                    inputToolbarStyle: BoxDecoration(
-                      /*color: Colors.blue,*/
-                    ),
-                    /*sendButtonBuilder: yourSendButtonBuilder,*/
-                  ),*/
+                  scrollToBottomOptions: const ScrollToBottomOptions(
+                    disabled: true,
+                  ),
                   inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,

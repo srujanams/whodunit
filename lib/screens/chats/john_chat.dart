@@ -173,12 +173,9 @@ class _JohnChatState extends State<JohnChat> {
             ),
           ),
           child: DashChat(
-              /*inputOptions: InputOptions(
-                inputToolbarStyle: BoxDecoration(
-                  /*color: Colors.blue,*/
-                ),
-                /*sendButtonBuilder: yourSendButtonBuilder,*/
-              ),*/
+              scrollToBottomOptions: const ScrollToBottomOptions(
+                disabled: true,
+              ),
               inputOptions: deadInput,
               currentUser: _currentUser,
               typingUsers: _typingUsers,
