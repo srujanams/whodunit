@@ -235,6 +235,9 @@ class _EmilyChatState extends State<EmilyChat> {
                 ),
               ),
               child: DashChat(
+                  scrollToBottomOptions: const ScrollToBottomOptions(
+                    disabled: true,
+                  ),
                   inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,

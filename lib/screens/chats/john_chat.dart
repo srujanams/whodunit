@@ -168,6 +168,9 @@ class _JohnChatState extends State<JohnChat> {
             ),
           ),
           child: DashChat(
+              scrollToBottomOptions: const ScrollToBottomOptions(
+                disabled: true,
+              ),
 
               inputOptions: deadInput,
               currentUser: _currentUser,

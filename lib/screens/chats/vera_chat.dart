@@ -239,6 +239,9 @@ class _VeraChatState extends State<VeraChat> {
                 ),
               ),
               child: DashChat(
+                  scrollToBottomOptions: const ScrollToBottomOptions(
+                    disabled: true,
+                  ),
 
                   inputOptions: deadInput,
                   currentUser: _currentUser,

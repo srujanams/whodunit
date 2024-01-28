@@ -233,6 +233,9 @@ class _ThomasChatState extends State<ThomasChat> {
                 ),
               ),
               child: DashChat(
+                  scrollToBottomOptions: const ScrollToBottomOptions(
+                    disabled: true,
+                  ),
                   inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,

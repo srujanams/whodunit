@@ -236,6 +236,9 @@ class _PhilipChatState extends State<PhilipChat> {
                 ),
               ),
               child: DashChat(
+                  scrollToBottomOptions: const ScrollToBottomOptions(
+                    disabled: true,
+                  ),
                   inputOptions: deadInput,
                   currentUser: _currentUser,
                   typingUsers: _typingUsers,
