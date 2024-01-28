@@ -67,7 +67,7 @@ Future<void> showCurrentDeathOverlayThomas(BuildContext context) {
           //trackVisibility: true,
           child: SingleChildScrollView(
             child: Text(
-              "Mr. Rogers was found in the little washhouse across the yard. He had been chopping sticks in preparation for lighting the kitchen fire. The small chopper was still in his hand. A bigger chopper, a heavy affair, was leaning against the"
+              "Mr. Rogers was found in the little washhouse across the yard. He had been chopping sticks in preparation for lighting the kitchen fire. The small chopper was still in his hand. A bigger chopper, a heavy affair, was leaning against the "
               "door—the metal of it stained a dull brown. It corresponded only too well "
               "with the deep wound in the back of Rogers’ head…",
               style: TextStyle(
