@@ -35,6 +35,32 @@ class LivingRoom extends StatefulWidget {
   State<LivingRoom> createState() => _LivingRoomState();
 }
 
+int counter = 0;
+int j = 3;
+
+void setGuessCounter() {
+  if (j == 3) {
+    j = 3;
+  } else if (j == 2) {
+    j = 3;
+  } else if (j == 1) {
+    j = 3;
+  } else if (j == 0) {
+    j = 3;
+  }
+
+  if (counter == 3) {
+    counter = 0;
+  } else if (counter == 2) {
+    counter = 0;
+  } else if (counter == 1) {
+    counter = 0;
+  } else if (counter == 0) {
+    counter = 0;
+  }
+}
+
+
 //show overlay on startup
 void showOverlay(BuildContext context){
   OverlayState overlayState = Overlay.of(context);
@@ -261,13 +287,14 @@ class _LivingRoomState extends State<LivingRoom> {
     String formattedMainString = mainString.toLowerCase();
 
     int similarityRatio = ratio(formattedMainString, formattedUserInput);
-    int similarityThreshold = 35;
+    int similarityThreshold = 45;
 
     return similarityRatio >= similarityThreshold;
 
   }
-  int counter = 0;
-  int j = 3;
+
+  //int counter = 0;
+  //int j = 3;
 
 
   void _showGuessOverlay() {
@@ -694,6 +721,7 @@ class _LivingRoomState extends State<LivingRoom> {
                                     onPressed: () {
                                       resetChats(); // Restart the game
                                       setCurrentMessagesCountOfAllChatsAfterRestartGame(); //get current message count
+                                      setGuessCounter();
                                       visibilityGuessButton = false;
                                       Navigator.of(context).pop();
                                       Future.delayed(Duration.zero, () {

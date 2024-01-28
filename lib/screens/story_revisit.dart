@@ -90,6 +90,7 @@ class _RevisitStoryState extends State<RevisitStory> {
                               "\n\n"
                               "Three lives have been extinguished, leaving an ominous aura hanging "
                               "over the island."
+                              "\n\n"
                               "Anthony Marston choked to his death, Mrs. Rogers "
                               "found dead in her sleep, and General Macarthur killed by a heavy "
                               "blow to his head. An ominous aura hangs over the island. As the "

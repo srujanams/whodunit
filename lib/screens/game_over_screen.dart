@@ -190,6 +190,7 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                                 onPressed: () async {
                                   resetChats();
                                   setCurrentMessagesCountOfAllChatsAfterRestartGame();
+                                  setGuessCounter();
                                   visibilityGuessButton = false;
                                   await Future.delayed(const Duration(seconds: 5));
 

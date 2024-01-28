@@ -191,6 +191,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> with Sing
                                     resetChats();
                                     setCurrentMessagesCountOfAllChatsAfterRestartGame();
                                     visibilityGuessButton = false;
+                                    setGuessCounter();
                                     await Future.delayed(Duration(seconds: 5));
 
                                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => LivingRoom(title: 'Living Room')));
