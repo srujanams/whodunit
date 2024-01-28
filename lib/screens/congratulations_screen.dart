@@ -3,6 +3,7 @@ import 'package:whodunit/screens/living_room__home.dart';
 import 'package:whodunit/screens/reveal_story_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:whodunit/main.dart';
+import 'package:whodunit/context_manager.dart';
 
 
 
@@ -189,6 +190,7 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> with Sing
                               onPressed: () async {
                                     resetChats();
                                     setCurrentMessagesCountOfAllChatsAfterRestartGame();
+                                    visibilityGuessButton = false;
                                     await Future.delayed(Duration(seconds: 5));
 
                                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => LivingRoom(title: 'Living Room')));

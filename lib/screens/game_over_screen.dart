@@ -190,6 +190,7 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
                                 onPressed: () async {
                                   resetChats();
                                   setCurrentMessagesCountOfAllChatsAfterRestartGame();
+                                  visibilityGuessButton = false;
                                   await Future.delayed(const Duration(seconds: 5));
 
                                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => const LivingRoom(title: 'Living Room')));
