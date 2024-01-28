@@ -121,6 +121,7 @@ flutter:
     - lib/images/logo/whodunit-504336.png
     - lib/images/logo/whodunit-b7a594.png
     - lib/images/logo/whodunit-c4884b.png
+    - lib/images/overlays/overlay-game-intro.png
 
 
   # To add custom fonts to your application, add a fonts section here,
