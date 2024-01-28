@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:whodunit/main.dart';
 
 import 'package:whodunit/screens/chats/justice_chat.dart';
@@ -32,6 +33,86 @@ class LivingRoom extends StatefulWidget {
 
   @override
   State<LivingRoom> createState() => _LivingRoomState();
+}
+
+//show overlay on startup
+void showOverlay(BuildContext context){
+  OverlayState overlayState = Overlay.of(context);
+  late OverlayEntry overlayEntry;
+  overlayEntry = OverlayEntry(builder: (context){
+    return Stack(
+        children: <Widget>[
+          GestureDetector(
+              onTap: () {
+                overlayEntry.remove();
+              },
+              child: Container(
+                height: MediaQuery.of(context).size.height,
+                width: MediaQuery.of(context).size.width,
+                decoration: const BoxDecoration(
+                  color: Colors.transparent,
+                ),
+              )
+          ),
+          Positioned.fill(
+              bottom: 300,
+              child: GestureDetector(
+                onTap: () {
+                  overlayEntry.remove();
+                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => const UserProfileScreen()));
+                },
+                child: Align(
+                    alignment: Alignment.center,
+                    child: Image.asset('lib/images/overlays/overlay-game-intro.png', width: .70 * MediaQuery.of(context).size.width,)
+                ),
+              )
+          ),
+          Center(
+            child: SizedBox(
+              width: 110.0,
+              height: 110.0,
+              child: Center(
+                child: Opacity(
+                  opacity: 0.2,
+                  child: GestureDetector(
+                    onTap: () {
+                      overlayEntry.remove();
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context) => const UserProfileScreen()));
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.yellow,
+                        border: Border.all(
+                          color: Colors.yellow,
+                          width: 4.0,
+                        ),
+                        borderRadius: BorderRadius.all(Radius.circular(100)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),),
+        ]
+
+    );
+
+  });
+  overlayState.insert(overlayEntry);
+}
+
+//check if the screen is run the first time
+late SharedPreferences preferences;
+
+displayOverlay() async {
+  preferences = await SharedPreferences.getInstance();
+  bool? overlayVisibilityStatus = preferences.getBool('displayOverlay');
+
+  if(overlayVisibilityStatus == null) {
+    preferences.setBool('displayOverlay', false);
+    return true;
+  }
+  return false;
 }
 
 /*void resetChats() async {
@@ -201,6 +282,25 @@ class _LivingRoomState extends State<LivingRoom> {
         duration: Duration(seconds: 2),
       ),
     );
+  }
+
+  @override
+  void initState() {
+    //check if the screen is launched for the first time
+
+    displayOverlay().then((status) {
+      if(status){
+        showOverlay(context);
+      }
+    });
+    /*
+    WidgetsBinding.instance.addPostFrameCallback((_){
+
+      showOverlay(context);
+
+    });
+    */
+    super.initState();
   }
 
   final TextEditingController _userInputController = TextEditingController();
