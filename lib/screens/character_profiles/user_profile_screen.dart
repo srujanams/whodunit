@@ -98,7 +98,7 @@ class UserProfileScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 15),
                           const Text(
-                            'Immerse yourself as the lead detective investigating a series of mysterious murders on the Soldier Island to find out who the killer is.',
+                            "Dive into the role of the lead detective tasked with unraveling a string of mysterious murders on Soldier Island.",
                             style: TextStyle(
                               fontFamily: 'New Century Schoolbook',
                               color: Colors.white,
@@ -198,7 +198,7 @@ class UserProfileScreen extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 15),
                                   const Text(
-                                    'Use the chat interface to ask specific questions and uncover information about the characters\' past.',
+                                    'Use the chat interface to ask specific questions and thereby, gathering information and clues for your investigation.',
                                     style: TextStyle(
                                       fontFamily: 'New Century Schoolbook',
                                       color: Colors.white,
@@ -210,14 +210,92 @@ class UserProfileScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 10),
                               // Additional text
-                              const Text(
-                                'Remember! You can only send a limited number of messages before the next crime occurs so choose your questions wisely.',
-                                style: TextStyle(
-                                  fontFamily: 'New Century Schoolbook',
-                                  color: Colors.white,
-                                  fontSize: 18.0,
+                              Padding(
+                                padding: const EdgeInsets.all(12.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Remember:',
+                                      style: TextStyle(
+                                        fontFamily: 'New Century Schoolbook',
+                                        color: Colors.white,
+                                        fontSize: 18.0,
+                                        fontWeight: FontWeight.bold,
+                                        fontStyle: FontStyle.italic,
+                                      ),
+                                    ),
+                                    SizedBox(height: 8.0), // Adjust the spacing between heading and bullet points
+                                    RichText(
+                                      textAlign: TextAlign.justify,
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: '• ',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 18.0,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text:
+                                            'You can only send a limited number of messages before the next crime occurs so choose your questions wisely.',
+                                            style: TextStyle(
+                                              fontFamily: 'New Century Schoolbook',
+                                              color: Colors.white,
+                                              fontSize: 18.0,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(height: 12),
+                                    RichText(
+                                      textAlign: TextAlign.justify,
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: '• ',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 18.0,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: 'The characters may intentionally mislead you. Don\'t hesitate to question or correct them when necessary.',
+                                            style: TextStyle(
+                                              fontFamily: 'New Century Schoolbook',
+                                              color: Colors.white,
+                                              fontSize: 18.0,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(height: 12),
+                                    RichText(
+                                      textAlign: TextAlign.justify,
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: '• ',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 18.0,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                              text: 'At times, characters may choose not to respond, influenced by their personalities. Feel free to initiate another text to prompt a reply.',                                          style: TextStyle(
+                                              fontFamily: 'New Century Schoolbook',
+                                              color: Colors.white,
+                                              fontSize: 18.0,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                textAlign: TextAlign.justify,
                               ),
                               const SizedBox(height: 40.0),
                               // Character Profile Image
