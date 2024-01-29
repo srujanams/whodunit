@@ -9,3 +9,9 @@ We are first year Digital Media Master's students at Uni Bremen:
 - Srujana Madam Sampangiramu
 - Ivana Žemberi
 - Yuliya Litvin 
+
+## Tested on:
+- Pixel 4
+- Pixel 3 XL
+- Pixel XL
+- Pixel 7
