@@ -14,4 +14,4 @@ We are first year Digital Media Master's students at Uni Bremen:
 - Pixel 4
 - Pixel 3 XL
 - Pixel XL
-- Pixel 7
+- Pixel 7
